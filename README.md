@@ -42,7 +42,6 @@ To discuss a project or request deeper detail under NDA / Обсудить пр�
 | --- | --- | --- |
 | **[Cogit — Multi-Tenant AI-Organizations Platform / Cogit — мультитенантная платформа для AI-организаций](projects/ai-org-platform/)** | Admin dashboard for building and deploying business AI agents across web chat, email, and Outlook — multi-tenant NestJS + React + PostgreSQL (row-level security), agents on Gemini + Claude, with a Python agent-authoring service.<br>Админ-панель для создания и развёртывания бизнес-ИИ-агентов в веб-чате, email и Outlook — мультитенантная связка NestJS + React + PostgreSQL (row-level security), агенты на Gemini + Claude, с Python-сервисом для авторинга агентов. | production / продакшн |
 | **[AI Voice Agent for Inbound Carrier Call Handling / AI-голосовой агент для обработки входящих звонков перевозчиков](projects/ai-voice-agent/)** | Conversational voice-AI that takes over from a freight-logistics IVR when a carrier's load can't be matched, identifies the shipment by voice, and routes a qualified call to a human — deterministic under the hood, never invents data.<br>Диалоговый голосовой ИИ, который подхватывает звонок у IVR грузоперевозочной компании, когда груз перевозчика не удаётся сопоставить автоматически, идентифицирует отправление по голосу и переводит квалифицированный звонок на оператора — детерминированный по своей сути, никогда не выдумывает данные. | paused / приостановлен |
-| **[Arcanum Landing Engine — AI Course-Landing Generation for an Online School / Arcanum Landing Engine — AI-генерация лендингов курсов для онлайн-школы](projects/arcanum-landing-engine/)** | ASRP's full-cycle AI course-landing system for its own school Arcanum 12th (live). A GraphQL API assembles course data, an OpenAI agent plans/writes/validates a section payload, a Nuxt editor refines it, a public site renders it.<br>AI-система полного цикла для лендингов курсов собственной школы ASRP Arcanum 12th (live). GraphQL-API собирает данные курса, агент OpenAI планирует/пишет/валидирует payload секций, Nuxt-редактор их дорабатывает, публичный сайт рендерит. | production / продакшн |
 | **[Cloud PBX Integration for Contact-Center Queues & Agents / Интеграция облачной АТС для очередей и агентов контакт-центра](projects/pbx-integration/)** | The largest project of the engagement: an integration that lets organizations drive their existing external cloud PBX (queues, agents, devices) from one modern UI — via call correlation and a self-healing reconciliation layer.<br>Крупнейший проект в рамках контракта: интеграция, позволяющая управлять существующей внешней облачной АТС (очередями, агентами, устройствами) из одного современного интерфейса — через корреляцию звонков и самовосстанавливающийся слой сверки состояния. | production / продакшн |
 | **[In-House Ring-All Call Routing (Smart Queue) / Собственная маршрутизация звонков Ring-All (Smart Queue)](projects/smart-queue/)** | Platform-native ring-all queue: every logged-in agent rings at once and the fastest answer claims the call via a Redis lock (exactly one winner), with an idempotent fallback when no one answers.<br>Нативная для платформы очередь ring-all: при звонке звонят сразу всем залогиненным агентам, а звонок забирает тот, кто ответил первым, через блокировку Redis (ровно один победитель), с идемпотентным fallback, если никто не ответил. | pilot / пилот |
 
@@ -128,26 +127,6 @@ To discuss a project or request deeper detail under NDA / Обсудить пр�
 - Авторинг агента на естественном языке: опишите агента текстом — получите настроенного агента примерно за 1 минуту
 - Контрибьютор №1 (~45%) в обоих ключевых репозиториях; владел процессом релиза staging → production
 
-### [Arcanum Landing Engine — AI Course-Landing Generation for an Online School](projects/arcanum-landing-engine/) / [Arcanum Landing Engine — AI-генерация лендингов курсов для онлайн-школы](projects/arcanum-landing-engine/)
-*ASRP — full-cycle design & build across four repos: the OpenAI landing-generator agent, the GraphQL backend + orchestration, the Nuxt authoring editor, and the public Nuxt renderer · 2026-05 – ongoing · production* · [site](https://arcanum12th.education)
-*ASRP — проектирование и разработка полного цикла в четырёх репозиториях: агент-генератор на OpenAI, GraphQL-бэкенд + оркестрация, Nuxt-редактор авторов и публичный Nuxt-рендерер · 2026-05 – наст. время · продакшн* · [site](https://arcanum12th.education)
-
-**EN:** ASRP's full-cycle AI course-landing system for its own school Arcanum 12th (live). A GraphQL API assembles course data, an OpenAI agent plans/writes/validates a section payload, a Nuxt editor refines it, a public site renders it.
-
-**RU:** AI-система полного цикла для лендингов курсов собственной школы ASRP Arcanum 12th (live). GraphQL-API собирает данные курса, агент OpenAI планирует/пишет/валидирует payload секций, Nuxt-редактор их дорабатывает, публичный сайт рендерит.
-
-**Highlights:**
-- Full cycle across 4 repos: OpenAI agent (plan→compose→validate→repair) → GraphQL API (context + orchestration + storage) → Nuxt authoring editor → public Nuxt renderer
-- The unit of exchange is one landing payload — `{ sections: [{id,type,props}], themeStyles }` — persisted per (course, language) as JSONB, rendered by a type→component map
-- Authors refine AI output visually: ⌘K block palette (~60 section types), inline per-block editors, light/dark theme customizer, 14 locales, import/export JSON
-- Live in production at arcanum12th.education across 14 courses and multiple locales — the same platform also feeds a Telegram-bot channel (course catalog, education flow)
-
-**Особенности:**
-- Полный цикл в 4 репозиториях: агент на OpenAI (plan→compose→validate→repair) → GraphQL-API (контекст + оркестрация + хранение) → Nuxt-редактор авторов → публичный Nuxt-рендерер
-- Единица обмена — один landing payload `{ sections: [{id,type,props}], themeStyles }` — хранится per (курс, язык) как JSONB, рендерится мапой type→компонент
-- Авторы дорабатывают вывод AI визуально: ⌘K-палитра блоков (~60 типов секций), инлайн-редакторы, тема light/dark, 14 языков, импорт/экспорт JSON
-- В продакшне на arcanum12th.education, 14 курсов и несколько локалей — та же платформа питает и Telegram-бот-канал (каталог курсов, обучение)
-
 
 ## Technology / Технологии
 
@@ -167,12 +146,11 @@ To discuss a project or request deeper detail under NDA / Обсудить пр�
 | --- | --- | --- | --- | --- | --- |
 | [ai-org-platform](projects/ai-org-platform/) | client-engagement | saas-platform, ai-automation<br>SaaS-платформа, ИИ-автоматизация | 2025-10 – ongoing | production<br>продакшн | public<br>публичный |
 | [ai-voice-agent](projects/ai-voice-agent/) | client-engagement | voice-ai, telephony<br>голосовой ИИ, телефония | 2025-12 – 2026-04 | paused<br>приостановлен | public<br>публичный |
-| [arcanum-landing-engine](projects/arcanum-landing-engine/) | own-product | ai-automation, saas-platform<br>ИИ-автоматизация, SaaS-платформа | 2026-05 – ongoing | production<br>продакшн | public<br>публичный |
 | [pbx-integration](projects/pbx-integration/) | client-engagement | telephony, integration<br>телефония, интеграция | 2026-03 – ongoing | production<br>продакшн | public<br>публичный |
 | [smart-queue](projects/smart-queue/) | client-engagement | telephony<br>телефония | 2026-03 – 2026-07 | pilot<br>пилот | public<br>публичный |
 
-*5 projects · 5 named/attributed · 0 anonymized (client under NDA). Deeper detail and full case studies shared on request.*
-*5 проектов · 5 названы/атрибутированы · 0 анонимизированы (клиент под NDA). Более глубокие детали и полные кейсы — по запросу.*
+*4 projects · 4 named/attributed · 0 anonymized (client under NDA). Deeper detail and full case studies shared on request.*
+*4 проектов · 4 названы/атрибутированы · 0 анонимизированы (клиент под NDA). Более глубокие детали и полные кейсы — по запросу.*
 
 
 ## Contact / Контакты

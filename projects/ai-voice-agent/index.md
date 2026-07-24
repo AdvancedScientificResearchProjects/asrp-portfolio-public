@@ -13,6 +13,30 @@
 
 > **Публичный кейс-стади.** Работа выполнена ASRP для **WireBee**. Проприетарный исходный код, внутренние идентификаторы и чувствительные операционные детали безопасности опущены; более глубокие технические подробности — по запросу.
 
+## Quick Navigation / Быстрая навигация
+
+| Section / Раздел | Description / Описание |
+| --- | --- |
+| [1. Executive summary / Резюме](#1-executive-summary--резюме) | What the agent does and why / Что делает агент и зачем |
+| [2. Business context & the problem / Бизнес-контекст и проблема](#2-business-context--the-problem--бизнес-контекст-и-проблема) | The gap the old IVR left behind / Пробел, который оставляло старое IVR |
+| [3. What ASRP was asked to do / Что было поручено ASRP](#3-what-asrp-was-asked-to-do--что-было-поручено-asrp) | The mandate / Мандат |
+| [4. System architecture / Архитектура системы](#4-system-architecture--архитектура-системы) | The four-channel design / Четырёхканальный дизайн |
+| [5. The pilot agent / Пилотный агент](#5-the-pilot-agent--пилотный-агент) | What the shipped agent actually does / Что делает поставленный агент |
+| [6. What an actual call sounds like / Как звучит реальный звонок](#6-what-an-actual-call-sounds-like--как-звучит-реальный-звонок) | Real conversation transcript + demo / Транскрипт реального диалога + демо |
+| [7. From one big agent to a multi-agent system / От одного большого агента к мультиагентной системе](#7-from-one-big-agent-to-a-multi-agent-system--от-одного-большого-агента-к-мультиагентной-системе) | Why it was decomposed / Почему его декомпозировали |
+| [8. War stories — the hardest problems in development / Военные истории — самые сложные проблемы в разработке](#8-war-stories--the-hardest-problems-in-development--военные-истории--самые-сложные-проблемы-в-разработке) | Real production failure modes & fixes / Реальные сбои в продакшне и их исправления |
+| [9. Technology stack / Технологический стек](#9-technology-stack--технологический-стек) | What it's built with / На чём построено |
+| [10. Data model / Модель данных](#10-data-model--модель-данных) | Database schema / Схема базы данных |
+| [11. API & integration surface / API и поверхность интеграции](#11-api--integration-surface--api-и-поверхность-интеграции) | Tools, webhooks, and auth / Инструменты, вебхуки и авторизация |
+| [12. Reliability & operations / Надёжность и эксплуатация](#12-reliability--operations--надёжность-и-эксплуатация) | Fallback & feature-flag safety / Fallback и защита фича-флагами |
+| [13. The AI development loop (self-evolution framework) / Контур разработки ИИ (фреймворк самообучения)](#13-the-ai-development-loop-self-evolution-framework--контур-разработки-ии-фреймворк-самообучения) | How the agent tests and edits itself / Как агент тестирует и правит сам себя |
+| [14. Design targets / Целевые показатели проектирования](#14-design-targets--целевые-показатели-проектирования) | Latency & accuracy targets / Цели по задержке и точности |
+| [15. Results & outcome / Результаты и итоги](#15-results--outcome--результаты-и-итоги) | What happened after the POC / Что случилось после PoC |
+| [16. Maturity & roadmap / Зрелость и дорожная карта](#16-maturity--roadmap--зрелость-и-дорожная-карта) | Built vs partial vs planned / Что построено, частично и в планах |
+| [17. What ASRP delivered / Что поставила ASRP](#17-what-asrp-delivered--что-поставила-asrp) | Scope of ownership / Объём ответственности |
+| [18. FAQ (for client conversations) / Часто задаваемые вопросы (для разговоров с клиентами)](#18-faq-for-client-conversations--часто-задаваемые-вопросы-для-разговоров-с-клиентами) | Quick answers for stakeholders / Быстрые ответы для стейкхолдеров |
+| [19. Related reading / Публикации](#19-related-reading--публикации) | Public articles on this problem space / Публичные статьи по этой теме |
+
 ---
 
 ## 1. Executive summary / Резюме
@@ -712,6 +736,26 @@ Webhook'и подписаны HMAC-SHA256 с окном свежести и ро
 
 **В: Как это тестируется?**
 Выделенный фреймворк с четырьмя методами тестирования (от прямого сокета до полноценного голосового теста через браузер), сценарии со скриптованными утверждениями и записанный корпус сессий для регрессионного анализа.
+
+## 19. Related reading / Публикации
+
+**EN:**
+
+ASRP's CTO Mykhailo Kapustin wrote a public production-telephony series covering this same engagement space, in reading order:
+
+1. [«Voice AI systems based on Jambonz: from telephony to human-machine dialogue»](https://github.com/AdvancedScientificResearchProjects/arcanum12th-documents/blob/main/documents/voice-ai-systems-based-on-jambonz-from-telephony-to-human-machine-dialogue/README.md) — Jambonz/SIP fundamentals
+2. [«How a Call Works in Programmable Telephony: Inbound, Outbound, Leg A, and Leg B»](https://github.com/AdvancedScientificResearchProjects/arcanum12th-documents/blob/main/documents/anatomy-of-a-phone-call/README.md) — the anatomy of a single call: legs, bridging, call-control state
+3. [«Why Production Telephony Breaks Not on the API, But on State Reconciliation»](https://github.com/AdvancedScientificResearchProjects/arcanum12th-documents/blob/main/documents/why-production-telephony-breaks-not-on-the-api-but-on-state-reconciliation/README.md) — the PBX/database dual-source-of-truth problem on the same platform
+4. [«The Voice AI Agent That Doesn't Own the Phone Call: Four Channels, Honest Constraints, and an Agent That Calls Itself»](https://github.com/AdvancedScientificResearchProjects/arcanum12th-documents/blob/main/documents/the-voice-ai-agent-that-doesnt-own-the-call/README.md) — this exact engagement, written up as a public case study
+
+**RU:**
+
+CTO ASRP Михаил Капустин написал публичную серию статей о production-телефонии, охватывающую то же пространство проекта, в порядке чтения:
+
+1. [«Voice AI-системы на основе Jambonz: от телефонии к диалогу человека и машины»](https://github.com/AdvancedScientificResearchProjects/arcanum12th-documents/blob/main/documents/voice-ai-systems-based-on-jambonz-from-telephony-to-human-machine-dialogue/README.md) — основы Jambonz/SIP
+2. [«Как устроен звонок в программируемой телефонии: inbound, outbound, Leg A и Leg B»](https://github.com/AdvancedScientificResearchProjects/arcanum12th-documents/blob/main/documents/anatomy-of-a-phone-call/README.md) — анатомия одного звонка: ноги (legs), бридж, состояние управления звонком
+3. [«Почему production-телефония ломается не на API, а на согласовании состояния»](https://github.com/AdvancedScientificResearchProjects/arcanum12th-documents/blob/main/documents/why-production-telephony-breaks-not-on-the-api-but-on-state-reconciliation/README.md) — проблема двух источников истины между АТС и базой данных на той же платформе
+4. [«Voice AI агент, который не владеет телефонным звонком: четыре канала, честные ограничения и агент, который звонит сам себе»](https://github.com/AdvancedScientificResearchProjects/arcanum12th-documents/blob/main/documents/the-voice-ai-agent-that-doesnt-own-the-call/README.md) — этот же проект как публичный кейс-стади
 
 ---
 

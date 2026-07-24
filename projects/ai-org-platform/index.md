@@ -3,6 +3,25 @@
 **Delivered by:** ASRP · **Role:** Core engineering / #1 contributor (backend, admin dashboard, deployment layer) · **Engagement type:** Contract · **Domain:** Multi-tenant SaaS for business AI agents
 **Реализовано:** ASRP · **Роль:** Основная разработка / контрибьютор №1 (бэкенд, админ-панель, слой развёртывания) · **Тип сотрудничества:** Контракт · **Домен:** Мультитенантный SaaS для бизнес-ИИ-агентов
 
+## Quick Navigation / Быстрая навигация
+
+| Section / Раздел | Description / Описание |
+| --- | --- |
+| [1. Executive summary / Краткое резюме](#1-executive-summary--краткое-резюме) | What the platform is and does / Что это за платформа и что она делает |
+| [2. Positioning & problem / Позиционирование и проблема](#2-positioning--problem--позиционирование-и-проблема) | The problem it solves / Проблема, которую она решает |
+| [3. What was built / Что было реализовано](#3-what-was-built--что-было-реализовано) | The delivered components / Поставленные компоненты |
+| [4. Architecture / Архитектура](#4-architecture--архитектура) | Multi-tenant system design / Дизайн мультитенантной системы |
+| [5. Engineering deep-dives / Инженерные разборы](#5-engineering-deep-dives--инженерные-разборы) | Hard problems & solutions / Сложные задачи и решения |
+| [6. Stack / Технологический стек](#6-stack--технологический-стек) | What it's built with / На чём построено |
+| [7. Data & interfaces / Данные и интерфейсы](#7-data--interfaces--данные-и-интерфейсы) | Schema & API surface / Схема и API |
+| [8. Reliability & operations / Надёжность и эксплуатация](#8-reliability--operations--надёжность-и-эксплуатация) | Isolation & safety guarantees / Изоляция и гарантии безопасности |
+| [9. Metrics / Метрики](#9-metrics--метрики) | Measured numbers / Измеренные показатели |
+| [10. Status & roadmap / Статус и планы](#10-status--roadmap--статус-и-планы) | Where it stands today / Текущее состояние |
+| [11. What ASRP delivered / Что реализовал ASRP](#11-what-asrp-delivered--что-реализовал-asrp) | Scope of ownership / Объём ответственности |
+| [12. See it / try it / Посмотреть / попробовать](#12-see-it--try-it--посмотреть--попробовать) | Live links / Живые ссылки |
+| [13. FAQ (for client conversations) / FAQ (для разговоров с клиентами)](#13-faq-for-client-conversations--faq-для-разговоров-с-клиентами) | Quick answers for stakeholders / Быстрые ответы для стейкхолдеров |
+| [14. Related reading / Публикации](#14-related-reading--публикации) | Public articles on AI-agent infrastructure / Публичные статьи об инфраструктуре AI-агентов |
+
 ---
 
 ## 1. Executive summary / Краткое резюме
@@ -350,6 +369,26 @@ The platform is a hosted multi-tenant SaaS (invite-only), so there is no anonymo
 - **Как один агент используется в разных каналах?** Агент описывается один раз и исполняется через Python-сервис с трёх поверхностей: виджет сайта, надстройка Outlook и обработчик почты.
 - **Какие модели используются?** Gemini от Google (через Vertex AI) и Claude от Anthropic (через LiteLLM) за явным allow-list моделей.
 - **Как называется платформа?** **Cogit.** Детали реализации (эндпоинты, креды, данные тенантов) по-прежнему опущены; более глубокие детали — по запросу.
+
+## 14. Related reading / Публикации
+
+**EN:**
+
+ASRP's public writing on building and scaling AI-agent systems, covering the same problem space as this platform:
+
+1. [«Building AI-Agent Infrastructure: Three Paths from Chaos to Scalable Systems»](https://github.com/AdvancedScientificResearchProjects/arcanum12th-documents/blob/main/documents/postroenie-infrastruktury-ai-agentov-tri-puti-ot-haosa-k-masshtabiruemym-sistemam/README.md) (RU) — turning one large AI monorepo into a structured ecosystem of agents, tools, and registries — the same underlying problem this platform's multi-tenant agent deployment solves
+2. [«My Personal Exam: How I Built an MVP LLM Agent on Google ADK»](https://github.com/AdvancedScientificResearchProjects/arcanum12th-documents/blob/main/documents/my-personal-exam-how-i-built-an-mvp-llm-agent-on-google-adk/README.md) — shipping a first working LLM agent end to end
+3. [«Google ADK and "Startup Technical Guide: AI Agents": how Google is redefining the way AI agents are built»](https://github.com/AdvancedScientificResearchProjects/arcanum12th-documents/blob/main/documents/google-adk-and-startup-technical-guide-ai-agents/README.md) — agent architecture across ADK, MCP, Vertex, and A2A
+4. [«How to Integrate Google ADK with a Custom Interface»](https://github.com/AdvancedScientificResearchProjects/arcanum12th-documents/blob/main/documents/how-to-integrate-google-adk-with-a-custom-interface-a-step-by-step-guide-with-examples/README.md) — session management, FastAPI, and deployment for wiring an agent framework into a custom UI, parallel to this platform's own Python agent-authoring service + admin dashboard
+
+**RU:**
+
+Публичные материалы ASRP о построении и масштабировании систем ИИ-агентов, покрывающие то же пространство задач, что и эта платформа:
+
+1. [«Построение инфраструктуры AI-агентов: три пути от хаоса к масштабируемым системам»](https://github.com/AdvancedScientificResearchProjects/arcanum12th-documents/blob/main/documents/postroenie-infrastruktury-ai-agentov-tri-puti-ot-haosa-k-masshtabiruemym-sistemam/README.md) — превращение одного большого AI-монорепозитория в структурированную экосистему агентов, инструментов и реестров — та же задача, которую для мультитенантного развёртывания агентов решает эта платформа
+2. [«My Personal Exam: How I Built an MVP LLM Agent on Google ADK»](https://github.com/AdvancedScientificResearchProjects/arcanum12th-documents/blob/main/documents/my-personal-exam-how-i-built-an-mvp-llm-agent-on-google-adk/README.md) (EN) — как был выпущен первый рабочий LLM-агент от начала до конца
+3. [«Google ADK and "Startup Technical Guide: AI Agents"»](https://github.com/AdvancedScientificResearchProjects/arcanum12th-documents/blob/main/documents/google-adk-and-startup-technical-guide-ai-agents/README.md) (EN) — архитектура агентов на стыке ADK, MCP, Vertex и A2A
+4. [«How to Integrate Google ADK with a Custom Interface»](https://github.com/AdvancedScientificResearchProjects/arcanum12th-documents/blob/main/documents/how-to-integrate-google-adk-with-a-custom-interface-a-step-by-step-guide-with-examples/README.md) (EN) — управление сессиями, FastAPI и деплой при встраивании agent-фреймворка в кастомный UI — параллель с собственным Python-сервисом авторинга агентов и админ-панелью этой платформы
 
 ---
 

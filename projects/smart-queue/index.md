@@ -4,6 +4,28 @@
 
 **Реализовано:** ASRP · **Роль:** ASRP полностью владела подсистемой маршрутизации вызовов (проектирование, реализация, roadmap) · **Тип сотрудничества:** независимый подрядчик · **Домен:** облачная телефония для грузовой логистики
 
+## Quick Navigation / Быстрая навигация
+
+| Section / Раздел | Description / Описание |
+| --- | --- |
+| [1. Executive summary / Краткое резюме](#1-executive-summary--краткое-резюме) | What ring-all is and the reliability guarantee / Что такое ring-all и гарантия надёжности |
+| [2. Business context & the problem / Бизнес-контекст и проблема](#2-business-context--the-problem--бизнес-контекст-и-проблема) | Why the old pull-model queue fell short / Почему старая pull-модель очереди не справлялась |
+| [3. Why build it in-house (architecture rationale) / Почему строили in-house (обоснование архитектуры)](#3-why-build-it-in-house-architecture-rationale--почему-строили-in-house-обоснование-архитектуры) | The build-vs-buy call / Решение build-vs-buy |
+| [4. System architecture / Архитектура системы](#4-system-architecture--архитектура-системы) | Ring-all dial + claim-lock design / Дизайн ring-all dial + блокировки захвата |
+| [5. How the routing works / Как работает маршрутизация](#5-how-the-routing-works--как-работает-маршрутизация) | The Jambonz `dial` + Redlock mechanics / Механика Jambonz `dial` + Redlock |
+| [6. A sample call, in plain language / Пример звонка простыми словами](#6-a-sample-call-in-plain-language--пример-звонка-простыми-словами) | Step-by-step example / Пошаговый пример |
+| [7. What ASRP built / Что построила ASRP](#7-what-asrp-built--что-построила-asrp) | The delivered capability set / Поставленный набор возможностей |
+| [8. Engineering story: the queue we shipped, killed, and rebuilt / Инженерная история: очередь, которую выпустили, убили и перестроили](#8-engineering-story-the-queue-we-shipped-killed-and-rebuilt--инженерная-история-очередь-которую-выпустили-убили-и-перестроили) | The revert-and-rebuild story / История отката и пересборки |
+| [9. Technology stack / Технологический стек](#9-technology-stack--технологический-стек) | What it's built with / На чём построено |
+| [10. Data model / Модель данных](#10-data-model--модель-данных) | Database schema / Схема базы данных |
+| [11. Reliability & operations / Надёжность и эксплуатация](#11-reliability--operations--надёжность-и-эксплуатация) | Locking & idempotency guarantees / Гарантии блокировок и идемпотентности |
+| [12. Design parameters / Параметры конфигурации](#12-design-parameters--параметры-конфигурации) | Tunable settings / Настраиваемые параметры |
+| [13. Results & outcome / Результаты и итоги](#13-results--outcome--результаты-и-итоги) | Pilot status / Статус пилота |
+| [14. Maturity & roadmap / Зрелость и roadmap](#14-maturity--roadmap--зрелость-и-roadmap) | Built vs remaining hardening / Что построено и что ещё доработать |
+| [15. What ASRP delivered / Что реализовала ASRP](#15-what-asrp-delivered--что-реализовала-asrp) | Scope of ownership / Объём ответственности |
+| [16. FAQ (for client conversations) / FAQ (для разговоров с клиентами)](#16-faq-for-client-conversations--faq-для-разговоров-с-клиентами) | Quick answers for stakeholders / Быстрые ответы для стейкхолдеров |
+| [17. Related reading / Публикации](#17-related-reading--публикации) | Public articles on this problem space / Публичные статьи по этой теме |
+
 ---
 
 ## 1. Executive summary / Краткое резюме
@@ -459,6 +481,26 @@ MySQL через Drizzle ORM на TypeScript. Продакшн использу�
 
 **В: Как это тестируется?**
 Автоматизированный набор покрывает ключевые сценарии: нет залогиненных агентов (удержание для ручного захвата), один агент (захват через хук подтверждения), два агента в гонке (побеждает ровно один), сбой набора (fallback) и обрыв звонящим во время дозвона (чистая очистка).
+
+## 17. Related reading / Публикации
+
+**EN:**
+
+ASRP's CTO Mykhailo Kapustin wrote a public production-telephony series covering this same engagement space, in reading order:
+
+1. [«Voice AI systems based on Jambonz: from telephony to human-machine dialogue»](https://github.com/AdvancedScientificResearchProjects/arcanum12th-documents/blob/main/documents/voice-ai-systems-based-on-jambonz-from-telephony-to-human-machine-dialogue/README.md) — background on the Jambonz layer this routing is built on
+2. [«How a Call Works in Programmable Telephony: Inbound, Outbound, Leg A, and Leg B»](https://github.com/AdvancedScientificResearchProjects/arcanum12th-documents/blob/main/documents/anatomy-of-a-phone-call/README.md) — the anatomy of a single call: legs, bridging, call-control state
+3. [«Why Production Telephony Breaks Not on the API, But on State Reconciliation»](https://github.com/AdvancedScientificResearchProjects/arcanum12th-documents/blob/main/documents/why-production-telephony-breaks-not-on-the-api-but-on-state-reconciliation/README.md) — the PBX/database dual-source-of-truth problem on the same platform
+4. [«The Voice AI Agent That Doesn't Own the Phone Call»](https://github.com/AdvancedScientificResearchProjects/arcanum12th-documents/blob/main/documents/the-voice-ai-agent-that-doesnt-own-the-call/README.md) — the four-channel voice-AI integration built alongside this routing work
+
+**RU:**
+
+CTO ASRP Михаил Капустин написал публичную серию статей о production-телефонии, охватывающую то же пространство проекта, в порядке чтения:
+
+1. [«Voice AI-системы на основе Jambonz: от телефонии к диалогу человека и машины»](https://github.com/AdvancedScientificResearchProjects/arcanum12th-documents/blob/main/documents/voice-ai-systems-based-on-jambonz-from-telephony-to-human-machine-dialogue/README.md) — база про слой Jambonz, на котором построена эта маршрутизация
+2. [«Как устроен звонок в программируемой телефонии: inbound, outbound, Leg A и Leg B»](https://github.com/AdvancedScientificResearchProjects/arcanum12th-documents/blob/main/documents/anatomy-of-a-phone-call/README.md) — анатомия одного звонка: ноги (legs), бридж, состояние управления звонком
+3. [«Почему production-телефония ломается не на API, а на согласовании состояния»](https://github.com/AdvancedScientificResearchProjects/arcanum12th-documents/blob/main/documents/why-production-telephony-breaks-not-on-the-api-but-on-state-reconciliation/README.md) — проблема двух источников истины между АТС и базой данных на той же платформе
+4. [«Voice AI агент, который не владеет телефонным звонком»](https://github.com/AdvancedScientificResearchProjects/arcanum12th-documents/blob/main/documents/the-voice-ai-agent-that-doesnt-own-the-call/README.md) — четырёхканальная интеграция голосового ИИ, построенная параллельно с этой маршрутизацией
 
 ---
 

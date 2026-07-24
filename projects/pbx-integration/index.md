@@ -4,6 +4,26 @@
 
 **Исполнитель:** ASRP · **Роль:** ASRP полностью вела направление интеграции с АТС — проектирование, реализацию и доведение до боевой устойчивости · **Тип engagement:** независимый подрядчик · **Домен:** облачная телефония для грузовой логистики
 
+## Quick Navigation / Быстрая навигация
+
+| Section / Раздел | Description / Описание |
+| --- | --- |
+| [1. Executive summary / Краткое резюме](#1-executive-summary--краткое-резюме) | What this integration is and why it matters / Что это за интеграция и почему она важна |
+| [2. Business context & the problem / Бизнес-контекст и проблема](#2-business-context--the-problem--бизнес-контекст-и-проблема) | Why organizations need this / Зачем это нужно организациям |
+| [3. What ASRP was asked to do / Что было поручено ASRP](#3-what-asrp-was-asked-to-do--что-было-поручено-asrp) | The mandate / Мандат |
+| [4. System architecture / Архитектура системы](#4-system-architecture--архитектура-системы) | Source-of-truth model & convergence paths / Модель источника истины и пути сходимости |
+| [5. A call in plain language (sample walkthrough) / Звонок простым языком (пример сценария)](#5-a-call-in-plain-language-sample-walkthrough--звонок-простым-языком-пример-сценария) | Step-by-step example / Пошаговый пример |
+| [6. Call correlation (the hardest part) / Корреляция звонков (самая сложная часть)](#6-call-correlation-the-hardest-part--корреляция-звонков-самая-сложная-часть) | The hardest engineering problem / Самая сложная инженерная задача |
+| [7. Engineering war-stories / Инженерные истории из боевых условий](#7-engineering-war-stories--инженерные-истории-из-боевых-условий) | Real production failure modes & fixes / Реальные сбои в продакшне и их исправления |
+| [8. Technology stack / Технологический стек](#8-technology-stack--технологический-стек) | What it's built with / На чём построено |
+| [9. Data model / Модель данных](#9-data-model--модель-данных) | Database schema / Схема базы данных |
+| [10. Reliability & operations / Надёжность и эксплуатация](#10-reliability--operations--надёжность-и-эксплуатация) | Self-healing & failure tolerance / Самовосстановление и устойчивость к сбоям |
+| [11. Maturity & status / Зрелость и статус](#11-maturity--status--зрелость-и-статус) | Built vs hardened vs forward-looking / Что построено, доведено и что впереди |
+| [12. Results & outcome / Результаты и итог](#12-results--outcome--результаты-и-итог) | What happened after the pilot / Что случилось после пилота |
+| [13. What ASRP delivered / Что поставила ASRP](#13-what-asrp-delivered--что-поставила-asrp) | Scope of ownership / Объём ответственности |
+| [14. FAQ (for client conversations) / Часто задаваемые вопросы (для разговоров с клиентами)](#14-faq-for-client-conversations--часто-задаваемые-вопросы-для-разговоров-с-клиентами) | Quick answers for stakeholders / Быстрые ответы для стейкхолдеров |
+| [15. Related reading / Публикации](#15-related-reading--публикации) | Public articles on this problem space / Публичные статьи по этой теме |
+
 ## 1. Executive summary / Краткое резюме
 
 **EN:**
@@ -477,6 +497,26 @@ OAuth2 с токеном, кэшируемым в Redis, проактивным 
 
 **В: Почему это больше не находится в активной разработке?**
 Проект приостановлен, а не заброшен: после пилота у клиента экономика склонилась в пользу маршрутизации звонков этого клиента через собственный встроенный движок очередей платформы, и фронтенд-работа, построенная для этой интеграции, перешла напрямую. Сама возможность внешней АТС по-прежнему работает и остаётся доступной для организаций, уже использующих эту внешнюю АТС.
+
+## 15. Related reading / Публикации
+
+**EN:**
+
+ASRP's CTO Mykhailo Kapustin wrote a public production-telephony series covering this same engagement space, in reading order:
+
+1. [«Voice AI systems based on Jambonz: from telephony to human-machine dialogue»](https://github.com/AdvancedScientificResearchProjects/arcanum12th-documents/blob/main/documents/voice-ai-systems-based-on-jambonz-from-telephony-to-human-machine-dialogue/README.md) — Jambonz/SIP fundamentals
+2. [«How a Call Works in Programmable Telephony: Inbound, Outbound, Leg A, and Leg B»](https://github.com/AdvancedScientificResearchProjects/arcanum12th-documents/blob/main/documents/anatomy-of-a-phone-call/README.md) — the anatomy of a single call: legs, bridging, call-control state
+3. [«Why Production Telephony Breaks Not on the API, But on State Reconciliation»](https://github.com/AdvancedScientificResearchProjects/arcanum12th-documents/blob/main/documents/why-production-telephony-breaks-not-on-the-api-but-on-state-reconciliation/README.md) — the PBX/database dual-source-of-truth problem this project solves
+4. [«The Voice AI Agent That Doesn't Own the Phone Call»](https://github.com/AdvancedScientificResearchProjects/arcanum12th-documents/blob/main/documents/the-voice-ai-agent-that-doesnt-own-the-call/README.md) — the four-channel voice-AI integration built alongside this PBX work
+
+**RU:**
+
+CTO ASRP Михаил Капустин написал публичную серию статей о production-телефонии, охватывающую то же пространство проекта, в порядке чтения:
+
+1. [«Voice AI-системы на основе Jambonz: от телефонии к диалогу человека и машины»](https://github.com/AdvancedScientificResearchProjects/arcanum12th-documents/blob/main/documents/voice-ai-systems-based-on-jambonz-from-telephony-to-human-machine-dialogue/README.md) — основы Jambonz/SIP
+2. [«Как устроен звонок в программируемой телефонии: inbound, outbound, Leg A и Leg B»](https://github.com/AdvancedScientificResearchProjects/arcanum12th-documents/blob/main/documents/anatomy-of-a-phone-call/README.md) — анатомия одного звонка: ноги (legs), бридж, состояние управления звонком
+3. [«Почему production-телефония ломается не на API, а на согласовании состояния»](https://github.com/AdvancedScientificResearchProjects/arcanum12th-documents/blob/main/documents/why-production-telephony-breaks-not-on-the-api-but-on-state-reconciliation/README.md) — проблема двух источников истины между АТС и базой данных, которую решает этот проект
+4. [«Voice AI агент, который не владеет телефонным звонком»](https://github.com/AdvancedScientificResearchProjects/arcanum12th-documents/blob/main/documents/the-voice-ai-agent-that-doesnt-own-the-call/README.md) — дизайн четырёхканальной интеграции голосового ИИ, построенной параллельно с этой работой по АТС
 
 ---
 
