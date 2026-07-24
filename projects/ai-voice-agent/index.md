@@ -750,7 +750,7 @@ ASRP's CTO Mykhailo Kapustin wrote a public production-telephony series covering
 
 **RU:**
 
-CTO ASRP Михаил Капустин написал публичную серию статей о production-телефонии, охватывающую то же пространство проекта, в порядке чтения:
+CTO ASRP Михайло Капустин написал публичную серию статей о production-телефонии, охватывающую то же пространство проекта, в порядке чтения:
 
 1. [«Voice AI-системы на основе Jambonz: от телефонии к диалогу человека и машины»](https://github.com/AdvancedScientificResearchProjects/arcanum12th-documents/blob/main/documents/voice-ai-systems-based-on-jambonz-from-telephony-to-human-machine-dialogue/README.md) — основы Jambonz/SIP
 2. [«Как устроен звонок в программируемой телефонии: inbound, outbound, Leg A и Leg B»](https://github.com/AdvancedScientificResearchProjects/arcanum12th-documents/blob/main/documents/anatomy-of-a-phone-call/README.md) — анатомия одного звонка: ноги (legs), бридж, состояние управления звонком
