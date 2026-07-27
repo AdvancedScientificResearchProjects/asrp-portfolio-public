@@ -23,9 +23,9 @@ in-house Smart Queue.
 
 | Project / Проект | Type / Тип | Domain / Домен | Status / Статус | Disclosure / Раскрытие | PDF |
 | --- | --- | --- | --- | --- | --- |
-| [pbx-integration](pbx-integration/) | client-engagement | telephony, integration<br>телефония, интеграция | production<br>продакшн | anonymized<br>анонимизирован | [EN](pbx-integration/pdfs/en.pdf) · [RU](pbx-integration/pdfs/ru.pdf) |
-| [smart-queue](smart-queue/) | client-engagement | telephony<br>телефония | pilot<br>пилот | anonymized<br>анонимизирован | [EN](smart-queue/pdfs/en.pdf) · [RU](smart-queue/pdfs/ru.pdf) |
-| [ai-voice-agent](ai-voice-agent/) | client-engagement | voice-ai, telephony<br>голосовой ИИ, телефония | paused<br>приостановлен | anonymized<br>анонимизирован | [EN](ai-voice-agent/pdfs/en.pdf) · [RU](ai-voice-agent/pdfs/ru.pdf) |
+| [pbx-integration](pbx-integration/) | client-engagement | telephony, integration<br>телефония, интеграция | production<br>продакшн | anonymized<br>анонимизирован | [EN](pbx-integration/pdfs/pbx-integration-en.pdf) · [RU](pbx-integration/pdfs/pbx-integration-ru.pdf) |
+| [smart-queue](smart-queue/) | client-engagement | telephony<br>телефония | pilot<br>пилот | anonymized<br>анонимизирован | [EN](smart-queue/pdfs/smart-queue-en.pdf) · [RU](smart-queue/pdfs/smart-queue-ru.pdf) |
+| [ai-voice-agent](ai-voice-agent/) | client-engagement | voice-ai, telephony<br>голосовой ИИ, телефония | paused<br>приостановлен | anonymized<br>анонимизирован | [EN](ai-voice-agent/pdfs/ai-voice-agent-en.pdf) · [RU](ai-voice-agent/pdfs/ai-voice-agent-ru.pdf) |
 
 ## AI-organization / AI-organization
 
@@ -36,7 +36,7 @@ AI course-landing engine.
 
 | Project / Проект | Type / Тип | Domain / Домен | Status / Статус | Disclosure / Раскрытие | PDF |
 | --- | --- | --- | --- | --- | --- |
-| [ai-org-platform](ai-org-platform/) | client-engagement | saas-platform, ai-automation<br>SaaS-платформа, ИИ-автоматизация | production<br>продакшн | anonymized<br>анонимизирован | [EN](ai-org-platform/pdfs/en.pdf) · [RU](ai-org-platform/pdfs/ru.pdf) |
+| [ai-org-platform](ai-org-platform/) | client-engagement | saas-platform, ai-automation<br>SaaS-платформа, ИИ-автоматизация | production<br>продакшн | anonymized<br>анонимизирован | [EN](ai-org-platform/pdfs/ai-org-platform-en.pdf) · [RU](ai-org-platform/pdfs/ai-org-platform-ru.pdf) |
 | [arcanum-landing-engine](arcanum-landing-engine/) | own-product | ai-automation, saas-platform<br>ИИ-автоматизация, SaaS-платформа | production<br>продакшн | public<br>публичный | [EN](arcanum-landing-engine/pdfs/en.pdf) · [RU](arcanum-landing-engine/pdfs/ru.pdf) |
 
 **[← Back to portfolio overview / Назад к обзору портфолио](../README.md)**

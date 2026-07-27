@@ -9,7 +9,7 @@ The portfolio's case studies are single files that carry EN and RU side by side:
   * fenced code / mermaid and tables live inside an EN or RU block and follow its language.
 
 This turns that interleaved file back into a clean single-language markdown so the existing
-``build_pdf.py`` can render a per-language PDF (``pdfs/en.pdf`` / ``pdfs/ru.pdf``).
+``build_pdf.py`` can render a per-language PDF (``pdfs/<slug>-en.pdf`` / ``pdfs/<slug>-ru.pdf``).
 
   python3 scripts/split_lang.py projects/<slug>/index.md en  > /tmp/en.md
 """
