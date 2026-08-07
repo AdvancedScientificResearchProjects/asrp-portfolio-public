@@ -328,7 +328,7 @@ def fuzzy_name(candidates, name, threshold):
 
 Two conclusions followed from this and shaped the design: (1) the problem can't be solved on the read side alone, because the ERP re-resolves the reference at write time; (2) therefore, a write-time blocked-item error has to be treated as a **recoverable structured signal**, not a hard failure — the pipeline parses the problematic reference out of the German error text, finds an unblocked counterpart by `itemNo`, substitutes it, and retries creation **exactly once**.
 
-The limitation sits inside the Business Central API itself, not in the product's own code — a local workaround, however careful, doesn't make it any smaller.
+The limitation sits inside the Business Central API itself, not in the product's own code — a local workaround, however careful, doesn't make it any smaller. So it was taken up with the Business Central side directly, as a question about the import endpoint's contract, rather than being silently absorbed as a permanent workaround: the recovery path above is what keeps orders flowing while the underlying constraint is discussed with the vendor.
 
 **Escalation, not a guess.** If only blocked references exist and there's no unblocked counterpart, the order is not created. The reply names the specific item and states that the reference needs to be unblocked in Business Central.
 
@@ -347,7 +347,7 @@ The limitation sits inside the Business Central API itself, not in the product's
 
 Из этого следуют два вывода, определившие дизайн: (1) задачу невозможно решить только на стороне чтения, потому что ERP переразрешает ссылку на стороне записи; (2) значит, ошибка записи о заблокированной позиции должна трактоваться как **восстановимый структурированный сигнал**, а не как жёсткий отказ — конвейер разбирает проблемную ссылку из немецкого текста ошибки, находит неблокированный аналог по `itemNo`, подставляет его и повторяет создание **ровно один раз**.
 
-Ограничение находится не в коде продукта, а в самом API Business Central — локальный обход, каким бы аккуратным он ни был, не делает его меньше.
+Ограничение находится не в коде продукта, а в самом API Business Central — локальный обход, каким бы аккуратным он ни был, не делает его меньше. Поэтому вопрос был вынесен на сторону Business Central напрямую — как вопрос о контракте эндпоинта импорта, а не молча принят как постоянный обходной путь: описанное выше восстановление держит поток заказов, пока само ограничение обсуждается с вендором.
 
 **Эскалация, а не догадка.** Если существуют только заблокированные ссылки и неблокированного аналога нет — заказ не создаётся. В ответе называется конкретный артикул и указывается, что ссылку нужно разблокировать в Business Central.
 
