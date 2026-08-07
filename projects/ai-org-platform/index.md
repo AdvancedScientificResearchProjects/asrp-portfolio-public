@@ -67,7 +67,7 @@ The product thesis: **small and mid-sized businesses want AI agents doing real b
 
 Before this platform, standing up such an agent meant bespoke prompt engineering, a custom integration per channel, and a hand-rolled tenant/permissions layer for every customer. The objective was a **single product** where agent definition, knowledge ingestion, tool wiring, multi-tenant isolation, and multi-channel deployment are all first-class, reusable primitives — so onboarding a new business is configuration, not a new project.
 
-This case study is the **operator/SaaS story**; the agent-developer infrastructure it sits on — the SDK/runtime contract that agents are built against — is a separate line of work, covered in [Cogit Agent SDK/Runtime](../cogit-agent-sdk-runtime/).
+This case study is the **operator/SaaS story**. The engine's next milestone — turning the agent primitives grown here into an explicit SDK/runtime contract that agents are written against — is covered in [Cogit Agent SDK/Runtime](../cogit-agent-sdk-runtime/).
 
 **RU:**
 
@@ -75,7 +75,7 @@ This case study is the **operator/SaaS story**; the agent-developer infrastructu
 
 До этой платформы развёртывание такого агента означало кастомный prompt engineering, отдельную интеграцию под каждый канал и самодельный слой тенантов/прав для каждого клиента. Цель — **единый продукт**, где определение агента, приём знаний, подключение инструментов, мультитенантная изоляция и мультиканальное развёртывание — полноценные переиспользуемые примитивы, так что подключение нового бизнеса становится настройкой, а не отдельным проектом.
 
-Этот кейс — **история оператора/SaaS**; агент-разработческая инфраструктура, на которой он стоит, — контракт SDK/рантайма, под который пишутся агенты, — отдельное направление работ, описанное в [Cogit Agent SDK/Runtime](../cogit-agent-sdk-runtime/).
+Этот кейс — **история оператора/SaaS**. Следующая веха развития движка — превращение выросших здесь агентских примитивов в явный контракт SDK/рантайма, под который пишутся агенты, — описана в [Cogit Agent SDK/Runtime](../cogit-agent-sdk-runtime/).
 
 ## 3. What was built / Что было реализовано
 
@@ -729,11 +729,11 @@ The core entities are **Tenant, User, Agent, DataSource, Deployment, Tool, and C
 
 **EN:**
 
-**Status: production, active development.** The platform is a hosted multi-tenant SaaS (invite-only). Direction of travel: broader channel coverage, richer authoring, and deeper analytics. The agent-developer infrastructure underneath — the SDK/runtime contract that agents are built against — is a separate line of work, covered in [Cogit Agent SDK/Runtime](../cogit-agent-sdk-runtime/).
+**Status: production, active development.** The platform is a hosted multi-tenant SaaS (invite-only). Direction of travel: broader channel coverage, richer authoring, and deeper analytics. The engine's next milestone — formalizing these agent primitives into an SDK/runtime contract — is covered in [Cogit Agent SDK/Runtime](../cogit-agent-sdk-runtime/).
 
 **RU:**
 
-**Статус: продакшн, активная разработка.** Платформа — хостируемый мультитенантный SaaS (только по инвайтам). Направление развития: более широкое покрытие каналов, более богатый авторинг и глубокая аналитика. Агент-разработческая инфраструктура под ней — контракт SDK/рантайма, под который пишутся агенты, — отдельное направление работ, описанное в [Cogit Agent SDK/Runtime](../cogit-agent-sdk-runtime/).
+**Статус: продакшн, активная разработка.** Платформа — хостируемый мультитенантный SaaS (только по инвайтам). Направление развития: более широкое покрытие каналов, более богатый авторинг и глубокая аналитика. Следующая веха развития движка — оформление этих агентских примитивов в контракт SDK/рантайма — описана в [Cogit Agent SDK/Runtime](../cogit-agent-sdk-runtime/).
 
 ## 11. What ASRP delivered / Что реализовал ASRP
 

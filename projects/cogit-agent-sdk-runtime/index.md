@@ -3,9 +3,9 @@
 **Delivered by:** ASRP · **Role:** SDK/Runtime contract architecture, decision log, manifest and capabilities proposals, security fixes · **Engagement type:** Contract · **Domain:** Infrastructure for AI-agent developers
 **Реализовано:** ASRP · **Роль:** Архитектура контракта SDK/Runtime, decision log, предложения по манифесту и capabilities, security-фиксы · **Тип сотрудничества:** Контракт · **Домен:** Инфраструктура для разработчиков ИИ-агентов
 
-**EN:** This is the developer-infrastructure line beneath a no-code platform for business AI agents: the contract between an SDK that owns the agent loop and a runtime that hosts it. The case describes the architecture of that contract — and the parts of it that run in production today, from tool-call budgets to a security fix in the human-approval flow.
+**EN:** This is the next milestone in the engine behind a no-code platform for business AI agents: turning primitives that grew inside the product into an explicit contract between an SDK that owns the agent loop and a runtime that hosts it. The case describes the architecture of that contract — and the parts of it that run in production today, from tool-call budgets to a security fix in the human-approval flow.
 
-**RU:** Это линия инфраструктуры для разработчиков под no-code платформой бизнес-ИИ-агентов: контракт между SDK, которому принадлежит агентный цикл, и рантаймом, который его хостит. Кейс описывает архитектуру этого контракта — и те его части, которые работают в продакшне сегодня, от бюджета вызовов инструментов до security-фикса в flow одобрения человеком.
+**RU:** Это следующая веха развития движка за no-code платформой бизнес-ИИ-агентов: превращение примитивов, выросших внутри продукта, в явный контракт между SDK, которому принадлежит агентный цикл, и рантаймом, который его хостит. Кейс описывает архитектуру этого контракта — и те его части, которые работают в продакшне сегодня, от бюджета вызовов инструментов до security-фикса в flow одобрения человеком.
 
 ## Quick Navigation / Быстрая навигация
 
@@ -653,7 +653,7 @@ ASRP отвечал за архитектуру контракта между SD
 
 **EN:**
 
-- **What is this line of work, in one sentence?** The developer infrastructure beneath a no-code agent platform: an SDK that owns the agent loop and the exchange format, a runtime that hosts it, a reference template, and a core repository holding the specs and the decision log.
+- **What is this line of work, in one sentence?** The next stage of the engine behind a no-code agent platform: an SDK that owns the agent loop and the exchange format, a runtime that hosts it, a reference template, and a core repository holding the specs and the decision log.
 - **What from this work runs in production?** A TOCTOU fix in the human-approval flow (full PR/test-plan/review/merge cycle), tool-call-budget enforcement in the agent loop, the function-registry loader (Proposal 010), and the `requires_approval` / `exposed_as_tool` manifest annotations.
 - **What was the security issue exactly?** In the human-in-the-loop approval flow it was possible to approve one payload and execute another from a resubmitted request, and to replay a single approval identifier. The fix executes the approved payload rather than the resubmitted one, and consumes the approval last so a rejected request can't burn it.
 - **Was the "capabilities service" actually built?** As a concept of declaring capabilities in the agent manifest, yes — and the `requires_approval` / `exposed_as_tool` annotations are the working part of it. As a separate service, no; the fuller manifest-level `capabilities:` block remains a specified refinement.
@@ -661,7 +661,7 @@ ASRP отвечал за архитектуру контракта между SD
 
 **RU:**
 
-- **Что это за линия работ, в одном предложении?** Инфраструктура для разработчиков под no-code платформой агентов: SDK, которому принадлежат агентный цикл и формат обмена, рантайм, который его хостит, эталонный шаблон и core-репозиторий со спецификациями и decision log.
+- **Что это за линия работ, в одном предложении?** Следующий этап развития движка за no-code платформой агентов: SDK, которому принадлежат агентный цикл и формат обмена, рантайм, который его хостит, эталонный шаблон и core-репозиторий со спецификациями и decision log.
 - **Что из этой работы работает в продакшне?** TOCTOU-фикс в flow одобрения человеком (полный цикл PR/тест-план/ревью/мерж), enforcement бюджета вызовов инструментов в агентном цикле, загрузчик function-registry (Proposal 010) и манифестные аннотации `requires_approval` / `exposed_as_tool`.
 - **В чём именно была проблема безопасности?** Во flow одобрения человеком можно было одобрить один payload, а исполнить другой из повторного запроса, и переиграть один идентификатор одобрения. Фикс исполняет одобренный payload вместо присланного повторно и списывает одобрение последним, чтобы отклонённый запрос не мог его сжечь.
 - **«Capabilities service» действительно построен?** Как концепция декларации возможностей в манифесте агента — да, и аннотации `requires_approval` / `exposed_as_tool` являются её работающей частью. Как отдельный сервис — нет; более полный блок `capabilities:` уровня манифеста остаётся специфицированным уточнением.
