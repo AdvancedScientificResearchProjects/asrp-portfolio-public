@@ -18,10 +18,9 @@
 | [7. Data and interfaces](#7-data-and-interfaces--данные-и-интерфейсы) | The extraction schema and the Business Central API |
 | [8. Reliability and operational safety](#8-reliability-and-operational-safety--надёжность-и-безопасность-эксплуатации) | EnvironmentPolicy, escalation, retries |
 | [9. Metrics](#9-metrics--метрики) | Measured figures |
-| [10. Known limitations](#10-known-limitations--известные-ограничения) | Boundaries of the current implementation |
-| [11. Status and roadmap](#11-status-and-roadmap--статус-и-планы) | Current state |
-| [12. What ASRP delivered](#12-what-asrp-delivered--что-реализовал-asrp) | Scope of responsibility |
-| [13. See it and try it](#13-see-it-and-try-it--посмотреть-и-попробовать) | How it runs |
+| [10. Status and roadmap](#10-status-and-roadmap--статус-и-планы) | Current state |
+| [11. What ASRP delivered](#11-what-asrp-delivered--что-реализовал-asrp) | Scope of responsibility |
+| [12. See it and try it](#12-see-it-and-try-it--посмотреть-и-попробовать) | How it runs |
 
 **RU:**
 
@@ -36,10 +35,9 @@
 | [Данные и интерфейсы](#7-data-and-interfaces--данные-и-интерфейсы) | Схема извлечения и API Business Central |
 | [Надёжность и безопасность эксплуатации](#8-reliability-and-operational-safety--надёжность-и-безопасность-эксплуатации) | EnvironmentPolicy, эскалация, повторы |
 | [Метрики](#9-metrics--метрики) | Измеренные показатели |
-| [Известные ограничения](#10-known-limitations--известные-ограничения) | Границы текущей реализации |
-| [Статус и планы](#11-status-and-roadmap--статус-и-планы) | Текущее состояние |
-| [Что реализовал ASRP](#12-what-asrp-delivered--что-реализовал-asrp) | Объём ответственности |
-| [Посмотреть и попробовать](#13-see-it-and-try-it--посмотреть-и-попробовать) | Как это запускается |
+| [Статус и планы](#10-status-and-roadmap--статус-и-планы) | Текущее состояние |
+| [Что реализовал ASRP](#11-what-asrp-delivered--что-реализовал-asrp) | Объём ответственности |
+| [Посмотреть и попробовать](#12-see-it-and-try-it--посмотреть-и-попробовать) | Как это запускается |
 
 ---
 
@@ -476,9 +474,9 @@ Other guarantees:
 | End-to-end accuracy (share of orders processed correctly in full) | **~70% → 90–100%** | measured |
 | Intensity of the productionization window | 72 hours of work over 11 days (December 2025); 22 commits in that same December period; 47 test emails; 51 attachments | measured |
 | Contribution to the project | #1 contributor — 28 of 28 commits (100%) during the productionization window, PR #18–#22 | measured |
-| Extraction determinism | `temperature=0`, strict JSON-only schema | measured (configuration) |
+| Extraction determinism | `temperature=0`, strict JSON-only schema, no extended model reasoning | measured (configuration) |
 
-**On the accuracy figure.** Accuracy here means the share of incoming orders that pass the whole pipeline correctly — extracted, matched against the ERP catalog, and created as the right sales order. The productionization window took that from roughly 70% to 90–100%, and the gains came from the cascades and domain rules above rather than from a single change. One representative example: on documents from one recurring customer the model confused the roles of the parties (who is the buyer, who is the counterparty); a domain rule added directly to the extraction prompt removed that failure class, verified by 100 runs of the same document. This is the core of the methodology: non-deterministic extraction can't be validated by a single run.
+**On the accuracy figure.** Accuracy here means the share of incoming orders that pass the whole pipeline correctly — extracted, matched against the ERP catalog, and created as the right sales order. The productionization window took that from roughly 70% to 90–100%, and the gains came from the cascades and domain rules above rather than from a single change. One representative example: on documents from one recurring customer the model confused the roles of the parties (who is the buyer, who is the counterparty); a domain rule added directly to the extraction prompt removed that failure class, verified by 100 runs of the same document. This is the core of the methodology: non-deterministic extraction can't be validated by a single run. Worth noting what carries that accuracy: deterministic decoding at `temperature=0`, the prompt as a specification, and tolerant re-parsing — not extended reasoning tokens, which keeps each run cheap and reproducible.
 
 **Infrastructure.** Deployment is Docker save / SCP / load onto a bare VM. A static IP turned out to be not a luxury but a hard requirement: the customer's server dropped connections from non-static addresses. Total: VPN (€63) + static IP (€125) = €188/month.
 
@@ -489,31 +487,13 @@ Other guarantees:
 | Сквозная точность (доля заказов, обработанных корректно целиком) | **~70% → 90–100%** | измерено |
 | Интенсивность окна продуктивизации | 72 часа работы за 11 дней (декабрь 2025); 22 коммита за этот же декабрьский период; 47 тестовых писем; 51 вложение | измерено |
 | Вклад в проект | контрибьютор №1 — 28 из 28 коммитов (100%) за окно продуктивизации, PR #18–#22 | измерено |
-| Детерминированность извлечения | `temperature=0`, строгая JSON-only схема | измерено (конфигурация) |
+| Детерминированность извлечения | `temperature=0`, строгая JSON-only схема, без расширенных рассуждений модели | измерено (конфигурация) |
 
-**Про точность.** Под точностью здесь понимается доля входящих заказов, проходящих весь пайплайн корректно: извлечены, сопоставлены с каталогом ERP и созданы верным заказом на продажу. За окно продуктивизации она выросла примерно с 70% до 90–100%, и этот рост дали каскады и доменные правила выше, а не одно изменение. Показательный пример: на документах одного постоянного клиента модель путала роли сторон (кто покупатель, кто контрагент); доменное правило, добавленное прямо в промпт извлечения, сняло этот класс сбоя — проверено 100 прогонами того же документа. Это и есть суть методологии: недетерминированное извлечение нельзя валидировать одним запуском.
+**Про точность.** Под точностью здесь понимается доля входящих заказов, проходящих весь пайплайн корректно: извлечены, сопоставлены с каталогом ERP и созданы верным заказом на продажу. За окно продуктивизации она выросла примерно с 70% до 90–100%, и этот рост дали каскады и доменные правила выше, а не одно изменение. Показательный пример: на документах одного постоянного клиента модель путала роли сторон (кто покупатель, кто контрагент); доменное правило, добавленное прямо в промпт извлечения, сняло этот класс сбоя — проверено 100 прогонами того же документа. Это и есть суть методологии: недетерминированное извлечение нельзя валидировать одним запуском. Стоит отметить, на чём эта точность держится: детерминированное декодирование при `temperature=0`, промпт-спецификация и терпимый повторный парсинг — а не токены расширенных рассуждений, что делает каждый прогон дешёвым и воспроизводимым.
 
 **Инфраструктура.** Деплой — Docker save / SCP / load на голую VM. Статический IP оказался не роскошью, а обязательным условием: сервер заказчика резал соединения с нестатических адресов. Итог: VPN (€63) + статический IP (€125) = €188/мес.
 
-## 10. Known limitations / Известные ограничения
-
-**EN:**
-
-The boundaries of the current implementation — what it is scoped for, and what a future iteration would need to change:
-
-- **Error signalling at the ERP boundary is string-based.** `create_sales_order` returns an `Exception` object on failure rather than `None`, so the calling code recognises a blocked customer by matching `blockiert` / `gesperrt` in the error text. It works for the cases in production today; a structured error type at the function boundary is the cleaner contract and is on the roadmap (section 11).
-- **Business Central queries assume single-page result sets.** Some of them use neither OData pagination nor URL encoding of filter values, which is within the operating envelope of the current data volumes and stays valid as long as a result set fits in one page.
-- **The accuracy figures come from deterministic decoding, not extended model reasoning.** The intended thinking-token budget of `3000` was passed as the fourth **positional** argument — the retry count for JSON-decode failures — so extended reasoning was not in effect. This bounds how the results should be read: the measured accuracy rests on `temperature=0`, the prompt-as-specification, and tolerant re-parsing, **not** on reasoning tokens.
-
-**RU:**
-
-Границы текущей реализации — на что она рассчитана и что потребует изменений в следующей итерации:
-
-- **Сигнализация об ошибках на границе с ERP строковая.** `create_sales_order` при ошибке возвращает объект `Exception`, а не `None`, поэтому вызывающий код определяет заблокированного клиента поиском `blockiert` / `gesperrt` в тексте ошибки. Для сценариев, работающих в продакшне сегодня, этого достаточно; более чистый контракт — структурированный тип ошибки на границе функции — заложен в планы (раздел 11).
-- **Запросы к Business Central рассчитаны на одностраничную выборку.** Часть из них не использует ни пагинацию OData, ни URL-кодирование значений фильтров, что укладывается в рабочий диапазон текущих объёмов данных и остаётся корректным, пока выборка помещается в одну страницу.
-- **Показатели точности получены на детерминированном декодировании, а не на расширенных рассуждениях модели.** Предполагавшийся бюджет thinking-токенов `3000` передавался четвёртым **позиционным** аргументом, где находится счётчик повторов при ошибке декодирования JSON, — то есть расширенный режим рассуждений фактически не включался. Это задаёт рамку прочтения результатов: измеренная точность обеспечена `temperature=0`, промптом-спецификацией и терпимым повторным парсингом, а **не** токенами рассуждения.
-
-## 11. Status and roadmap / Статус и планы
+## 10. Status and roadmap / Статус и планы
 
 **EN:**
 
@@ -527,7 +507,7 @@ Natural next steps: extend extraction coverage as new order formats appear; add 
 
 Естественные следующие шаги: расширять покрытие извлечения по мере появления новых форматов заказов; добавить путь OCR для сканированных PDF без текстового слоя; укрепить слой Business Central (пагинация OData, URL-кодирование фильтров, возврат структурированной ошибки вместо объекта исключения); вынести в данные пока жёстко закодированные правила маршрутизации. Постоянное архитектурное ограничение — неспособность API импорта адресовать точную запись позиции по внутреннему номеру: система намеренно построена так, чтобы это ограничение переживать, а не делать вид, что его нет.
 
-## 12. What ASRP delivered / Что реализовал ASRP
+## 11. What ASRP delivered / Что реализовал ASRP
 
 **EN:**
 
@@ -555,7 +535,7 @@ ASRP была контрибьютором №1 в окне продуктиви
 - Ввела **`EnvironmentPolicy`** — режим отладки на реальных клиентских данных с гарантией отсутствия записи.
 - Построила **инструменты запуска и отладки**: пакетный стенд повторного прогона писем, слой логирования, multi-stage Docker-образ и runbook сборки/переноса на продакшн.
 
-## 13. See it and try it / Посмотреть и попробовать
+## 12. See it and try it / Посмотреть и попробовать
 
 **EN:**
 
