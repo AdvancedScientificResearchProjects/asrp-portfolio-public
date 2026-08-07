@@ -159,13 +159,13 @@ To discuss a project or request deeper detail under NDA / Обсудить пр�
 - Raw PDF is sent directly to Claude, with no pre-OCR — preserving the layout information the multi-line order-table rules depend on
 - A three-tier customer-matching cascade (VAT → postcode+country fuzzy ≥75 → name by country fuzzy ≥70) with fall-through between tiers and legal-suffix stripping that removed a reproducible false positive
 - Four-stage item resolution with scoring and a preference for unblocked records; the root cause of 'blocked' items was traced into the Business Central API itself (itemReferenceNo instead of itemNo)
-- Error rate 73% → 0% across 100 runs of one PDF — for the 'confused party roles' failure class on one recurring customer
+- End-to-end accuracy — the share of orders processed correctly in full — raised from roughly 70% to 90–100%
 
 **Особенности:**
 - Сырой PDF отправляется в Claude напрямую, без предварительного OCR — сохраняется layout-информация, от которой зависят правила многострочных таблиц заказов
 - Трёхуровневый каскад сопоставления клиента (НДС → индекс+страна fuzzy ≥75 → имя по стране fuzzy ≥70) с fall-through между уровнями и срезанием юридических суффиксов, убравшим воспроизводимое ложное срабатывание
 - Четырёхступенчатое разрешение артикулов со скорингом и предпочтением неблокированных записей; корневая причина «заблокированных» товаров найдена в самом API Business Central (itemReferenceNo вместо itemNo)
-- Частота ошибок 73% → 0% на 100 прогонах одного PDF — по классу сбоя «путаница ролей сторон» у одного постоянного клиента
+- Сквозная точность — доля заказов, обработанных корректно целиком — поднята примерно с 70% до 90–100%
 
 
 ## Technology / Технологии

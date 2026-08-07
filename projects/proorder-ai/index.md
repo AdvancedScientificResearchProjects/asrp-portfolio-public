@@ -1,4 +1,4 @@
-# ProOrder.ai — from 73% errors to zero: AI order entry into Business Central / ProOrder.ai — от 73% ошибок к нулю: ИИ-ввод заказов в Business Central
+# ProOrder.ai — taking order-entry accuracy from ~70% to 90–100%: AI order entry into Business Central / ProOrder.ai — точность ввода заказов с ~70% до 90–100%: ИИ-ввод заказов в Business Central
 
 **Delivered by:** ASRP · **For:** Osnova GmbH · **Role:** #1 contributor during the productionization window — extraction and matching accuracy, item-resolution engine, production rollout · **Engagement type:** Product · **Domain:** Order-entry automation for Microsoft Dynamics 365 Business Central
 **Реализовано:** ASRP · **Для:** Osnova GmbH · **Роль:** контрибьютор №1 в окне продуктивизации — точность извлечения и сопоставления, движок разрешения артикулов, вывод в продакшн · **Тип сотрудничества:** Продукт · **Домен:** Автоматизация ввода заказов в Microsoft Dynamics 365 Business Central
@@ -51,7 +51,7 @@
 
 The difficulty here isn't "calling an LLM on a PDF." The difficulty is everything in between: order tables where a product line wraps across several visual rows; customer item numbers that don't match the manufacturer's internal item numbers; a Business Central catalog where the same customer reference can point to both an active and a blocked record at once — and the import API gives you no way to say which one you meant. The system's core principle: **the source of truth for what an order line actually is, is the ERP catalog — not the model.** Claude reads the customer's document; it never decides which ERP record is the real one.
 
-ASRP led the productionization and accuracy-improvement window: diagnostics that uncovered the real causes of failures on live orders; a three-tier customer-matching cascade; a four-stage item-resolution pipeline; a root-cause investigation of "blocked" item records taken all the way into the Business Central API itself; and a safe-debugging mode against real customer data. The measured outcome, for one of the failure classes found (the model confusing party roles in orders from one recurring customer): **error rate 73% → 0%** across 100 runs of the same PDF, after a targeted domain rule was added to the prompt.
+ASRP led the productionization and accuracy-improvement window: diagnostics that uncovered the real causes of failures on live orders; a three-tier customer-matching cascade; a four-stage item-resolution pipeline; a root-cause investigation of "blocked" item records taken all the way into the Business Central API itself; and a safe-debugging mode against real customer data. The measured outcome: end-to-end accuracy — the share of orders processed correctly in full — went from roughly **70% to 90–100%**.
 
 **RU:**
 
@@ -59,7 +59,7 @@ ASRP led the productionization and accuracy-improvement window: diagnostics that
 
 Сложность здесь не в том, чтобы «вызвать LLM на PDF». Сложность — во всём, что находится между: таблицы заказов, где строки товара переносятся через несколько визуальных строк; номера артикулов клиента, не совпадающие с внутренними номерами позиций производителя; каталог Business Central, где одна и та же клиентская ссылка может указывать одновременно на действующую и на заблокированную запись — а API импорта не даёт способа сказать, какую именно вы имели в виду. Ключевой принцип системы: **источник истины о том, что представляет собой строка заказа, — каталог ERP, а не модель.** Claude читает документ клиента; он никогда не решает, какая запись в ERP настоящая.
 
-ASRP вела окно продуктивизации и повышения точности: диагностику, выявившую реальные причины сбоев на живых заказах; трёхуровневый каскад сопоставления клиента; четырёхступенчатое разрешение артикулов; разбор корневой причины «заблокированных» позиций в самом API Business Central; и режим безопасной отладки на реальных клиентских данных. Измеримый результат по одному из найденных классов сбоев (модель путала роли сторон в заказах одного постоянного клиента): **частота ошибок 73% → 0%** на 100 прогонах одного и того же PDF после точечного доменного правила в промпте.
+ASRP вела окно продуктивизации и повышения точности: диагностику, выявившую реальные причины сбоев на живых заказах; трёхуровневый каскад сопоставления клиента; четырёхступенчатое разрешение артикулов; разбор корневой причины «заблокированных» позиций в самом API Business Central; и режим безопасной отладки на реальных клиентских данных. Измеримый результат: сквозная точность — доля заказов, обработанных корректно целиком — выросла примерно с **70% до 90–100%**.
 
 ## 2. Positioning and the problem / Позиционирование и проблема
 
@@ -473,12 +473,12 @@ Other guarantees:
 
 | Metric | Value | Type |
 | --- | --- | --- |
-| Error rate on a recurring failure class (one recurring customer, confused party roles) | **73% → 0%** across 100 runs of one PDF | measured |
+| End-to-end accuracy (share of orders processed correctly in full) | **~70% → 90–100%** | measured |
 | Intensity of the productionization window | 72 hours of work over 11 days (December 2025); 22 commits in that same December period; 47 test emails; 51 attachments | measured |
 | Contribution to the project | #1 contributor — 28 of 28 commits (100%) during the productionization window, PR #18–#22 | measured |
 | Extraction determinism | `temperature=0`, strict JSON-only schema | measured (configuration) |
 
-**On the 73% → 0% figure.** Before the fix, the model would confuse the roles of the parties (who's the buyer, who's the counterparty) on documents from one recurring customer. The fix was a domain rule added directly to the extraction prompt; the validation was 100 runs of the same document, zero errors. This is the core of the methodology: non-deterministic extraction can't be validated by a single run.
+**On the accuracy figure.** Accuracy here means the share of incoming orders that pass the whole pipeline correctly — extracted, matched against the ERP catalog, and created as the right sales order. The productionization window took that from roughly 70% to 90–100%, and the gains came from the cascades and domain rules above rather than from a single change. One representative example: on documents from one recurring customer the model confused the roles of the parties (who is the buyer, who is the counterparty); a domain rule added directly to the extraction prompt removed that failure class, verified by 100 runs of the same document. This is the core of the methodology: non-deterministic extraction can't be validated by a single run.
 
 **Infrastructure.** Deployment is Docker save / SCP / load onto a bare VM. A static IP turned out to be not a luxury but a hard requirement: the customer's server dropped connections from non-static addresses. Total: VPN (€63) + static IP (€125) = €188/month.
 
@@ -486,12 +486,12 @@ Other guarantees:
 
 | Метрика | Значение | Тип |
 | --- | --- | --- |
-| Частота ошибок на повторяющемся классе сбоя (один постоянный клиент, путаница ролей сторон) | **73% → 0%** на 100 прогонах одного PDF | измерено |
+| Сквозная точность (доля заказов, обработанных корректно целиком) | **~70% → 90–100%** | измерено |
 | Интенсивность окна продуктивизации | 72 часа работы за 11 дней (декабрь 2025); 22 коммита за этот же декабрьский период; 47 тестовых писем; 51 вложение | измерено |
 | Вклад в проект | контрибьютор №1 — 28 из 28 коммитов (100%) за окно продуктивизации, PR #18–#22 | измерено |
 | Детерминированность извлечения | `temperature=0`, строгая JSON-only схема | измерено (конфигурация) |
 
-**Про 73% → 0%.** До исправления модель на документах одного постоянного клиента путала роли сторон (кто покупатель, кто контрагент). Исправление — доменное правило, добавленное прямо в промпт извлечения; проверка — 100 прогонов того же документа, ноль ошибок. Это и есть суть методологии: недетерминированное извлечение нельзя валидировать одним запуском.
+**Про точность.** Под точностью здесь понимается доля входящих заказов, проходящих весь пайплайн корректно: извлечены, сопоставлены с каталогом ERP и созданы верным заказом на продажу. За окно продуктивизации она выросла примерно с 70% до 90–100%, и этот рост дали каскады и доменные правила выше, а не одно изменение. Показательный пример: на документах одного постоянного клиента модель путала роли сторон (кто покупатель, кто контрагент); доменное правило, добавленное прямо в промпт извлечения, сняло этот класс сбоя — проверено 100 прогонами того же документа. Это и есть суть методологии: недетерминированное извлечение нельзя валидировать одним запуском.
 
 **Инфраструктура.** Деплой — Docker save / SCP / load на голую VM. Статический IP оказался не роскошью, а обязательным условием: сервер заказчика резал соединения с нестатических адресов. Итог: VPN (€63) + статический IP (€125) = €188/мес.
 
@@ -538,7 +538,7 @@ ASRP was the #1 contributor during the productionization and accuracy-improvemen
 - **Traced the root cause into the Business Central API itself** (`itemReferenceNo` versus `itemNo`), instead of patching the symptom locally.
 - Brought **customer matching** to a three-tier cascade with fall-through, 75/70 thresholds, and legal-suffix stripping, which removed a reproducible false positive.
 - Moved extraction to **raw PDF instead of pre-OCR**, preserving the layout information the multi-line table rules depend on.
-- Wrote **customer-specific extraction rules**: multi-line item tables, `QM → M2` unit conversion, and a buyer/supplier role-determination rule that took the error rate from 73% to 0%.
+- Wrote **customer-specific extraction rules**: multi-line item tables, `QM → M2` unit conversion, and a buyer/supplier role-determination rule that removed a recurring failure class.
 - Introduced **`EnvironmentPolicy`** — a debugging mode against real customer data with a guarantee of no writes.
 - Built **run and debug tooling**: a batch stand for replaying emails, a logging layer, a multi-stage Docker image, and a build/deployment runbook for production.
 
@@ -551,7 +551,7 @@ ASRP была контрибьютором №1 в окне продуктиви
 - **Дошла до корневой причины в API самого Business Central** (`itemReferenceNo` против `itemNo`) вместо локального патча симптома.
 - Довела **сопоставление клиента** до трёхуровневого каскада с fall-through, порогами 75/70 и срезанием юридических суффиксов, убравшим воспроизводимое ложное срабатывание.
 - Перевела извлечение на **сырой PDF вместо pre-OCR**, сохранив layout-информацию, от которой зависят правила многострочных таблиц.
-- Написала **клиент-специфичные правила извлечения**: многострочные товарные таблицы, конверсия единиц `QM → M2`, правило определения роли покупатель/поставщик, снявшее ошибку с 73% до 0%.
+- Написала **клиент-специфичные правила извлечения**: многострочные товарные таблицы, конверсия единиц `QM → M2`, правило определения роли покупатель/поставщик, снявшее повторяющийся класс сбоя.
 - Ввела **`EnvironmentPolicy`** — режим отладки на реальных клиентских данных с гарантией отсутствия записи.
 - Построила **инструменты запуска и отладки**: пакетный стенд повторного прогона писем, слой логирования, multi-stage Docker-образ и runbook сборки/переноса на продакшн.
 

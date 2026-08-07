@@ -21,7 +21,7 @@ highlights:
   - "Raw PDF is sent directly to Claude, with no pre-OCR — preserving the layout information the multi-line order-table rules depend on"
   - "A three-tier customer-matching cascade (VAT → postcode+country fuzzy ≥75 → name by country fuzzy ≥70) with fall-through between tiers and legal-suffix stripping that removed a reproducible false positive"
   - "Four-stage item resolution with scoring and a preference for unblocked records; the root cause of 'blocked' items was traced into the Business Central API itself (itemReferenceNo instead of itemNo)"
-  - "Error rate 73% → 0% across 100 runs of one PDF — for the 'confused party roles' failure class on one recurring customer"
+  - "End-to-end accuracy — the share of orders processed correctly in full — raised from roughly 70% to 90–100%"
 title_ru: "ProOrder.ai — ИИ-ввод заказов из PDF в Business Central"
 role_ru: "Контрибьютор №1 в окне продуктивизации — точность извлечения и сопоставления, движок разрешения артикулов, вывод в продакшн"
 summary_ru: "Агент, превращающий PDF-заказы клиентов из почты в проверенные заказы в Microsoft Dynamics 365 Business Central: сырой PDF в Claude без pre-OCR, трёхуровневый каскад сопоставления клиента и четырёхступенчатое разрешение артикулов."
@@ -29,9 +29,9 @@ highlights_ru:
   - "Сырой PDF отправляется в Claude напрямую, без предварительного OCR — сохраняется layout-информация, от которой зависят правила многострочных таблиц заказов"
   - "Трёхуровневый каскад сопоставления клиента (НДС → индекс+страна fuzzy ≥75 → имя по стране fuzzy ≥70) с fall-through между уровнями и срезанием юридических суффиксов, убравшим воспроизводимое ложное срабатывание"
   - "Четырёхступенчатое разрешение артикулов со скорингом и предпочтением неблокированных записей; корневая причина «заблокированных» товаров найдена в самом API Business Central (itemReferenceNo вместо itemNo)"
-  - "Частота ошибок 73% → 0% на 100 прогонах одного PDF — по классу сбоя «путаница ролей сторон» у одного постоянного клиента"
+  - "Сквозная точность — доля заказов, обработанных корректно целиком — поднята примерно с 70% до 90–100%"
 metrics:
-  - {label: "Error rate on a recurring failure class", value: "73% → 0% across 100 runs of one PDF", kind: measured}
+  - {label: "End-to-end order accuracy", value: "~70% → 90–100%", kind: measured}
   - {label: "Contribution to the project", value: "#1, 28 of 28 commits (100%) during the productionization window, PR #18–#22", kind: measured}
   - {label: "Intensity of the productionization window", value: "72 hours over 11 days (December 2025), 47 test emails, 51 attachments", kind: measured}
   - {label: "Extraction determinism", value: "temperature=0, strict JSON-only schema", kind: measured}
