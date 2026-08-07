@@ -221,7 +221,7 @@ graph TD
 
 - **Fall-through, not `None`.** If tier 2 finds candidates but none clears the threshold, the cascade **falls through to tier 3** instead of returning "customer not found." An earlier version broke the chain at the first failed tier and lost customers that tier 3 would have found.
 - **`fuzz.ratio`, not `token_sort_ratio`.** Word order in these company names is meaningful; token sorting blurs exactly the information that distinguishes similar legal entities.
-- **Stripping legal suffixes before comparison.** A real example from the logs: "Sika Werke GmbH" against "Wekre GmbH" scored ~72 — almost entirely from the shared "GmbH." After stripping the suffix, the score drops to ~53 and the false match disappears. The threshold alone didn't catch this error: the shared suffix systematically inflated the score for every pair at once.
+- **Stripping legal suffixes before comparison.** A representative case from the logs (names anonymized): "Musterwerke GmbH" against "Wemus GmbH" scored ~72 — almost entirely from the shared "GmbH." After stripping the suffix, the score drops to ~53 and the false match disappears. The threshold alone didn't catch this error: the shared suffix systematically inflated the score for every pair at once.
 
 **Why two different thresholds?** A postcode match already contributes its own signal, so within that group the bar is set higher (75) than for a bare name match across the whole country (70). And a match below the threshold returns **no customer**, not a plausible-but-wrong one: a false-positive customer is worse than an explicit escalation.
 
@@ -273,7 +273,7 @@ def fuzzy_name(candidates, name, threshold):
 
 - **Fall-through, а не `None`.** Если уровень 2 нашёл кандидатов, но ни один не добрал до порога, каскад **проваливается на уровень 3**, а не возвращает «клиент не найден». Ранняя версия обрывала цепочку на первом непрошедшем уровне и теряла клиентов, которых уровень 3 нашёл бы.
 - **`fuzz.ratio`, а не `token_sort_ratio`.** Порядок слов в названиях этих компаний значим; сортировка токенов размывает именно ту информацию, которая отличает похожие юрлица.
-- **Срезание юридических суффиксов перед сравнением.** Реальный пример из логов: «Sika Werke GmbH» против «Wekre GmbH» давали ~72 балла — почти целиком за счёт общего «GmbH». После срезания суффикса скор падает до ~53, и ложное совпадение исчезает. Порог сам по себе эту ошибку не ловил: общий суффикс систематически поднимал скор у всех пар сразу.
+- **Срезание юридических суффиксов перед сравнением.** Показательный случай из логов (названия изменены): «Musterwerke GmbH» против «Wemus GmbH» давали ~72 балла — почти целиком за счёт общего «GmbH». После срезания суффикса скор падает до ~53, и ложное совпадение исчезает. Порог сам по себе эту ошибку не ловил: общий суффикс систематически поднимал скор у всех пар сразу.
 
 **Почему два разных порога?** Совпадение по индексу уже вносит собственный сигнал, поэтому внутри этой группы планка выше (75), чем у голого совпадения по имени по всей стране (70). И совпадение ниже порога возвращает **отсутствие клиента**, а не правдоподобного-но-неверного: ложноположительный клиент хуже, чем явная эскалация.
 
