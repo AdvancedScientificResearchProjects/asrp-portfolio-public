@@ -55,7 +55,9 @@ code { font-family:'SF Mono',Menlo,Consolas,monospace; font-size:9pt; background
 pre { background:var(--code-bg); padding:10pt; border-radius:6px; overflow:auto; font-size:8.5pt; border:1px solid var(--line); page-break-inside:avoid; }
 pre code { background:none; padding:0; }
 pre.mermaid { background:none; border:none; text-align:center; padding:6pt 0; }
-pre.mermaid svg { max-width:100%; height:auto; }
+/* A4 text height is 265mm. Cap diagrams well under that so a tall one scales down to fit
+   the page it starts on instead of being pushed whole to the next, leaving a blank gap. */
+pre.mermaid svg { max-width:100%; max-height:180mm; width:auto; height:auto; }
 table { border-collapse:collapse; width:100%; margin:8pt 0; font-size:9pt; page-break-inside:avoid; }
 th,td { border:1px solid var(--line); padding:5pt 8pt; text-align:left; vertical-align:top; }
 th { background:var(--code-bg); font-weight:650; }
