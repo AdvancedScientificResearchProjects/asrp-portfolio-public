@@ -714,7 +714,7 @@ The core entities are **Tenant, User, Agent, DataSource, Deployment, Tool, and C
 | Metric | Value |
 | --- | --- |
 | Deployment channels per agent | 3 (web / Outlook / email) |
-| Agent authoring from prose | ~1 min (target) |
+| Agent authoring from prose | 1–5 min typical; up to 30 min for complex agents (measured) |
 | Contribution (both core repos) | #1, ~45% of commits |
 | Tenant isolation | PostgreSQL FORCE RLS + JWT tenant context |
 
@@ -723,7 +723,7 @@ The core entities are **Tenant, User, Agent, DataSource, Deployment, Tool, and C
 | Метрика | Значение |
 | --- | --- |
 | Каналов развёртывания на агента | 3 (web / Outlook / email) |
-| Авторинг агента из прозы | ~1 мин (цель) |
+| Авторинг агента из прозы | обычно 1–5 мин; до 30 мин для сложных агентов (измерено) |
 | Вклад (оба ключевых репозитория) | №1, ~45% коммитов |
 | Изоляция тенантов | PostgreSQL FORCE RLS + JWT-контекст тенанта |
 

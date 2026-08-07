@@ -21,7 +21,7 @@ summary: "Admin dashboard for building and deploying business AI agents across w
 highlights:
   - "Multi-tenant SaaS: PostgreSQL row-level security (FORCE RLS), JWT tenant context, invite-only auth"
   - "One agent, three deployment channels — website widget, Outlook add-in, and email processor"
-  - "Natural-language agent authoring: describe an agent in plain text, get a configured agent back in ~1 min"
+  - "Natural-language agent authoring: describe an agent in plain text, get a configured agent back — typically 1–5 min, up to 30 for complex ones"
   - "#1 contributor (~45%) across both core repos; owned the staging → production release flow"
 title_ru: "Cogit — мультитенантная платформа для AI-организаций"
 role_ru: "Основная разработка / контрибьютор №1 — мультитенантный бэкенд на NestJS, админ-панель на React, слой развёртывания агентов"
@@ -29,11 +29,11 @@ summary_ru: "Админ-панель для создания и развёрты
 highlights_ru:
   - "Мультитенантный SaaS: row-level security в PostgreSQL (FORCE RLS), JWT-контекст тенанта, авторизация только по инвайтам"
   - "Один агент — три канала развёртывания: виджет на сайте, надстройка Outlook и обработчик почты"
-  - "Авторинг агента на естественном языке: опишите агента текстом — получите настроенного агента примерно за 1 минуту"
+  - "Авторинг агента на естественном языке: опишите агента текстом — получите настроенного агента: обычно 1–5 минут, до 30 для сложных"
   - "Контрибьютор №1 (~45%) в обоих ключевых репозиториях; владел процессом релиза staging → production"
 metrics:
   - {label: "Deployment channels per agent", value: "3 (web / Outlook / email)", kind: measured}
-  - {label: "Agent authoring from prose", value: "~1 min", kind: target}
+  - {label: "Agent authoring from prose", value: "1–5 min typical, up to 30 min for complex agents", kind: measured}
   - {label: "Contribution (both core repos)", value: "#1, ~45% of commits", kind: measured}
 featured: 2
 verified_against_source: 2026-07-16

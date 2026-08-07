@@ -118,13 +118,13 @@ To discuss a project or request deeper detail under NDA / Обсудить пр�
 **Highlights:**
 - Multi-tenant SaaS: PostgreSQL row-level security (FORCE RLS), JWT tenant context, invite-only auth
 - One agent, three deployment channels — website widget, Outlook add-in, and email processor
-- Natural-language agent authoring: describe an agent in plain text, get a configured agent back in ~1 min
+- Natural-language agent authoring: describe an agent in plain text, get a configured agent back — typically 1–5 min, up to 30 for complex ones
 - #1 contributor (~45%) across both core repos; owned the staging → production release flow
 
 **Особенности:**
 - Мультитенантный SaaS: row-level security в PostgreSQL (FORCE RLS), JWT-контекст тенанта, авторизация только по инвайтам
 - Один агент — три канала развёртывания: виджет на сайте, надстройка Outlook и обработчик почты
-- Авторинг агента на естественном языке: опишите агента текстом — получите настроенного агента примерно за 1 минуту
+- Авторинг агента на естественном языке: опишите агента текстом — получите настроенного агента: обычно 1–5 минут, до 30 для сложных
 - Контрибьютор №1 (~45%) в обоих ключевых репозиториях; владел процессом релиза staging → production
 
 ### [Cogit Agent SDK / Runtime — the contract between the SDK and the agent runtime](projects/cogit-agent-sdk-runtime/) / [Cogit Agent SDK / Runtime — контракт между SDK и рантаймом агентов](projects/cogit-agent-sdk-runtime/)
