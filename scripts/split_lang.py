@@ -15,7 +15,8 @@ This turns that interleaved file back into a clean single-language markdown so t
 """
 import sys, re
 
-HEAD_RE = re.compile(r'^(#{1,6}\s+)(\d+\.\s+)?(.*)$')
+# Numbering may be multi-level ("5." or "5.1" or "3.1."); it is kept for both languages.
+HEAD_RE = re.compile(r'^(#{1,6}\s+)((?:\d+\.)*\d+\.?\s+)?(.*)$')
 
 
 def has_cyr(s):

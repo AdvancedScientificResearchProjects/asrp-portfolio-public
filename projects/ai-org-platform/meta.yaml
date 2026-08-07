@@ -37,4 +37,4 @@ metrics:
   - {label: "Contribution (both core repos)", value: "#1, ~45% of commits", kind: measured}
 featured: 2
 verified_against_source: 2026-07-16
-updated: 2026-07-19
+updated: 2026-08-07

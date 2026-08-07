@@ -109,6 +109,23 @@ def fix_mermaid(body):
                   body, flags=re.S)
 
 
+def strip_images(body):
+    """Replace local <img> with its alt text.
+
+    Case studies link demo videos as poster thumbnails (``[![alt](poster.jpg)](dir/)``).
+    The PDF is rendered from a temp dir, so those relative paths never resolve — and a
+    poster is useless in print anyway, since the video can't play. Dropping the <img> to
+    its alt text leaves a plain, clickable link. Remote and data: URIs are left alone.
+    """
+    def repl(m):
+        tag = m.group(0)
+        if re.search(r'src="(?:data:|https?://)', tag):
+            return tag
+        alt = re.search(r'alt="([^"]*)"', tag)
+        return html.escape(alt.group(1)) if alt else ""
+    return re.sub(r"<img\b[^>]*>", repl, body)
+
+
 def convert(md_path, pdf_path, org=None):
     md_path, pdf_path = pathlib.Path(md_path), pathlib.Path(pdf_path)
     pdf_path.parent.mkdir(parents=True, exist_ok=True)
@@ -118,7 +135,7 @@ def convert(md_path, pdf_path, org=None):
             org = (yaml.safe_load(meta_path.read_text()) or {}).get("org")
     body = subprocess.run(["pandoc", str(md_path), "-f", "markdown", "-t", "html", "--wrap=none"],
                           capture_output=True, text=True, check=True).stdout
-    doc = HTML_TMPL.format(css=CSS, letterhead=letterhead_html(org), body=fix_mermaid(body),
+    doc = HTML_TMPL.format(css=CSS, letterhead=letterhead_html(org), body=fix_mermaid(strip_images(body)),
                             mermaid=ensure_mermaid())
     with tempfile.NamedTemporaryFile("w", suffix=".html", dir=CACHE, delete=False) as f:
         f.write(doc); html_path = f.name

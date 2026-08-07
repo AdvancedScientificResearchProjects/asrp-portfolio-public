@@ -1,0 +1,43 @@
+title: "Cogit Agent SDK / Runtime — the contract between the SDK and the agent runtime"
+slug: cogit-agent-sdk-runtime
+type: client-engagement
+track: ai-organization
+org: asrp
+client: "Cogit"
+client_context: "A European SaaS vendor building a platform for creating and deploying business AI agents; this line of work is the developer infrastructure for agents (SDK, runtime, template)"
+domain: [agents-infrastructure, devtools]
+stack: [python, fastapi, anthropic]
+role: "SDK/Runtime contract architecture — decision log D1–D6, Context Envelope, loop engine, capabilities declaration in the agent manifest; ADR process; runtime security fixes"
+engagement: contract
+period: {start: 2025-10, end: null}
+status: active-development
+confidentiality: public
+links:
+  repo: ""
+  demo: ""
+  site: ""
+  docs: ""
+summary: "The SDK/runtime contract for agent developers: decision log D1–D6, Context Envelope, tool-call budget, hooks, capabilities in the manifest. In production: an approval-flow TOCTOU fix, tool budget, function registry."
+highlights:
+  - "Design rule: 'one owner per concern, guaranteed by CI' — exactly one agent loop, one exchange contract, one owner of the context format"
+  - "Decision log D1–D6 for the SDK/Runtime contract: the Context Envelope belongs to the SDK, LLM calls only go through the loop engine, hooks compose, v0 queue on HTTP claim/lease"
+  - "Found and closed a TOCTOU bug in the approval flow (bait-and-switch payload substitution): the approved payload is what executes, approval is consumed last — full PR/test-plan/review/merge cycle"
+  - "Shipped to production: tool-call-budget enforcement in the agent loop, the function-registry loader, and `requires_approval` / `exposed_as_tool` annotations in the agent manifest"
+title_ru: "Cogit Agent SDK / Runtime — контракт между SDK и рантаймом агентов"
+role_ru: "Архитектура контракта SDK/Runtime — decision log D1–D6, Context Envelope, loop engine, декларация возможностей агента в манифесте; ADR-процесс; security-фиксы рантайма"
+summary_ru: "Контракт SDK/рантайма для разработчиков агентов: decision log D1–D6, Context Envelope, бюджет вызовов инструментов, хуки, capabilities в манифесте. В продакшне: TOCTOU-фикс approval flow, бюджет, function registry."
+highlights_ru:
+  - "Правило дизайна «один владелец на заботу, с гарантией через CI»: ровно один агентный цикл, один контракт обмена, один владелец формата контекста"
+  - "Decision log D1–D6 для контракта SDK/Runtime: Context Envelope принадлежит SDK, LLM-вызовы только через loop engine, хуки компонуются, очередь v0 на HTTP claim/lease"
+  - "Найден и закрыт TOCTOU-баг approval flow (bait-and-switch payload substitution): исполняется одобренный payload, одобрение списывается последним — полный цикл PR/тест-план/ревью/мерж"
+  - "Отгружено в продакшн: enforcement бюджета вызовов инструментов в агентном цикле, загрузчик function-registry и аннотации `requires_approval` / `exposed_as_tool` в манифесте агента"
+metrics:
+  - {label: "Repositories in the line of work", value: "4 (core / agent-sdk / runtime / agent-template)", kind: measured}
+  - {label: "Decisions in the decision log", value: "6 (D1–D6)", kind: measured}
+  - {label: "Separate design proposals", value: "5 + ARCHITECTURE-ASSESSMENT.md", kind: measured}
+  - {label: "Attack scenarios covered by the approval-fix test plan", value: "3 (payload substitution, replay, matching resubmission)", kind: measured}
+  - {label: "Shipped to production from this line", value: "approval TOCTOU fix, tool budget, function registry, manifest annotations", kind: measured}
+  - {label: "Duplication reduction (BaseAgent)", value: "−1889 / −1138 lines", kind: measured}
+featured: null
+verified_against_source: 2026-08-07
+updated: 2026-08-07

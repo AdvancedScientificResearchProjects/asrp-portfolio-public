@@ -127,10 +127,50 @@ To discuss a project or request deeper detail under NDA / Обсудить пр�
 - Авторинг агента на естественном языке: опишите агента текстом — получите настроенного агента примерно за 1 минуту
 - Контрибьютор №1 (~45%) в обоих ключевых репозиториях; владел процессом релиза staging → production
 
+### [Cogit Agent SDK / Runtime — the contract between the SDK and the agent runtime](projects/cogit-agent-sdk-runtime/) / [Cogit Agent SDK / Runtime — контракт между SDK и рантаймом агентов](projects/cogit-agent-sdk-runtime/)
+*SDK/Runtime contract architecture — decision log D1–D6, Context Envelope, loop engine, capabilities declaration in the agent manifest; ADR process; runtime security fixes · 2025-10 – ongoing · active-development*
+*Архитектура контракта SDK/Runtime — decision log D1–D6, Context Envelope, loop engine, декларация возможностей агента в манифесте; ADR-процесс; security-фиксы рантайма · 2025-10 – наст. время · в активной разработке*
+
+**EN:** The SDK/runtime contract for agent developers: decision log D1–D6, Context Envelope, tool-call budget, hooks, capabilities in the manifest. In production: an approval-flow TOCTOU fix, tool budget, function registry.
+
+**RU:** Контракт SDK/рантайма для разработчиков агентов: decision log D1–D6, Context Envelope, бюджет вызовов инструментов, хуки, capabilities в манифесте. В продакшне: TOCTOU-фикс approval flow, бюджет, function registry.
+
+**Highlights:**
+- Design rule: 'one owner per concern, guaranteed by CI' — exactly one agent loop, one exchange contract, one owner of the context format
+- Decision log D1–D6 for the SDK/Runtime contract: the Context Envelope belongs to the SDK, LLM calls only go through the loop engine, hooks compose, v0 queue on HTTP claim/lease
+- Found and closed a TOCTOU bug in the approval flow (bait-and-switch payload substitution): the approved payload is what executes, approval is consumed last — full PR/test-plan/review/merge cycle
+- Shipped to production: tool-call-budget enforcement in the agent loop, the function-registry loader, and `requires_approval` / `exposed_as_tool` annotations in the agent manifest
+
+**Особенности:**
+- Правило дизайна «один владелец на заботу, с гарантией через CI»: ровно один агентный цикл, один контракт обмена, один владелец формата контекста
+- Decision log D1–D6 для контракта SDK/Runtime: Context Envelope принадлежит SDK, LLM-вызовы только через loop engine, хуки компонуются, очередь v0 на HTTP claim/lease
+- Найден и закрыт TOCTOU-баг approval flow (bait-and-switch payload substitution): исполняется одобренный payload, одобрение списывается последним — полный цикл PR/тест-план/ревью/мерж
+- Отгружено в продакшн: enforcement бюджета вызовов инструментов в агентном цикле, загрузчик function-registry и аннотации `requires_approval` / `exposed_as_tool` в манифесте агента
+
+### [ProOrder.ai — AI order entry from PDF into Business Central](projects/proorder-ai/) / [ProOrder.ai — ИИ-ввод заказов из PDF в Business Central](projects/proorder-ai/)
+*#1 contributor during the productionization window — extraction and matching accuracy, item-resolution engine, production rollout · 2025-12 – ongoing · production*
+*Контрибьютор №1 в окне продуктивизации — точность извлечения и сопоставления, движок разрешения артикулов, вывод в продакшн · 2025-12 – наст. время · продакшн*
+
+**EN:** An agent turning customers' PDF orders from email into verified sales orders in Microsoft Dynamics 365 Business Central: raw PDF into Claude with no pre-OCR, a three-tier customer cascade, and four-stage item resolution.
+
+**RU:** Агент, превращающий PDF-заказы клиентов из почты в проверенные заказы в Microsoft Dynamics 365 Business Central: сырой PDF в Claude без pre-OCR, трёхуровневый каскад сопоставления клиента и четырёхступенчатое разрешение артикулов.
+
+**Highlights:**
+- Raw PDF is sent directly to Claude, with no pre-OCR — preserving the layout information the multi-line order-table rules depend on
+- A three-tier customer-matching cascade (VAT → postcode+country fuzzy ≥75 → name by country fuzzy ≥70) with fall-through between tiers and legal-suffix stripping that removed a reproducible false positive
+- Four-stage item resolution with scoring and a preference for unblocked records; the root cause of 'blocked' items was traced into the Business Central API itself (itemReferenceNo instead of itemNo)
+- Error rate 73% → 0% across 100 runs of one PDF — for the 'confused party roles' failure class on one recurring customer
+
+**Особенности:**
+- Сырой PDF отправляется в Claude напрямую, без предварительного OCR — сохраняется layout-информация, от которой зависят правила многострочных таблиц заказов
+- Трёхуровневый каскад сопоставления клиента (НДС → индекс+страна fuzzy ≥75 → имя по стране fuzzy ≥70) с fall-through между уровнями и срезанием юридических суффиксов, убравшим воспроизводимое ложное срабатывание
+- Четырёхступенчатое разрешение артикулов со скорингом и предпочтением неблокированных записей; корневая причина «заблокированных» товаров найдена в самом API Business Central (itemReferenceNo вместо itemNo)
+- Частота ошибок 73% → 0% на 100 прогонах одного PDF — по классу сбоя «путаница ролей сторон» у одного постоянного клиента
+
 
 ## Technology / Технологии
 
-`anthropic` · `bandwidth` · `bun` · `docker` · `drizzle` · `fastapi` · `gemini` · `hono` · `jambonz` · `mysql` · `nats` · `nestjs` · `nodejs` · `postgresql` · `python` · `react` · `redis` · `trpc` · `typescript` · `ultravox`
+`anthropic` · `bandwidth` · `bun` · `business-central` · `docker` · `drizzle` · `fastapi` · `gemini` · `hono` · `jambonz` · `mysql` · `nats` · `nestjs` · `nodejs` · `postgresql` · `python` · `react` · `redis` · `sqlite` · `trpc` · `typescript` · `ultravox`
 
 
 ## Confidentiality / Конфиденциальность
@@ -146,11 +186,13 @@ To discuss a project or request deeper detail under NDA / Обсудить пр�
 | --- | --- | --- | --- | --- | --- |
 | [ai-org-platform](projects/ai-org-platform/) | client-engagement | saas-platform, ai-automation<br>SaaS-платформа, ИИ-автоматизация | 2025-10 – ongoing | production<br>продакшн | public<br>публичный |
 | [ai-voice-agent](projects/ai-voice-agent/) | client-engagement | voice-ai, telephony<br>голосовой ИИ, телефония | 2025-12 – 2026-04 | paused<br>приостановлен | public<br>публичный |
+| [cogit-agent-sdk-runtime](projects/cogit-agent-sdk-runtime/) | client-engagement | agents-infrastructure, devtools<br>инфраструктура агентов, инструменты разработки | 2025-10 – ongoing | active-development<br>в активной разработке | public<br>публичный |
 | [pbx-integration](projects/pbx-integration/) | client-engagement | telephony, integration<br>телефония, интеграция | 2026-03 – ongoing | production<br>продакшн | public<br>публичный |
+| [proorder-ai](projects/proorder-ai/) | own-product | erp-automation, ai-automation<br>ERP-автоматизация, ИИ-автоматизация | 2025-12 – ongoing | production<br>продакшн | public<br>публичный |
 | [smart-queue](projects/smart-queue/) | client-engagement | telephony<br>телефония | 2026-03 – 2026-07 | pilot<br>пилот | public<br>публичный |
 
-*4 projects · 4 named/attributed · 0 anonymized (client under NDA). Deeper detail and full case studies shared on request.*
-*4 проектов · 4 названы/атрибутированы · 0 анонимизированы (клиент под NDA). Более глубокие детали и полные кейсы — по запросу.*
+*6 projects · 6 named/attributed · 0 anonymized (client under NDA). Deeper detail and full case studies shared on request.*
+*6 проектов · 6 названы/атрибутированы · 0 анонимизированы (клиент под NDA). Более глубокие детали и полные кейсы — по запросу.*
 
 
 ## Contact / Контакты
