@@ -28,6 +28,7 @@ To discuss a project or request deeper detail under NDA / Обсудить пр�
 | Section / Раздел | Description / Описание |
 | --- | --- |
 | [Featured / Избранное](#featured--избранное) | Headline projects across both engagement types / Ключевые проекты обоих типов |
+| [Telephony / Телефония](#telephony--телефония) | Cloud-telephony platform work / Работа над платформой облачной телефонии |
 | [AI-organization / AI-organization](#ai-organization--ai-organization) | AI-organization platforms & products / Платформы и продукты AI-организаций |
 | [Technology / Технологии](#technology--технологии) | Stack used across the portfolio / Стек, используемый в портфолио |
 | [Confidentiality / Конфиденциальность](#confidentiality--конфиденциальность) | How disclosure tiers work / Как устроены уровни раскрытия |
@@ -40,6 +41,30 @@ To discuss a project or request deeper detail under NDA / Обсудить пр�
 | Project / Проект | What it is / Что это | Status / Статус |
 | --- | --- | --- |
 | **[Cogit — Multi-Tenant AI-Organizations Platform / Cogit — мультитенантная платформа для AI-организаций](projects/ai-org-platform/)** | Admin dashboard for building and deploying business AI agents across web chat, email, and Outlook — multi-tenant NestJS + React + PostgreSQL (row-level security), agents on Gemini + Claude, with a Python agent-authoring service.<br>Админ-панель для создания и развёртывания бизнес-ИИ-агентов в веб-чате, email и Outlook — мультитенантная связка NestJS + React + PostgreSQL (row-level security), агенты на Gemini + Claude, с Python-сервисом для авторинга агентов. | production / продакшн |
+| **[Cloud Telephony Platform — Call Routing, PBX Integration & Voice AI / Платформа облачной телефонии — маршрутизация вызовов, интеграция с АТС и голосовой ИИ](projects/cloud-telephony-platform/)** | Three subsystems of one cloud-telephony platform, unified by a single engineering problem: keeping state convergent across systems that each own part of the truth. Deeper technical detail available under NDA.<br>Три подсистемы одной платформы облачной телефонии, объединённые общей инженерной задачей: удержание сходимости состояния между системами, каждая из которых владеет частью истины. Более глубокие технические детали — по NDA. | pilot / пилот |
+
+
+## Telephony / Телефония
+
+### [Cloud Telephony Platform — Call Routing, PBX Integration & Voice AI](projects/cloud-telephony-platform/) / [Платформа облачной телефонии — маршрутизация вызовов, интеграция с АТС и голосовой ИИ](projects/cloud-telephony-platform/)
+*ASRP owned three telephony subsystems end to end — external-PBX integration, in-house ring-all routing, and the voice-AI call layer · 2025-11 – 2026-07 · pilot*
+*ASRP полностью вела три подсистемы телефонии — интеграцию с внешней АТС, собственную ring-all маршрутизацию и слой голосового ИИ · 2025-11 – 2026-07 · пилот*
+
+**EN:** Three subsystems of one cloud-telephony platform, unified by a single engineering problem: keeping state convergent across systems that each own part of the truth. Deeper technical detail available under NDA.
+
+**RU:** Три подсистемы одной платформы облачной телефонии, объединённые общей инженерной задачей: удержание сходимости состояния между системами, каждая из которых владеет частью истины. Более глубокие технические детали — по NDA.
+
+**Highlights:**
+- One thesis across three subsystems: an external PBX, a call-claim race, and a voice-AI provider are all the same convergence problem in different clothes
+- Asymmetric source-of-truth design — the external system authoritative for live state, the platform database authoritative for UI reads, with multiple independent convergence paths
+- Deterministic first-to-answer under a genuine race: simultaneous answers resolve to exactly one winner, with no double-answer and no dropped caller
+- A voice AI agent scoped as a participant in the call rather than its owner — the model holds the dialogue, the backend keeps state, policy, and routing
+
+**Особенности:**
+- Один тезис на три подсистемы: внешняя АТС, гонка за захват вызова и провайдер голосового ИИ — это одна и та же задача сходимости в разных обличьях
+- Асимметричная модель источника истины — внешняя система авторитетна для живого состояния, база платформы авторитетна для чтения в UI, с несколькими независимыми путями сходимости
+- Детерминированный «первый ответивший побеждает» в настоящей гонке: одновременные ответы разрешаются ровно в одного победителя, без двойного ответа и без потери звонящего
+- Голосовой ИИ-агент как участник звонка, а не его владелец — модель ведёт диалог, backend удерживает состояние, политику и маршрутизацию
 
 
 ## AI-organization / AI-organization
@@ -107,7 +132,7 @@ To discuss a project or request deeper detail under NDA / Обсудить пр�
 
 ## Technology / Технологии
 
-`anthropic` · `business-central` · `docker` · `fastapi` · `gemini` · `nestjs` · `postgresql` · `python` · `react` · `sqlite` · `typescript`
+`anthropic` · `business-central` · `docker` · `fastapi` · `gemini` · `jambonz` · `mysql` · `nestjs` · `postgresql` · `python` · `react` · `redis` · `sqlite` · `typescript`
 
 
 ## Confidentiality / Конфиденциальность
@@ -122,11 +147,12 @@ To discuss a project or request deeper detail under NDA / Обсудить пр�
 | Project / Проект | Type / Тип | Domain / Домен | Period / Период | Status / Статус | Disclosure / Раскрытие |
 | --- | --- | --- | --- | --- | --- |
 | [ai-org-platform](projects/ai-org-platform/) | client-engagement | saas-platform, ai-automation<br>SaaS-платформа, ИИ-автоматизация | 2025-10 – ongoing | production<br>продакшн | public<br>публичный |
+| [cloud-telephony-platform](projects/cloud-telephony-platform/) | client-engagement | telephony, voice-ai, integration<br>телефония, голосовой ИИ, интеграция | 2025-11 – 2026-07 | pilot<br>пилот | anonymized<br>анонимизирован |
 | [cogit-agent-sdk-runtime](projects/cogit-agent-sdk-runtime/) | client-engagement | agents-infrastructure, devtools<br>инфраструктура агентов, инструменты разработки | 2025-10 – ongoing | active-development<br>в активной разработке | public<br>публичный |
 | [proorder-ai](projects/proorder-ai/) | own-product | erp-automation, ai-automation<br>ERP-автоматизация, ИИ-автоматизация | 2025-12 – ongoing | production<br>продакшн | public<br>публичный |
 
-*3 projects · 3 named/attributed · 0 anonymized (client under NDA). Deeper detail and full case studies shared on request.*
-*3 проектов · 3 названы/атрибутированы · 0 анонимизированы (клиент под NDA). Более глубокие детали и полные кейсы — по запросу.*
+*4 projects · 3 named/attributed · 1 anonymized (client under NDA). Deeper detail and full case studies shared on request.*
+*4 проектов · 3 названы/атрибутированы · 1 анонимизированы (клиент под NDA). Более глубокие детали и полные кейсы — по запросу.*
 
 
 ## Contact / Контакты

@@ -12,6 +12,17 @@ EN/RU по разделам — см. [Confidentiality](../README.md#confidentia
 корневом README о том, как устроены уровни раскрытия), а также подпапка `pdfs/` с фирменными
 экспортами `en.pdf` / `ru.pdf`.
 
+## Telephony / Телефония
+
+**EN:** Client-engagement work on one cloud-telephony platform — three subsystems presented as a
+single case, because they are one engineering problem seen three times.
+**RU:** Клиентский контракт на одной платформе облачной телефонии — три подсистемы поданы одним
+кейсом, потому что это одна инженерная задача, увиденная трижды.
+
+| Project / Проект | Type / Тип | Domain / Домен | Status / Статус | Disclosure / Раскрытие | PDF |
+| --- | --- | --- | --- | --- | --- |
+| [cloud-telephony-platform](cloud-telephony-platform/) | client-engagement | telephony, voice-ai, integration<br>телефония, голосовой ИИ, интеграция | pilot<br>пилот | anonymized<br>анонимизирован | [EN](cloud-telephony-platform/pdfs/cloud-telephony-platform-en.pdf) · [RU](cloud-telephony-platform/pdfs/cloud-telephony-platform-ru.pdf) |
+
 ## AI-organization / AI-organization
 
 **EN:** AI-organization platforms and products — a multi-tenant business-AI platform and ASRP's own
