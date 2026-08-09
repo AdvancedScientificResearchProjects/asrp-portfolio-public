@@ -28,7 +28,6 @@ To discuss a project or request deeper detail under NDA / Обсудить пр�
 | Section / Раздел | Description / Описание |
 | --- | --- |
 | [Featured / Избранное](#featured--избранное) | Headline projects across both engagement types / Ключевые проекты обоих типов |
-| [Telephony / Телефония](#telephony--телефония) | Cloud-telephony platform work / Работа над платформой облачной телефонии |
 | [AI-organization / AI-organization](#ai-organization--ai-organization) | AI-organization platforms & products / Платформы и продукты AI-организаций |
 | [Technology / Технологии](#technology--технологии) | Stack used across the portfolio / Стек, используемый в портфолио |
 | [Confidentiality / Конфиденциальность](#confidentiality--конфиденциальность) | How disclosure tiers work / Как устроены уровни раскрытия |
@@ -41,68 +40,6 @@ To discuss a project or request deeper detail under NDA / Обсудить пр�
 | Project / Проект | What it is / Что это | Status / Статус |
 | --- | --- | --- |
 | **[Cogit — Multi-Tenant AI-Organizations Platform / Cogit — мультитенантная платформа для AI-организаций](projects/ai-org-platform/)** | Admin dashboard for building and deploying business AI agents across web chat, email, and Outlook — multi-tenant NestJS + React + PostgreSQL (row-level security), agents on Gemini + Claude, with a Python agent-authoring service.<br>Админ-панель для создания и развёртывания бизнес-ИИ-агентов в веб-чате, email и Outlook — мультитенантная связка NestJS + React + PostgreSQL (row-level security), агенты на Gemini + Claude, с Python-сервисом для авторинга агентов. | production / продакшн |
-| **[AI Voice Agent for Inbound Carrier Call Handling / AI-голосовой агент для обработки входящих звонков перевозчиков](projects/ai-voice-agent/)** | Conversational voice-AI that takes over from a freight-logistics IVR when a carrier's load can't be matched, identifies the shipment by voice, and routes a qualified call to a human — deterministic under the hood, never invents data.<br>Диалоговый голосовой ИИ, который подхватывает звонок у IVR грузоперевозочной компании, когда груз перевозчика не удаётся сопоставить автоматически, идентифицирует отправление по голосу и переводит квалифицированный звонок на оператора — детерминированный по своей сути, никогда не выдумывает данные. | paused / приостановлен |
-| **[Cloud PBX Integration for Contact-Center Queues & Agents / Интеграция облачной АТС для очередей и агентов контакт-центра](projects/pbx-integration/)** | The largest project of the engagement: an integration that lets organizations drive their existing external cloud PBX (queues, agents, devices) from one modern UI — via call correlation and a self-healing reconciliation layer.<br>Крупнейший проект в рамках контракта: интеграция, позволяющая управлять существующей внешней облачной АТС (очередями, агентами, устройствами) из одного современного интерфейса — через корреляцию звонков и самовосстанавливающийся слой сверки состояния. | production / продакшн |
-| **[In-House Ring-All Call Routing (Smart Queue) / Собственная маршрутизация звонков Ring-All (Smart Queue)](projects/smart-queue/)** | Platform-native ring-all queue: every logged-in agent rings at once and the fastest answer claims the call via a Redis lock (exactly one winner), with an idempotent fallback when no one answers.<br>Нативная для платформы очередь ring-all: при звонке звонят сразу всем залогиненным агентам, а звонок забирает тот, кто ответил первым, через блокировку Redis (ровно один победитель), с идемпотентным fallback, если никто не ответил. | pilot / пилот |
-
-
-## Telephony / Телефония
-
-### [AI Voice Agent for Inbound Carrier Call Handling](projects/ai-voice-agent/) / [AI-голосовой агент для обработки входящих звонков перевозчиков](projects/ai-voice-agent/)
-*ASRP owned the voice-AI feature — design, implementation, and roadmap · 2025-12 – 2026-04 · paused*
-*ASRP полностью отвечал за голосовой ИИ — дизайн, реализация и роадмап · 2025-12 – 2026-04 · приостановлен*
-
-**EN:** Conversational voice-AI that takes over from a freight-logistics IVR when a carrier's load can't be matched, identifies the shipment by voice, and routes a qualified call to a human — deterministic under the hood, never invents data.
-
-**RU:** Диалоговый голосовой ИИ, который подхватывает звонок у IVR грузоперевозочной компании, когда груз перевозчика не удаётся сопоставить автоматически, идентифицирует отправление по голосу и переводит квалифицированный звонок на оператора — детерминированный по своей сути, никогда не выдумывает данные.
-
-**Highlights:**
-- 4-channel AI↔backend integration: audio WS, HTTP tools, HMAC webhooks, live data socket
-- Non-hallucinating by construction — the backend owns all data and all decisions; the agent only converses and reports
-- Decomposed a monolithic agent into a multi-agent system; shipped the first agent (a deterministic load-finder) as the POC — delivered production-ready
-
-**Особенности:**
-- 4-канальная интеграция AI↔бэкенд: аудио по WS, HTTP-инструменты, HMAC-вебхуки, сокет живых данных
-- Не галлюцинирует по конструкции — все данные и решения принимает бэкенд, агент только ведёт диалог и отчитывается
-- Разбили монолитного агента на мультиагентную систему; первый агент (детерминированный поиск груза) как PoC — сразу готовый к продакшну
-
-### [Cloud PBX Integration for Contact-Center Queues & Agents](projects/pbx-integration/) / [Интеграция облачной АТС для очередей и агентов контакт-центра](projects/pbx-integration/)
-*ASRP owned the external-PBX integration — design, implementation, and hardening · 2026-03 – ongoing · production*
-*ASRP отвечал за интеграцию с внешней облачной АТС — дизайн, реализация и укрепление · 2026-03 – наст. время · продакшн*
-
-**EN:** The largest project of the engagement: an integration that lets organizations drive their existing external cloud PBX (queues, agents, devices) from one modern UI — via call correlation and a self-healing reconciliation layer.
-
-**RU:** Крупнейший проект в рамках контракта: интеграция, позволяющая управлять существующей внешней облачной АТС (очередями, агентами, устройствами) из одного современного интерфейса — через корреляцию звонков и самовосстанавливающийся слой сверки состояния.
-
-**Highlights:**
-- Asymmetric source-of-truth: PBX authoritative for live state, DB authoritative for UI reads; three convergence paths (direct, webhooks, a 15-min reaper)
-- Call correlation via a stable SIP-Call-ID chain, with a Redis buffer-and-replay that fixes a fast-call event race
-- Self-healing in both directions (reverse-heal, active-call protection) + failure-tolerant claims; OAuth2 PBX client with concurrency-safe token refresh
-
-**Особенности:**
-- Асимметричный источник истины: АТС авторитетна для живого состояния, БД авторитетна для чтения в UI; три пути сходимости (напрямую, через вебхуки, 15-минутный ример)
-- Корреляция звонков через устойчивую цепочку SIP-Call-ID, с буфером-и-повтором на Redis, устраняющим гонку событий при быстрых звонках
-- Самовосстановление в обе стороны (reverse-heal, защита активного звонка) + устойчивые к сбоям claim'ы; OAuth2-клиент АТС с потокобезопасным обновлением токена
-
-### [In-House Ring-All Call Routing (Smart Queue)](projects/smart-queue/) / [Собственная маршрутизация звонков Ring-All (Smart Queue)](projects/smart-queue/)
-*ASRP owned the call-routing subsystem end to end — design, implementation, roadmap · 2026-03 – 2026-07 · pilot*
-*ASRP полностью владел подсистемой маршрутизации звонков — дизайн, реализация, роадмап · 2026-03 – 2026-07 · пилот*
-
-**EN:** Platform-native ring-all queue: every logged-in agent rings at once and the fastest answer claims the call via a Redis lock (exactly one winner), with an idempotent fallback when no one answers.
-
-**RU:** Нативная для платформы очередь ring-all: при звонке звонят сразу всем залогиненным агентам, а звонок забирает тот, кто ответил первым, через блокировку Redis (ровно один победитель), с идемпотентным fallback, если никто не ответил.
-
-**Highlights:**
-- Deterministic first-to-answer claim under a simultaneous-answer race (Redis Redlock, exactly one winner)
-- Single Jambonz dial with a target[] array + per-target confirm hook — no keypad, no serial hunt
-- Rebuilt from scratch after a merged conference-bridge/press-1 POC was fully reverted
-- Pilot to replace the external-PBX hunt-group; answer-detection hardening the main pre-production item
-
-**Особенности:**
-- Детерминированный claim первого ответившего агента в условиях гонки одновременных ответов (Redis Redlock, ровно один победитель)
-- Один звонок Jambonz с массивом target[] и хуком подтверждения на каждую цель — без тонового набора, без последовательного перебора
-- Пересобрали с нуля после того, как смёрженный PoC на конференц-мосте/press-1 был полностью откачен
-- Пилот на замену hunt-group внешней АТС; основной пункт перед продакшном — усиление детектирования ответа
 
 
 ## AI-organization / AI-organization
@@ -170,7 +107,7 @@ To discuss a project or request deeper detail under NDA / Обсудить пр�
 
 ## Technology / Технологии
 
-`anthropic` · `bandwidth` · `bun` · `business-central` · `docker` · `drizzle` · `fastapi` · `gemini` · `hono` · `jambonz` · `mysql` · `nats` · `nestjs` · `nodejs` · `postgresql` · `python` · `react` · `redis` · `sqlite` · `trpc` · `typescript` · `ultravox`
+`anthropic` · `business-central` · `docker` · `fastapi` · `gemini` · `nestjs` · `postgresql` · `python` · `react` · `sqlite` · `typescript`
 
 
 ## Confidentiality / Конфиденциальность
@@ -185,14 +122,11 @@ To discuss a project or request deeper detail under NDA / Обсудить пр�
 | Project / Проект | Type / Тип | Domain / Домен | Period / Период | Status / Статус | Disclosure / Раскрытие |
 | --- | --- | --- | --- | --- | --- |
 | [ai-org-platform](projects/ai-org-platform/) | client-engagement | saas-platform, ai-automation<br>SaaS-платформа, ИИ-автоматизация | 2025-10 – ongoing | production<br>продакшн | public<br>публичный |
-| [ai-voice-agent](projects/ai-voice-agent/) | client-engagement | voice-ai, telephony<br>голосовой ИИ, телефония | 2025-12 – 2026-04 | paused<br>приостановлен | public<br>публичный |
 | [cogit-agent-sdk-runtime](projects/cogit-agent-sdk-runtime/) | client-engagement | agents-infrastructure, devtools<br>инфраструктура агентов, инструменты разработки | 2025-10 – ongoing | active-development<br>в активной разработке | public<br>публичный |
-| [pbx-integration](projects/pbx-integration/) | client-engagement | telephony, integration<br>телефония, интеграция | 2026-03 – ongoing | production<br>продакшн | public<br>публичный |
 | [proorder-ai](projects/proorder-ai/) | own-product | erp-automation, ai-automation<br>ERP-автоматизация, ИИ-автоматизация | 2025-12 – ongoing | production<br>продакшн | public<br>публичный |
-| [smart-queue](projects/smart-queue/) | client-engagement | telephony<br>телефония | 2026-03 – 2026-07 | pilot<br>пилот | public<br>публичный |
 
-*6 projects · 6 named/attributed · 0 anonymized (client under NDA). Deeper detail and full case studies shared on request.*
-*6 проектов · 6 названы/атрибутированы · 0 анонимизированы (клиент под NDA). Более глубокие детали и полные кейсы — по запросу.*
+*3 projects · 3 named/attributed · 0 anonymized (client under NDA). Deeper detail and full case studies shared on request.*
+*3 проектов · 3 названы/атрибутированы · 0 анонимизированы (клиент под NDA). Более глубокие детали и полные кейсы — по запросу.*
 
 
 ## Contact / Контакты

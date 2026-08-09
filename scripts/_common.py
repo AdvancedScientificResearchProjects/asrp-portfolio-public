@@ -9,7 +9,7 @@ DOMAINS = {"voice-ai", "telephony", "agents-infrastructure", "ai-automation",
            "saas-platform", "devtools", "integration", "erp-automation"}
 STACK = {"typescript", "python", "nodejs", "bun", "hono", "nestjs", "react", "fastapi",
          "mysql", "postgresql", "redis", "nats", "drizzle", "trpc", "websockets",
-         "jambonz", "bandwidth", "ultravox", "azure-openai", "gemini", "docker",
+         "jambonz", "azure-openai", "gemini", "docker",
          "anthropic", "sqlite", "business-central"}
 TYPES = {"client-engagement", "own-product"}
 ORGS = {"asrp", "osnova"}

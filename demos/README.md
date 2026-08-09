@@ -10,9 +10,6 @@ download. Posters in the case studies link here rather than to the raw video.
 
 | Demo / Демо | Case study / Кейс |
 | --- | --- |
-| [pbx_combined_final](pbx_combined_final/) | [pbx-integration](../projects/pbx-integration/), [smart-queue](../projects/smart-queue/) |
-| [voice-agent-load-found](voice-agent-load-found/) | [ai-voice-agent](../projects/ai-voice-agent/) |
-| [voice-agent-load-not-found](voice-agent-load-not-found/) | [ai-voice-agent](../projects/ai-voice-agent/) |
 | [cogit-ai-organizations-overview](cogit-ai-organizations-overview/) | [ai-org-platform](../projects/ai-org-platform/) |
 | [cogit-create-agent-router](cogit-create-agent-router/) | [ai-org-platform](../projects/ai-org-platform/) |
 | [cogit-50-agents-test](cogit-50-agents-test/) | [ai-org-platform](../projects/ai-org-platform/) |
