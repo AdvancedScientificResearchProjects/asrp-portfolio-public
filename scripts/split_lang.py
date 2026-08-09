@@ -52,10 +52,19 @@ def split_bilingual(text, lang):
         if m:
             prefix, num, rest = m.group(1), m.group(2) or "", m.group(3)
             if " / " in rest:
+                # Bilingual heading: take our half, and reopen a both-language block.
                 en_part, ru_part = rest.split(" / ", 1)
                 rest = en_part if want_en else ru_part
-            out.append(f"{prefix}{num}{rest}")
-            mode = "both"
+                emit, next_mode = True, "both"
+            else:
+                # Single-language heading: it belongs to whatever block it sits in.
+                # Above the markers (mode "both") it is a shared label and goes to both;
+                # inside an EN or RU block it is that language's heading, and the block
+                # continues past it rather than reopening as bilingual.
+                emit, next_mode = mode in ("both", lang), mode
+            if emit:
+                out.append(f"{prefix}{num}{rest}")
+            mode = next_mode
             if not seen_h1:
                 seen_h1, byline_left = True, 2      # next 2 non-blank lines are the byline
             continue
