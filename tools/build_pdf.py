@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
 # Copyright (c) 2026 Advanced Scientific Research Projects LLC
-"""Render projects/<slug>/README*.md to PDF. Needs Google Chrome (or CHROME=<path>), `markdown` and `pypdf`.
+"""Render projects/<slug>/README*.md to PDF. Needs Google Chrome (or CHROME=<path>), `markdown` and `pypdf`;
+for cases with diagrams also MERMAID_JS=<path to mermaid.min.js> (MIT, version 10.9.1 was used; not stored here).
 
     python3 tools/build_pdf.py
 
@@ -25,7 +26,22 @@ CSS = """body{font:10.5pt/1.5 Helvetica,Arial,sans-serif;color:#1a1a1a;margin:0}
 h2{font-size:14pt;margin:18pt 0 6pt;border-bottom:2px solid #0369A1;break-after:avoid}p,li{orphans:3;widows:3}
 blockquote{margin:8pt 0;padding:4pt 12pt;border-left:3px solid #0369A1;background:#f6f8fa;color:#444;font-size:9.5pt}
 header{border-bottom:1.5pt solid #1a1a1a;padding-bottom:6pt}header b{font-size:12.5pt}header div{font-size:8.5pt;color:#555}
+code{font-size:9pt}pre.mermaid{text-align:center;break-inside:avoid}pre.mermaid svg{max-width:100%;max-height:170mm}h3{font-size:11.5pt;margin:12pt 0 4pt;break-after:avoid}
 @page{size:A4;margin:16mm 15mm}"""
+
+
+def anchor(value, separator):
+    return re.sub(r"[^\w\- ]", "", value.strip().lower()).replace(" ", "-")
+
+
+def diagrams(body):
+    """Return the page body and the script that draws its mermaid diagrams."""
+    body, n = re.subn(r'<pre><code class="language-mermaid">(.*?)</code></pre>', r'<pre class="mermaid">\1</pre>', body, flags=re.S)
+    if not n:
+        return body, ""
+    body = body.replace("flowchart LR", "flowchart TB")  # an A4 page is narrow: a wide diagram would be unreadable
+    js = Path(os.environ["MERMAID_JS"]).read_text(encoding="utf-8")
+    return body, f"<script>{js}</script><script>mermaid.initialize({{startOnLoad:true,theme:'neutral'}})</script>"
 
 
 def sha(p):
@@ -39,18 +55,19 @@ def main():
         for lang in ("en", "ru"):
             src = ROOT / "projects" / c["slug"] / ("README.md" if lang == "en" else "README.ru.md")
             pdf = src.parent / "pdfs" / f"{c['slug']}-{lang}.pdf"
-            body = markdown.markdown(re.sub(r"\A.*?(?=^# )", "", src.read_text(encoding="utf-8"), flags=re.S | re.M))
+            text = re.sub(r"\A.*?(?=^# )", "", src.read_text(encoding="utf-8"), flags=re.S | re.M)
+            body, script = diagrams(markdown.markdown(text, extensions=["fenced_code", "toc"], extension_configs={"toc": {"slugify": anchor}}))
             page = (f'<!doctype html><html lang="{lang}"><meta charset="utf-8"><title>{c["title"][lang]}</title><style>{CSS}</style>'
-                    f'<header><b>{org["name"]}</b><div>St. Petersburg, Florida, USA · {org["url"]} · {org["email"]}</div></header>{body}</html>')
+                    f'<header><b>ASRP</b><div>Advanced Scientific Research Projects · {org["url"]} · {org["email"]}</div></header>{body}{script}</html>')
             with tempfile.TemporaryDirectory() as t:
                 h, raw = Path(t) / "case.html", Path(t) / "case.pdf"
                 h.write_text(page, encoding="utf-8")
-                subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-pdf-header-footer", f"--user-data-dir={t}/profile",
+                subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-pdf-header-footer", "--virtual-time-budget=15000", f"--user-data-dir={t}/profile",
                                 f"--print-to-pdf={raw}", h.as_uri()], check=True, capture_output=True, timeout=60)
                 w = PdfWriter()
                 for p in PdfReader(raw).pages:
                     w.add_page(p)
-                w.add_metadata({"/Title": c["title"][lang], "/Author": org["name"], "/Producer": "tools/build_pdf.py"})
+                w.add_metadata({"/Title": c["title"][lang], "/Author": "ASRP", "/Producer": "tools/build_pdf.py"})
                 pdf.parent.mkdir(parents=True, exist_ok=True)
                 w.write(pdf)
             record[pdf.relative_to(ROOT).as_posix()] = {"sha256": sha(pdf), "source": src.relative_to(ROOT).as_posix(), "source_sha256": sha(src)}

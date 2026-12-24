@@ -2,8 +2,8 @@ standard: asrp-knowledge/1.2
 corner: portfolio
 type: content-hub
 counts:
-  documents: 1
-  findings: 7
+  documents: 2
+  findings: 13
   sources: 0
   core: 0
   runs: 1

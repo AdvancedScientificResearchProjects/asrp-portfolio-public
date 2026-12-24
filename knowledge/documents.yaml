@@ -31,3 +31,33 @@ documents:
   links_internal: []
   links_research: []
   origin: agent:2026-12-24:run-portfolio-0001
+- id: d-cloud-telephony-platform
+  path: projects/cloud-telephony-platform
+  title_en: 'Cloud Telephony Platform: Call Routing, PBX Integration and Voice AI'
+  title_ru: 'Платформа облачной телефонии: маршрутизация вызовов, интеграция с АТС и голосовой ИИ'
+  genre: reference
+  topic: null
+  thesis_en: 'Three telephony subsystems shared one problem: several systems each own part of the truth about a call, so the
+    work was to decide who owns which fact and make the views converge.'
+  thesis_ru: 'У трёх подсистем телефонии одна задача: несколько систем владеют частью истины о звонке, поэтому нужно решить,
+    кто каким фактом владеет, и свести представления.'
+  rests_on:
+  - finding: f-ctp-three-subsystems
+    relation: supports
+  - finding: f-ctp-asymmetric-truth
+    relation: supports
+  - finding: f-ctp-one-winner
+    relation: supports
+  - finding: f-ctp-buffer-replay
+    relation: supports
+  - finding: f-ctp-model-reports
+    relation: supports
+  - finding: f-ctp-no-production-figures
+    relation: supports
+  source_base_en: ASRP's own account of its work. The client is not named, no public document backs the statements, and no
+    production-scale figures are claimed.
+  source_base_ru: Собственный рассказ ASRP о своей работе. Клиент не назван, публичного документа в подтверждение нет, показатели
+    продакшн-масштаба не заявляются.
+  links_internal: []
+  links_research: []
+  origin: agent:2026-12-24:run-portfolio-0001

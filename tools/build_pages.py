@@ -77,12 +77,16 @@ def switch(lang):
     return "**English | [Русский](README.ru.md)**" if lang == "en" else "**[English](README.md) | Русский**"
 
 
+def years(c, lang):
+    return f"{c['started']}–{c['ended']}" if c["ended"] else f"{'since' if lang == 'en' else 'с'} {c['started']}"
+
+
 def table(lang, up):
-    head = ("| Project | ASRP's role | Started | Status | Disclosure | PDF |" if lang == "en"
-            else "| Проект | Роль ASRP | Начало | Статус | Раскрытие | PDF |")
+    head = ("| Project | ASRP's role | Years | Status | Disclosure | PDF |" if lang == "en"
+            else "| Проект | Роль ASRP | Годы | Статус | Раскрытие | PDF |")
     asof = "as of" if lang == "en" else "на"
     return head + "\n|---|---|---|---|---|---|\n" + "\n".join(
-        f"| **[{c['title'][lang]}]({up}{c['slug']}/README{md(lang)})**<br>{c['summary'][lang]} | {c['role'][lang]} | {c['started']} "
+        f"| **[{c['title'][lang]}]({up}{c['slug']}/README{md(lang)})**<br>{c['summary'][lang]} | {c['role'][lang]} | {years(c, lang)} "
         f"| {c['status'][lang]} ({asof} {c['status_as_of']}) | {c['disclosure'][lang]} "
         f"| [EN]({up}{c['slug']}/pdfs/{c['slug']}-en.pdf) · [RU]({up}{c['slug']}/pdfs/{c['slug']}-ru.pdf) |" for c in CASES)
 
@@ -99,9 +103,9 @@ def readme(lang):
 
 # {HUB['title']['en']}
 
-**Software projects delivered by Advanced Scientific Research Projects LLC (ASRP).** Each case states the problem, what was built and what ASRP did. Cases in this portfolio: {len(CASES)}.
+**Software projects delivered by ASRP (Advanced Scientific Research Projects).** Each case states the problem, what was built and what ASRP did. Cases in this portfolio: {len(CASES)}.
 
-> The case is **anonymized**: the client and the product are not named. The text is ASRP's own account of its work; it has not been independently verified.
+> The cases are **anonymized**: clients and products are not named. The texts are ASRP's own account of its work; they have not been independently verified.
 
 {picture(lang)}
 
@@ -138,9 +142,9 @@ Case texts and PDFs in `projects/`, and quotations from them: all rights reserve
 
 # {HUB['title']['ru']}
 
-**Программные проекты, реализованные Advanced Scientific Research Projects LLC (ASRP).** В каждом кейсе: задача, что построено и что сделала ASRP. Кейсов в портфолио: {len(CASES)}.
+**Программные проекты, реализованные ASRP (Advanced Scientific Research Projects).** В каждом кейсе: задача, что построено и что сделала ASRP. Кейсов в портфолио: {len(CASES)}.
 
-> Кейс **анонимизирован**: клиент и продукт не названы. Это собственный рассказ ASRP о своей работе; независимо он не проверялся.
+> Кейсы **анонимизированы**: клиенты и продукты не названы. Это собственный рассказ ASRP о своей работе; независимо он не проверялся.
 
 {picture(lang)}
 
@@ -183,7 +187,7 @@ def llms():
                       f"Anonymized; {c['status']['en']} as of {c['status_as_of']}." for c in CASES)
     return f"""# {HUB['title']['en']}
 
-> Software projects delivered by {ORG['name']} (ASRP). Cases: {len(CASES)}. Clients are not named.
+> Software projects delivered by ASRP (Advanced Scientific Research Projects). Cases: {len(CASES)}. Clients are not named.
 
 ## Cases
 {cases}

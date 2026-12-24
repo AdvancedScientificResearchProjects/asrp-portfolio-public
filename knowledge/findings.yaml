@@ -234,3 +234,203 @@ findings:
   as_of: '2026-08-20'
   checked: '2026-12-24'
   origin: agent:2026-12-24:run-portfolio-0001
+- id: f-ctp-three-subsystems
+  claim_en: 'ASRP delivered three subsystems for one cloud-telephony platform: external-PBX integration, in-house ring-all
+    routing and a voice-AI layer.'
+  claim_ru: 'ASRP поставила три подсистемы для одной платформы облачной телефонии: интеграцию с внешней АТС, собственную ring-all
+    маршрутизацию и слой голосового ИИ.'
+  type: observation
+  polarity: positive
+  scope_en: One anonymized project; ASRP's own account
+  scope_ru: Один анонимизированный проект; собственный рассказ ASRP
+  tier: raw
+  basis: own-text
+  record_status: stated
+  evidence_level: E0
+  design: n/a
+  evidence:
+  - source: self
+    locator: projects/cloud-telephony-platform/README.md:26
+    quote: ASRP delivered three subsystems for one cloud-telephony platform.
+    relation: supports
+  independence:
+    independent_sources: 0
+    shared_authors: 'yes'
+    asrp_affiliated: 'yes'
+    circular: 'no'
+  verification:
+    mechanical: pass
+    semantic: pending
+    verified_by: null
+    verified_at: null
+    signed_by: []
+    spot_checked: 'no'
+  external: caveat
+  as_of: '2026-07-11'
+  checked: '2026-12-24'
+  origin: agent:2026-12-24:run-portfolio-0001
+- id: f-ctp-asymmetric-truth
+  claim_en: The external system is authoritative for live state, and the platform database for interface reads.
+  claim_ru: Внешняя система авторитетна для живого состояния, а база данных платформы для чтения в интерфейсе.
+  type: method
+  polarity: positive
+  scope_en: One anonymized project; ASRP's own account
+  scope_ru: Один анонимизированный проект; собственный рассказ ASRP
+  tier: raw
+  basis: own-text
+  record_status: stated
+  evidence_level: E0
+  design: n/a
+  evidence:
+  - source: self
+    locator: projects/cloud-telephony-platform/README.md:51
+    quote: is authoritative for **interface reads**
+    relation: supports
+  independence:
+    independent_sources: 0
+    shared_authors: 'yes'
+    asrp_affiliated: 'yes'
+    circular: 'no'
+  verification:
+    mechanical: pass
+    semantic: pending
+    verified_by: null
+    verified_at: null
+    signed_by: []
+    spot_checked: 'no'
+  external: caveat
+  as_of: '2026-07-11'
+  checked: '2026-12-24'
+  origin: agent:2026-12-24:run-portfolio-0001
+- id: f-ctp-one-winner
+  claim_en: When two people answer within milliseconds, exactly one gets the call.
+  claim_ru: Если два человека отвечают с разницей в миллисекунды, звонок получает ровно один.
+  type: observation
+  polarity: positive
+  scope_en: One anonymized project; ASRP's own account
+  scope_ru: Один анонимизированный проект; собственный рассказ ASRP
+  tier: raw
+  basis: own-text
+  record_status: stated
+  evidence_level: E0
+  design: n/a
+  evidence:
+  - source: self
+    locator: projects/cloud-telephony-platform/README.md:83
+    quote: exactly one wins, with no double-answer and no dropped caller
+    relation: supports
+  independence:
+    independent_sources: 0
+    shared_authors: 'yes'
+    asrp_affiliated: 'yes'
+    circular: 'no'
+  verification:
+    mechanical: pass
+    semantic: pending
+    verified_by: null
+    verified_at: null
+    signed_by: []
+    spot_checked: 'no'
+  external: caveat
+  as_of: '2026-07-11'
+  checked: '2026-12-24'
+  origin: agent:2026-12-24:run-portfolio-0001
+- id: f-ctp-buffer-replay
+  claim_en: Events that cannot be matched to a call yet are buffered with a bounded lifetime and replayed later.
+  claim_ru: События, которые пока нельзя сопоставить со звонком, буферизуются с ограниченным сроком и проигрываются позже.
+  type: method
+  polarity: positive
+  scope_en: One anonymized project; ASRP's own account
+  scope_ru: Один анонимизированный проект; собственный рассказ ASRP
+  tier: raw
+  basis: own-text
+  record_status: stated
+  evidence_level: E0
+  design: n/a
+  evidence:
+  - source: self
+    locator: projects/cloud-telephony-platform/README.md:123
+    quote: '**buffered with a bounded TTL** instead of being dropped'
+    relation: supports
+  independence:
+    independent_sources: 0
+    shared_authors: 'yes'
+    asrp_affiliated: 'yes'
+    circular: 'no'
+  verification:
+    mechanical: pass
+    semantic: pending
+    verified_by: null
+    verified_at: null
+    signed_by: []
+    spot_checked: 'no'
+  external: caveat
+  as_of: '2026-07-11'
+  checked: '2026-12-24'
+  origin: agent:2026-12-24:run-portfolio-0001
+- id: f-ctp-model-reports
+  claim_en: The voice model reports what it understood, and the backend decides what happens next.
+  claim_ru: Голосовая модель сообщает, что поняла, а следующий шаг решает backend.
+  type: method
+  polarity: positive
+  scope_en: One anonymized project; ASRP's own account
+  scope_ru: Один анонимизированный проект; собственный рассказ ASRP
+  tier: raw
+  basis: own-text
+  record_status: stated
+  evidence_level: E0
+  design: n/a
+  evidence:
+  - source: self
+    locator: projects/cloud-telephony-platform/README.md:107
+    quote: the backend decides what happens next
+    relation: supports
+  independence:
+    independent_sources: 0
+    shared_authors: 'yes'
+    asrp_affiliated: 'yes'
+    circular: 'no'
+  verification:
+    mechanical: pass
+    semantic: pending
+    verified_by: null
+    verified_at: null
+    signed_by: []
+    spot_checked: 'no'
+  external: caveat
+  as_of: '2026-07-11'
+  checked: '2026-12-24'
+  origin: agent:2026-12-24:run-portfolio-0001
+- id: f-ctp-no-production-figures
+  claim_en: No adoption, latency or utilization figures are given, because none were measured at production scale.
+  claim_ru: 'Показатели внедрения, задержек и загрузки не приводятся: в масштабе продакшна они не измерялись.'
+  type: observation
+  polarity: positive
+  scope_en: One anonymized project; ASRP's own account
+  scope_ru: Один анонимизированный проект; собственный рассказ ASRP
+  tier: raw
+  basis: own-text
+  record_status: stated
+  evidence_level: E0
+  design: n/a
+  evidence:
+  - source: self
+    locator: projects/cloud-telephony-platform/README.md:209
+    quote: No adoption, latency, or utilization figures are given
+    relation: supports
+  independence:
+    independent_sources: 0
+    shared_authors: 'yes'
+    asrp_affiliated: 'yes'
+    circular: 'no'
+  verification:
+    mechanical: pass
+    semantic: pending
+    verified_by: null
+    verified_at: null
+    signed_by: []
+    spot_checked: 'no'
+  external: caveat
+  as_of: '2026-07-11'
+  checked: '2026-12-24'
+  origin: agent:2026-12-24:run-portfolio-0001

@@ -18,14 +18,14 @@ Entry point for any agent or person who opens this repository: the public engine
 ```bash
 pip install -r tools/requirements.txt
 python3 tools/build_pages.py
-python3 tools/build_pdf.py        # only after a case text changed; needs Google Chrome
+python3 tools/build_pdf.py        # only after a case text changed; needs Google Chrome and MERMAID_JS, see the file
 python3 -m unittest discover -s tests
 ```
 
 ## What a case must not contain
 
 - names of the client, its staff or its product; internal addresses, keys, contract amounts;
-- defects or incidents of a client's system; source code, schemas, identifiers;
+- source code, schemas, identifiers; failures of a client's system, unless the client agreed to the text;
 - figures taken from a client's repository, such as a share of commits, and claims of rank;
 - offers of client material on any terms; recordings.
 

@@ -35,6 +35,9 @@ class Portfolio(unittest.TestCase):
                "offer of client material": "available under NDA", "internal address": "http://localhost:3000", "secret": "ghp_" + "a" * 30}
         for rule, text in bad.items():
             self.assertRegex(text, check_privacy.RULES[rule])
+        for ip in ("10.0.0.5", "127.0.0.1", "192.168.1.7", "172.16.0.9"):
+            self.assertRegex(ip, check_privacy.RULES["internal address"])
+        self.assertNotRegex("version 10.9.1", check_privacy.RULES["internal address"])
 
     def test_knowledge(self):
         self.assert_ok("tools/check_knowledge.py", ".")

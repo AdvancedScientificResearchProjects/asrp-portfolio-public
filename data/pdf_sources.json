@@ -1,12 +1,22 @@
 {
  "projects/ai-agent-platform/pdfs/ai-agent-platform-en.pdf": {
-  "sha256": "367bcd1f2fedd5f83de61468fb854d80055956dfd4292a5e6cbf8cecdfac4760",
+  "sha256": "02ac8c108cb03b42970a6a0128e9d9f58001d9bbc378e522eed01808dabe105d",
   "source": "projects/ai-agent-platform/README.md",
   "source_sha256": "45cad0320008fa251389c37e57310fbf865a8026cef0c60d3c9de3285930a519"
  },
  "projects/ai-agent-platform/pdfs/ai-agent-platform-ru.pdf": {
-  "sha256": "3b82ac5a6519013b43938e9f57f39de925770c821b74cbb481b45615a556b83c",
+  "sha256": "ca5df0f62b80d99b961b49be402df4bf924da8f247340be320bb4095d13c3b51",
   "source": "projects/ai-agent-platform/README.ru.md",
   "source_sha256": "1c3a3c126cf5668bc515997b0a496974886f53b0db056c99cc6bf4228344d2ce"
+ },
+ "projects/cloud-telephony-platform/pdfs/cloud-telephony-platform-en.pdf": {
+  "sha256": "1c7e5f3d035bea0277ab8c7a1b8bbd8b1d578a5b4d3b86d77abe041b64c39255",
+  "source": "projects/cloud-telephony-platform/README.md",
+  "source_sha256": "721eb658e5286e6ffef70ab340fef5aa01e05ca35d81bf0f6b487df3afd12f2a"
+ },
+ "projects/cloud-telephony-platform/pdfs/cloud-telephony-platform-ru.pdf": {
+  "sha256": "450de32a2e2a1d26985fb545fe39293ed58c50f24eaa0eebaf3367fa84c0f321",
+  "source": "projects/cloud-telephony-platform/README.ru.md",
+  "source_sha256": "68d0238288d8b825a35d2f55c5fbd47d808b13719acc8cf8a26cbe0005c37bc5"
  }
 }

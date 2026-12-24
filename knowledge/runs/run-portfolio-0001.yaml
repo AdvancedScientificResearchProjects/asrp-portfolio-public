@@ -9,10 +9,12 @@ prompt_version: manual/1.0
 inputs:
 - path: projects/ai-agent-platform/README.md
   sha256: 45cad0320008fa251389c37e57310fbf865a8026cef0c60d3c9de3285930a519
+- path: projects/cloud-telephony-platform/README.md
+  sha256: 721eb658e5286e6ffef70ab340fef5aa01e05ca35d81bf0f6b487df3afd12f2a
 outputs:
 - path: knowledge/findings.yaml
-  sha256: f5c716f43a936a654bab0d9899606db697f668b41e00bb07c536038912d923ff
+  sha256: c432b6a0e315077588fe90e565edc6079b76e7dd444be3212610fed2e2460ae6
 counts:
   sources: 0
-  findings: 7
+  findings: 13
 notes: Quotes located mechanically; semantic check by another agent is pending.

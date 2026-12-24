@@ -7,6 +7,7 @@
 ## [2026.12] - 2026-12-24
 
 ### Added
+- Case: Cloud Telephony Platform (external-PBX integration, ring-all routing, voice AI).
 - Separate English and Russian pages, a banner for light and dark themes and for phones.
 - `metadata.yaml` as the source of truth; `llms.txt`, `CITATION.cff`, `data/portfolio.jsonld`, `.asrp/project.yaml`.
 - Licences and `NOTICE`; knowledge corner under the ASRP knowledge standard 1.2; checks and tests.

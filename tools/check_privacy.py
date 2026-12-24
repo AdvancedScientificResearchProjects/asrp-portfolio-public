@@ -23,7 +23,7 @@ MAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}", re.I)
 RULES = {
     "local path": re.compile(r"/Users/|/home/\w+/|[A-Z]:\\\\?Users"),
     "secret": re.compile(r"gh[pousr]_\w{20}|github_pat_\w{20}|sk-[\w-]{20}|AKIA[0-9A-Z]{16}|AIza[\w-]{35}|BEGIN [A-Z ]*PRIVATE KEY"),
-    "internal address": re.compile(r"\b(?:10|127|192\.168|172\.(?:1[6-9]|2\d|3[01]))(?:\.\d{1,3}){2,3}\b|https?://(?:localhost|[\w.-]+\.(?:local|internal))\b"),
+    "internal address": re.compile(r"\b(?:(?:10|127)\.\d{1,3}|192\.168|172\.(?:1[6-9]|2\d|3[01]))\.\d{1,3}\.\d{1,3}\b|https?://(?:localhost|[\w.-]+\.(?:local|internal))\b"),
     "contract amount": re.compile(r"[$€£₽]\s?\d|\d\s?(?:USD|EUR|KZT)\b"),
     "share or rank of commits": re.compile(r"\d\s?%[^.\n]{0,40}(?:commit|коммит)|(?:commit|коммит)[^.\n]{0,40}\d\s?%|(?:top|#1|core) contributor|контрибьютор", re.I),
     "offer of client material": re.compile(r"under NDA|по NDA|available on request|extended version|расширенн\w+ верси", re.I),
