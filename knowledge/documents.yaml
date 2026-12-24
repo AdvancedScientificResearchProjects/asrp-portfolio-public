@@ -39,8 +39,8 @@ documents:
   topic: null
   thesis_en: 'Three telephony subsystems shared one problem: several systems each own part of the truth about a call, so the
     work was to decide who owns which fact and make the views converge.'
-  thesis_ru: 'У трёх подсистем телефонии одна задача: несколько систем владеют частью истины о звонке, поэтому нужно решить,
-    кто каким фактом владеет, и свести представления.'
+  thesis_ru: 'У трёх подсистем телефонии одна задача: несколько систем владеют частью истины о звонке, поэтому работа состояла
+    в том, чтобы решить, кто каким фактом владеет, и свести представления к согласию.'
   rests_on:
   - finding: f-ctp-three-subsystems
     relation: supports

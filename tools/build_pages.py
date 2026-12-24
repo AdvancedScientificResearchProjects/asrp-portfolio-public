@@ -229,7 +229,8 @@ def jsonld():
     org = {"@type": "Organization", "@id": ORG["id"], "name": ORG["name"], "alternateName": ORG["alternate_name"], "url": ORG["url"],
            "email": ORG["email"]}
     works = [{"@type": "CreativeWork", "@id": f"{HUB['github']}#{c['slug']}", "additionalType": "case study", "name": c["title"]["en"],
-              "alternateName": c["title"]["ru"], "abstract": c["summary"]["en"], "about": c["domain"]["en"], "author": {"@id": ORG["id"]},
+              "alternateName": c["title"]["ru"], "abstract": c["summary"]["en"], "about": c["domain"]["en"],
+              "author": {"@type": "Organization", "name": "ASRP"},  # the brand: the delivering legal entity differs by case
               "inLanguage": ["en", "ru"], "url": f"{BLOB}projects/{c['slug']}/README.md", "usageInfo": BLOB + "NOTICE",
               "disambiguatingDescription": "Anonymized; ASRP's own account, not independently verified",
               "encoding": [{"@type": "MediaObject", "encodingFormat": "application/pdf", "inLanguage": lg,

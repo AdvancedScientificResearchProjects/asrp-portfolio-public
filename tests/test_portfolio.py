@@ -35,6 +35,11 @@ class Portfolio(unittest.TestCase):
                "offer of client material": "available under NDA", "internal address": "http://localhost:3000", "secret": "ghp_" + "a" * 30}
         for rule, text in bad.items():
             self.assertRegex(text, check_privacy.RULES[rule])
+        for text in ("5000$", "USD 5000", "5000 ₽", "500 000 руб"):
+            self.assertRegex(text, check_privacy.RULES["contract amount"])
+        for text in ("postgres://user:pw@host", "xoxb-1234567890ab", "sk_live_" + "a" * 12):
+            self.assertRegex(text, check_privacy.RULES["secret"])
+        self.assertRegex("available under\nNDA", check_privacy.RULES["offer of client material"])
         for ip in ("10.0.0.5", "127.0.0.1", "192.168.1.7", "172.16.0.9"):
             self.assertRegex(ip, check_privacy.RULES["internal address"])
         self.assertNotRegex("version 10.9.1", check_privacy.RULES["internal address"])
@@ -48,6 +53,7 @@ class Portfolio(unittest.TestCase):
         for pdf, r in record.items():
             self.assertEqual(hashlib.sha256((ROOT / pdf).read_bytes()).hexdigest(), r["sha256"], pdf)
             self.assertEqual(hashlib.sha256((ROOT / r["source"]).read_bytes()).hexdigest(), r["source_sha256"], f"{pdf}: run tools/build_pdf.py")
+            self.assertEqual(hashlib.sha256((ROOT / "tools/build_pdf.py").read_bytes()).hexdigest(), r["builder_sha256"], f"{pdf}: run tools/build_pdf.py")
 
     def test_cases_listed_and_bilingual(self):
         self.assertEqual({p.name for p in (ROOT / "projects").iterdir() if p.is_dir()}, {c["slug"] for c in META["cases"]})
@@ -59,7 +65,10 @@ class Portfolio(unittest.TestCase):
     def test_machine_files(self):
         graph = json.loads((ROOT / "data/portfolio.jsonld").read_text(encoding="utf-8"))["@graph"]
         self.assertEqual(graph[0]["@id"], "https://ror.org/03v7hjb52")
-        self.assertEqual(sum(n["@type"] == "CreativeWork" for n in graph), len(META["cases"]))
+        works = [n for n in graph if n["@type"] == "CreativeWork"]
+        self.assertEqual(len(works), len(META["cases"]))
+        for w in works:  # no legal entity is named as the one that delivered a case
+            self.assertEqual(w["author"], {"@type": "Organization", "name": "ASRP"})
         self.assertEqual(yaml.safe_load((ROOT / "CITATION.cff").read_text(encoding="utf-8"))["cff-version"], "1.2.0")
 
 

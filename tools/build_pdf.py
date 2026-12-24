@@ -70,7 +70,8 @@ def main():
                 w.add_metadata({"/Title": c["title"][lang], "/Author": "ASRP", "/Producer": "tools/build_pdf.py"})
                 pdf.parent.mkdir(parents=True, exist_ok=True)
                 w.write(pdf)
-            record[pdf.relative_to(ROOT).as_posix()] = {"sha256": sha(pdf), "source": src.relative_to(ROOT).as_posix(), "source_sha256": sha(src)}
+            record[pdf.relative_to(ROOT).as_posix()] = {"sha256": sha(pdf), "source": src.relative_to(ROOT).as_posix(), "source_sha256": sha(src),
+                                                              "builder_sha256": sha(Path(__file__))}
     (ROOT / "data/pdf_sources.json").write_text(json.dumps(record, indent=1) + "\n", encoding="utf-8")
     print(f"build_pdf: {len(record)} PDF")
 

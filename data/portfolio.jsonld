@@ -39,7 +39,8 @@
    "abstract": "A platform where an operator describes an agent in prose and deploys it across several customer-facing channels.",
    "about": "SaaS platform, agent infrastructure, AI automation",
    "author": {
-    "@id": "https://ror.org/03v7hjb52"
+    "@type": "Organization",
+    "name": "ASRP"
    },
    "inLanguage": [
     "en",
@@ -72,7 +73,8 @@
    "abstract": "Three subsystems of one cloud-telephony platform with one shared problem: keeping state convergent across systems that each own part of the truth.",
    "about": "telephony, voice AI, integration",
    "author": {
-    "@id": "https://ror.org/03v7hjb52"
+    "@type": "Organization",
+    "name": "ASRP"
    },
    "inLanguage": [
     "en",

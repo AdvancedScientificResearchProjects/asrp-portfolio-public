@@ -6,7 +6,7 @@
 
 **Delivered by:** ASRP · **Role:** ASRP owned three telephony subsystems end to end · **Engagement type:** Independent contractor · **Period:** Nov 2025 – Jul 2026
 
-> **Anonymized case study.** The client is not named and the client's industry is not identified. This page describes engineering approach and problem class only. Implementation detail, data models, table and identifier names, internal tool names, vendor choices, commercial outcomes, and recordings are excluded.
+> **Anonymized case study.** The client is not named and the client's industry is not identified. This page describes engineering approach and problem class only. Implementation detail, data models, table and identifier names, internal tool names, vendor choices beyond the stack in §9, commercial outcomes, and recordings are excluded.
 
 - [1. Executive summary — the thesis](#1-executive-summary--the-thesis)
 - [2. The three subsystems](#2-the-three-subsystems)

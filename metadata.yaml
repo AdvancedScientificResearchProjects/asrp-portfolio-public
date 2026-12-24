@@ -35,7 +35,7 @@ cases:
     ru: 'Три подсистемы одной платформы облачной телефонии с общей задачей: удержать сходимость состояния между системами, каждая из которых владеет частью истины.'
   role:
     en: 'Three telephony subsystems end to end: external-PBX integration, in-house ring-all routing and the voice-AI call layer'
-    ru: 'Три подсистемы телефонии полностью: интеграция с внешней АТС, собственная ring-all маршрутизация и слой голосового ИИ'
+    ru: 'Три подсистемы телефонии целиком: интеграция с внешней АТС, собственная ring-all маршрутизация и слой голосового ИИ'
   engagement: {en: independent contractor, ru: независимый подрядчик}
   domain: {en: 'telephony, voice AI, integration', ru: 'телефония, голосовой ИИ, интеграции'}
   started: 2025
