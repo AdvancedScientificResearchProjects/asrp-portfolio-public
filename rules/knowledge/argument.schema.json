@@ -1,0 +1,266 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "asrp-knowledge/1.2/argument",
+ "title": "ASRP knowledge — argument.yaml",
+ "type": "object",
+ "required": [
+  "standard",
+  "corner",
+  "thesis",
+  "premises"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "standard": {
+   "enum": [
+    "asrp-knowledge/1.0",
+    "asrp-knowledge/1.1",
+    "asrp-knowledge/1.2"
+   ]
+  },
+  "corner": {
+   "type": "string",
+   "pattern": "^[a-z0-9][a-z0-9-]*$"
+  },
+  "thesis": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "id",
+    "claim_en",
+    "claim_ru"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "claim_en": {
+     "type": "string"
+    },
+    "claim_ru": {
+     "type": "string"
+    },
+    "source_locator": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "context": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "checked_at",
+      "for",
+      "against"
+     ],
+     "properties": {
+      "for": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "title",
+         "relation"
+        ],
+        "properties": {
+         "title": {
+          "type": "string"
+         },
+         "doi": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "year": {
+          "type": [
+           "integer",
+           "null"
+          ]
+         },
+         "relation": {
+          "enum": [
+           "supports",
+           "meta-analysis",
+           "replicates"
+          ]
+         },
+         "note_en": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "note_ru": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        }
+       }
+      },
+      "against": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "title",
+         "relation"
+        ],
+        "properties": {
+         "title": {
+          "type": "string"
+         },
+         "doi": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "year": {
+          "type": [
+           "integer",
+           "null"
+          ]
+         },
+         "relation": {
+          "enum": [
+           "critiques",
+           "fails-to-replicate",
+           "meta-analysis",
+           "retraction-notice"
+          ]
+         },
+         "note_en": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "note_ru": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        }
+       }
+      },
+      "summary_en": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "summary_ru": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "checked_by": {
+       "type": "string"
+      },
+      "checked_at": {
+       "type": "string",
+       "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      }
+     }
+    }
+   }
+  },
+  "premises": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "claim_en",
+     "claim_ru",
+     "role",
+     "critical",
+     "rests_on"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+     },
+     "claim_en": {
+      "type": "string"
+     },
+     "claim_ru": {
+      "type": "string"
+     },
+     "role": {
+      "enum": [
+       "premise",
+       "support",
+       "analogy",
+       "context",
+       "motivation"
+      ]
+     },
+     "critical": {
+      "type": "boolean"
+     },
+     "rests_on": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "finding",
+        "relation"
+       ],
+       "properties": {
+        "finding": {
+         "type": "string",
+         "pattern": "^([a-z0-9][a-z0-9.-]*:)?[a-z0-9][a-z0-9-]*$"
+        },
+        "relation": {
+         "enum": [
+          "supports",
+          "undermines",
+          "qualifies",
+          "hypothesis_source"
+         ]
+        }
+       }
+      }
+     },
+     "falsifiable_by_en": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "falsifiable_by_ru": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "assumptions_en": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "assumptions_ru": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,18 @@
+schema: asrp.project_bootstrap.v1
+asrp_attribution: Advanced Scientific Research Projects (ASRP)
+project:
+  name: asrp-portfolio-public
+  path: .
+  repository_id: portfolio
+  github: https://github.com/AdvancedScientificResearchProjects/asrp-portfolio-public
+  level: content
+  role: public engineering portfolio of ASRP; anonymized cases, ASRP's own account
+control_plane:
+  agent_hierarchy: {name: ASRP_Agents_Hierarchy, policy: 'used in place, never copied'}
+knowledge:
+  standard: asrp-knowledge/1.2
+  corner: portfolio
+  path: knowledge/
+related:
+  memory: https://github.com/AdvancedScientificResearchProjects/ASRP_All_Memory
+  registry_metadata: metadata.yaml

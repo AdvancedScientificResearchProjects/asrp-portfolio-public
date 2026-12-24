@@ -1,0 +1,34 @@
+{
+  "name": "asrp-dark",
+  "version": 1,
+  "note": "Self-contained dark canvas: readable regardless of the GitHub page theme. Every status also has an icon shape and a text label; color is never the only signal.",
+  "colors": {
+    "bg": "#0B1220",
+    "bg2": "#0F1A2E",
+    "panel": "#121E34",
+    "panel_hi": "#18284A",
+    "border": "#2A3B5E",
+    "text": "#E8EEF8",
+    "muted": "#A5B4CE",
+    "accent": "#38BDF8",
+    "accent2": "#818CF8",
+    "verified": "#34D399",
+    "implemented": "#FBBF24",
+    "planned": "#94A3B8",
+    "blocked": "#F87171"
+  },
+  "fonts": {
+    "sans": "'DejaVu Sans', 'Liberation Sans', Arial, Helvetica, 'Segoe UI', sans-serif",
+    "mono": "'DejaVu Sans Mono', 'Liberation Mono', Consolas, 'JetBrains Mono', monospace"
+  },
+  "type_scale": {
+    "title": 30,
+    "subtitle": 16,
+    "section": 16,
+    "body": 15,
+    "small": 14,
+    "id": 14
+  },
+  "grid": 8,
+  "radius": 12
+}

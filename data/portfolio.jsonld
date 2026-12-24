@@ -1,0 +1,64 @@
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://ror.org/03v7hjb52",
+   "name": "Advanced Scientific Research Projects LLC",
+   "alternateName": "ASRP",
+   "url": "https://asrp.tech",
+   "email": "info@asrp.tech"
+  },
+  {
+   "@type": "Collection",
+   "@id": "https://github.com/AdvancedScientificResearchProjects/asrp-portfolio-public#portfolio",
+   "name": "ASRP Engineering Portfolio",
+   "alternateName": "Инженерное портфолио ASRP",
+   "url": "https://github.com/AdvancedScientificResearchProjects/asrp-portfolio-public",
+   "publisher": {
+    "@id": "https://ror.org/03v7hjb52"
+   },
+   "version": "2026.12",
+   "dateModified": "2026-12-24",
+   "usageInfo": "https://github.com/AdvancedScientificResearchProjects/asrp-portfolio-public/blob/main/NOTICE",
+   "hasPart": [
+    {
+     "@id": "https://github.com/AdvancedScientificResearchProjects/asrp-portfolio-public#ai-agent-platform"
+    }
+   ]
+  },
+  {
+   "@type": "CreativeWork",
+   "@id": "https://github.com/AdvancedScientificResearchProjects/asrp-portfolio-public#ai-agent-platform",
+   "additionalType": "case study",
+   "name": "Multi-Tenant AI-Agent Platform",
+   "alternateName": "Мультитенантная платформа ИИ-агентов",
+   "abstract": "A platform where an operator describes an agent in prose and deploys it across several customer-facing channels.",
+   "about": "SaaS platform, agent infrastructure, AI automation",
+   "author": {
+    "@id": "https://ror.org/03v7hjb52"
+   },
+   "inLanguage": [
+    "en",
+    "ru"
+   ],
+   "url": "https://github.com/AdvancedScientificResearchProjects/asrp-portfolio-public/blob/main/projects/ai-agent-platform/README.md",
+   "usageInfo": "https://github.com/AdvancedScientificResearchProjects/asrp-portfolio-public/blob/main/NOTICE",
+   "disambiguatingDescription": "Anonymized; ASRP's own account, not independently verified",
+   "encoding": [
+    {
+     "@type": "MediaObject",
+     "encodingFormat": "application/pdf",
+     "inLanguage": "en",
+     "contentUrl": "https://github.com/AdvancedScientificResearchProjects/asrp-portfolio-public/blob/main/projects/ai-agent-platform/pdfs/ai-agent-platform-en.pdf"
+    },
+    {
+     "@type": "MediaObject",
+     "encodingFormat": "application/pdf",
+     "inLanguage": "ru",
+     "contentUrl": "https://github.com/AdvancedScientificResearchProjects/asrp-portfolio-public/blob/main/projects/ai-agent-platform/pdfs/ai-agent-platform-ru.pdf"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+**English | [Русский](CHANGELOG.ru.md)**
+
+[← Portfolio](README.md)
+
+# Changelog
+
+## [2026.12] - 2026-12-24
+
+### Added
+- Separate English and Russian pages, a banner for light and dark themes and for phones.
+- `metadata.yaml` as the source of truth; `llms.txt`, `CITATION.cff`, `data/portfolio.jsonld`, `.asrp/project.yaml`.
+- Licences and `NOTICE`; knowledge corner under the ASRP knowledge standard 1.2; checks and tests.
+
+### Changed
+- The role of ASRP is described by scope of work, without a share of commits or a rank.
+- The start of the project is given as a year. The PDFs are rebuilt from the new text.
+
+### Removed
+- Statements about project types that the portfolio does not contain.

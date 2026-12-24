@@ -1,0 +1,20 @@
+ASRP Engineering Portfolio - what the licences cover and what they do not
+
+All rights reserved, (c) 2026 Advanced Scientific Research Projects LLC:
+- Case texts and PDFs: projects/*/README.md, projects/*/README.ru.md, projects/*/pdfs/, and quotations from them
+  in knowledge/.
+
+CC BY 4.0 (see LICENSE):
+- Other original material: the root pages, projects/README*, metadata.yaml, data/, guide/assets/ and the records in
+  knowledge/ apart from the quotations. The schemas in rules/knowledge/ are copied from ASRP_All_Memory, CC BY 4.0.
+
+MIT (see LICENSE-CODE):
+- Code in tools/ and tests/, including tools/theme/.
+
+NOT licensed:
+1. The ASRP name and logo.
+2. Any client material, names or trademarks, and third-party trademarks. No client endorsement is implied.
+3. Fonts embedded in the PDFs.
+4. Patent rights.
+
+This file describes the current files. Earlier versions in the git history are not licensed for reuse.
