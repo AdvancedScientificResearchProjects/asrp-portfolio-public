@@ -15,6 +15,8 @@
 
 ### Changed
 - The role of ASRP is described by scope of work, without a share of commits or a rank.
+- The drawings are redrawn as one system: the banner and the diagrams show live data, the heroes show stylised screens; the banner
+  carries the ASRP name line and mark as the other ASRP repositories do.
 - The start of the project is given as a year. The PDFs are rebuilt from the new text.
 
 ### Removed

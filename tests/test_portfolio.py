@@ -83,38 +83,41 @@ class Portfolio(unittest.TestCase):
                 self.assertLess(len(svg.encode()), 60_000)
                 root = ET.fromstring(svg)
                 tags = {e.tag.rpartition("}")[2] for e in root.iter()}
-                self.assertLessEqual(tags, {"svg", "title", "style", "g", "path", "rect", "circle", "text", "clipPath"})
-                self.assertNotRegex(svg, r"href=|@import|@font-face|url\((?!#)|infinite")
+                self.assertLessEqual(tags, {"svg", "title", "style", "defs", "g", "use", "path", "rect", "circle", "clipPath", "linearGradient", "stop"})
+                self.assertNotRegex(svg, r"href=(?!\"#)|@import|@font-face|url\((?!#)|infinite")
                 name = re.match(r"guide/assets/([\w-]+?)(?:-mobile)?-(?:dark|light)\.(\w\w)\.svg", rel)
                 self.assertEqual(root.find("{*}title").text, build_visuals.ALT[name[1], name[2]])
-                sizes = [float(t.get("font-size")) for t in root.iter() if t.tag.endswith("}text")]
-                self.assertGreaterEqual(min(sizes), 24 if "-mobile" in rel else 20)
                 self.assertLessEqual(len(build_visuals.ALT[name[1], name[2]]), 130)
-                for seconds, delay, cycles in re.findall(r"\{animation:\w+ ([\d.]+)s \S+ (?:([\d.]+)s )?(\d+)", svg):
+                self.assertNotRegex(svg, r' (fill-|stroke-)?opacity="(?!0")')  # a veil would push text below the contrast that test_contrast checks
+                self.assertEqual(len(re.findall(r"\{animation:", svg)), len(re.findall(r"\{animation:\w+ [\d.]+s \S+ \d+ both\}", svg)))
+                for seconds, cycles in re.findall(r"\{animation:\w+ ([\d.]+)s \S+ (\d+) both\}", svg):
+                    self.assertLessEqual(int(cycles), build_visuals.CYCLES)
                     if not name[1].endswith("-flow"):  # diagrams stand in a block that the reader can close
-                        self.assertLessEqual(float(seconds) * int(cycles) + float(delay or 0), 5)
+                        self.assertLessEqual(float(seconds) * int(cycles), 5)
 
     def test_drawings_rest_on_a_complete_still_frame(self):
-        """Without animation, and at the start and the end of it, every element looks as its attributes say."""
-        default = {"opacity": "1", "transform": None}
+        """Without animation, and at the end of it, every element looks as its attributes say. It may start hidden: a drawing builds itself up."""
+        default = {"opacity": "1", "stroke-dashoffset": "0"}
         for rel, svg in build_visuals.outputs().items():
             root = ET.fromstring(svg)
             css = root.find("{*}style").text
             self.assertRegex(css, r"^@media \(prefers-reduced-motion:no-preference\)\{.*\}$")
-            frames = {k: dict(re.findall(r"([\d.]+)%\{([^}]*)\}", b)) for k, b in re.findall(r"@keyframes (\w+)\{((?:[\d.]+%\{[^}]*\})+)\}", css)}
+            frames = {k: re.findall(r"([\d.]+)%\{([^}]*)\}", b) for k, b in re.findall(r"@keyframes (\w+)\{((?:[\d.]+%\{[^}]*\})+)\}", css)}
             rules = dict(re.findall(r"\.(a\d+)\{animation:(\w+) ", css))
             used = [e for e in root.iter() if e.get("class")]
             self.assertTrue(used)
             for e in used:
                 steps = frames[rules[e.get("class")]]
-                self.assertEqual(steps["0"], steps["100"], rel)
-                for step in steps.values():
+                times = [float(t) for t, _ in steps]
+                self.assertEqual((times[0], times[-1]), (0, 100), rel)
+                self.assertEqual(times, sorted(times), rel)
+                for _, step in steps:
                     names = [d.split(":")[0] for d in step.split(";")]
                     self.assertEqual(len(names), len(set(names)), rel)
-                for prop, value in (d.split(":", 1) for d in steps["0"].split(";")):
+                for prop, value in (d.split(":", 1) for d in steps[-1][1].split(";")):
                     if prop == "transform":
-                        self.assertRegex(value, r"^translate[XY]\(0px\)$")
                         self.assertIsNone(e.get("transform"))
+                        self.assertIn(value, ("translate(0px,0px)", "rotate(0deg)"), rel)
                     else:
                         self.assertEqual(value, e.get(prop, default.get(prop)), f"{rel}: {prop}")
 
@@ -134,8 +137,10 @@ class Portfolio(unittest.TestCase):
         def lum(h):
             v = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
             return sum(k * (x / 12.92 if x <= .04045 else ((x + .055) / 1.055) ** 2.4) for k, x in zip((.2126, .7152, .0722), v))
+        parts = build_visuals.FOUR
         for p in build_visuals.PAL.values():
-            for need, front, back in ((4.5, ("ink", "muted", "struct", "signal"), ("bg",)), (4.5, ("on",), ("struct", "signal")), (3, ("line", "struct", "signal"), ("bg", "face", "hi"))):
+            for need, front, back in ((4.5, ("ink", "muted", "brand", *parts), ("bg", "bg2", "panel")), (4.5, ("ink", "muted"), ("hi",)), (4.5, ("on",), parts),
+                                      (4.5, ("bg",), ("ink",)), (3, parts, ("hi",)), (3, ("line",), ("bg", "bg2", "panel"))):
                 for f in front:
                     for b in back:
                         hi, lo = sorted((lum(p[f]), lum(p[b])), reverse=True)
