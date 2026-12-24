@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 C = json.loads((ROOT / "tools/theme/asrp-dark.json").read_text(encoding="utf-8"))["colors"]
 TYPE = json.loads((ROOT / "tools/theme/type.json").read_text(encoding="utf-8"))
 ASSETS = "guide/assets"
-CYCLES = 20  # about 5 minutes: the time runs from the loading of the page, also while the diagram is off screen
+CYCLES = 20  # 4 to 6 minutes: the time runs from the loading of the page, also while the diagram is off screen
 EASE = "cubic-bezier(.45,0,.25,1)"
 # amb, cya, vio, grn: the four parts of an agent; in a call amb is the call itself, cya is voice AI; on the screens grn is "done"
 PAL = {"dark": {"bg": C["bg"], "bg2": C["bg2"], "panel": C["panel"], "hi": "#1C2C4E", "edge": C["border"], "ink": C["text"], "muted": C["muted"],
@@ -409,9 +409,9 @@ def agent_hero(lang, theme, mobile):
     brief_box(s, t, 72, 332, 316, 258, 27)
     s.text(416, 320, t["def"], 24, "muted")
     parts_box(s, lang, 416, 332, 344)
-    chat_card(s, t, 824, 38, 328, 2.9)
-    addin_card(s, t, 824, 232, 328, 3.15)
-    mail_card(s, t, 824, 422, 328, 3.4)
+    chat_card(s, t, 824, 40, 328, 2.9)
+    addin_card(s, t, 824, 239, 328, 3.15)
+    mail_card(s, t, 824, 438, 328, 3.4)
     return s
 
 
@@ -659,7 +659,7 @@ def phone_flow(lang, theme, mobile):
             s.text(568, 1042 + i * 30, line, 24, "muted", 400, "end")
         s.text(120, 950, t["lock"].split(" ")[0], 24, "ink", 600)
         s.text(120, 980, t["lock"].split(" ", 1)[1], 24, "ink", 600, fit=152)
-        playhead(s, ((1.2, 170), (2.4, 280), (5.2, 520), (6.4, 650), (8.2, 880), (9.4, 908), (10.6, 960), (12, 1180)), 140, 1050, "y")
+        playhead(s, ((1.2, 170), (2.4, 280), (5.2, 520), (6.4, 650), (8.2, 880), (9.4, 908), (10.6, 960), (11.6, 1160), (12, 1250)), 140, 1050, "y")
         return s
     s = Drawing(1200, 760, theme, 18, CYCLES, flat=True)
     left, right = 236, 1152
@@ -703,7 +703,7 @@ def phone_flow(lang, theme, mobile):
     s.text(late + 42, y["p4"] + 9, t["late"], 26, "muted", 600)
     s.path(f"M{gate} {y['p4'] + 40}v10H{late + 6}v-10", "muted", 2.5)
     s.text(late + 18, y["p4"] + 57, t["ms"], 24, "muted")
-    playhead(s, ((1.2, menu), (2.6, ai), (5.4, ai2), (6.6, be2 + 12), (8.2, gate - 24), (9.4, gate + 6), (10.4, late + 14), (11.6, right + 8)), left, 916, "x")
+    playhead(s, ((1.2, menu), (2.6, ai), (5.4, ai2), (6.6, be2 + 12), (8.2, gate - 24), (9.4, gate + 6), (10.4, late + 14), (11.6, right + 8), (12, left + 916 + 60)), left, 916, "x")
     return s
 
 

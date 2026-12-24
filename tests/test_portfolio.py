@@ -88,7 +88,7 @@ class Portfolio(unittest.TestCase):
                 name = re.match(r"guide/assets/([\w-]+?)(?:-mobile)?-(?:dark|light)\.(\w\w)\.svg", rel)
                 self.assertEqual(root.find("{*}title").text, build_visuals.ALT[name[1], name[2]])
                 self.assertLessEqual(len(build_visuals.ALT[name[1], name[2]]), 130)
-                self.assertNotRegex(svg, r'<rect[^>]* opacity="')  # a veil would push text below the contrast that test_contrast checks
+                self.assertNotRegex(svg, r' (fill-|stroke-)?opacity="(?!0")')  # a veil would push text below the contrast that test_contrast checks
                 self.assertEqual(len(re.findall(r"\{animation:", svg)), len(re.findall(r"\{animation:\w+ [\d.]+s \S+ \d+ both\}", svg)))
                 for seconds, cycles in re.findall(r"\{animation:\w+ ([\d.]+)s \S+ (\d+) both\}", svg):
                     self.assertLessEqual(int(cycles), build_visuals.CYCLES)

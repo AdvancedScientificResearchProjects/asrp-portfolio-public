@@ -1,12 +1,12 @@
 {
  "projects/ai-agent-platform/pdfs/ai-agent-platform-en.pdf": {
-  "sha256": "8d014b6dfd93cf126cc4aa0d785cadc6de1c2873eb3f7e98f2972665321f4389",
+  "sha256": "2dffc7185ab6b650fda7b61e3d6f343bba6c5239bf9fc8508f10b5c1e7249869",
   "source": "projects/ai-agent-platform/README.md",
   "source_sha256": "4d953c7672e302b1bd67a818dd1735194e0a7d2a783c7ea3741e17144cd1f508",
   "builder_sha256": "d7e5e591a12ddfe4844bff86c5fec77fce10f0bf9c460fbb70668ac743f223b3"
  },
  "projects/ai-agent-platform/pdfs/ai-agent-platform-ru.pdf": {
-  "sha256": "97cd3cbc6498721e9770084db3394fb7da60e455636dcf6c4bb8506ee5e1da7f",
+  "sha256": "3d47dc59e23af27d7c4b36fd06a459c88047b359c3b3b999a9eb932ddcc55456",
   "source": "projects/ai-agent-platform/README.ru.md",
   "source_sha256": "01ad231405f590b002460ace83c7592643b5868d5a193bdd2f7e7e94a13cae2c",
   "builder_sha256": "d7e5e591a12ddfe4844bff86c5fec77fce10f0bf9c460fbb70668ac743f223b3"
