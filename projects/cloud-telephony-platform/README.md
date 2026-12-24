@@ -9,12 +9,12 @@
 <source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="../../guide/assets/cloud-telephony-platform-hero-mobile-light.en.svg">
 <source media="(max-width: 767px)" srcset="../../guide/assets/cloud-telephony-platform-hero-mobile-dark.en.svg">
 <source media="(prefers-color-scheme: light)" srcset="../../guide/assets/cloud-telephony-platform-hero-light.en.svg">
-<img src="../../guide/assets/cloud-telephony-platform-hero-dark.en.svg" width="100%" alt="One problem, seen three times: one solid whose three projections are a triangle, a square and a circle">
+<img src="../../guide/assets/cloud-telephony-platform-hero-dark.en.svg" width="100%" alt="Stylised screens of one problem seen three times: who is on the line, who answered first, what the caller said">
 </picture>
 
 <details><summary>Figure description</summary>
 
-One solid whose three projections are a triangle, a square and a circle. Each view is correct and none is complete, just as each system owns only a part of the truth about a call. View A is the external phone system: who is on the line. View B is ring-all routing: who answered first. View C is voice AI: what the caller said. In the animation one line moves over the solid, and the three views follow it with a short delay and agree again.
+Stylised screens drawn from the text of this page; they are not screenshots. Three screens show one problem seen three times: each system owns only a part of the truth about a call. External phone system: who is on the line, with a local mirror that is reconciled. Ring-all routing: everyone available rings and the first to answer is connected. Voice AI: what the caller said becomes a structured result. In the animation the three screens reach their results one after another.
 
 </details>
 <!-- /visual -->
@@ -65,14 +65,14 @@ The three were built in overlapping periods and share a frontend, a database, an
 <source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="../../guide/assets/cloud-telephony-platform-flow-mobile-light.en.svg">
 <source media="(max-width: 767px)" srcset="../../guide/assets/cloud-telephony-platform-flow-mobile-dark.en.svg">
 <source media="(prefers-color-scheme: light)" srcset="../../guide/assets/cloud-telephony-platform-flow-light.en.svg">
-<img src="../../guide/assets/cloud-telephony-platform-flow-dark.en.svg" width="100%" alt="Diagram: voice AI reports, the backend decides, everyone available rings and one lock connects the first answer">
+<img src="../../guide/assets/cloud-telephony-platform-flow-dark.en.svg" width="100%" alt="Diagram of one call in time: voice AI reports, the backend decides, all ring, one lock connects the first answer">
 </picture>
 
 </details>
 
 <details><summary>Figure description</summary>
 
-A call goes from the caller through a menu to one decision point, where voice AI joins it over a two-way audio link. The model only reports what it understood; the backend decides where the call goes. Everyone available rings at once. One lock admits the first answer, which is connected (check mark); a later answer is hung up (cross). If nobody answers, the fallback route fires once. The drawing puts voice AI and ring-all routing on one line to save space; the case does not say that every call uses both. Four phones stand for everyone available. The external phone system is shown in section 3. In the animation a new call goes through these steps in the same order.
+One call on tracks of time, left to right (top to bottom on a phone). The caller passes the menu; then voice AI joins the call over two-way audio. The model only reports what it understood; the backend decides where the call goes. Everyone available rings at once. One lock admits the first answer, which is connected; an answer that comes milliseconds later is hung up (cross). The drawing puts voice AI and ring-all routing on one line to save space; the case does not say that every call uses both. Four tracks stand for everyone available. The external phone system is shown in section 3. In the animation a marker moves along the call and slows down at the race.
 
 </details>
 <!-- /visual -->

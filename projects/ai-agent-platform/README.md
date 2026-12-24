@@ -9,12 +9,12 @@
 <source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="../../guide/assets/ai-agent-platform-hero-mobile-light.en.svg">
 <source media="(max-width: 767px)" srcset="../../guide/assets/ai-agent-platform-hero-mobile-dark.en.svg">
 <source media="(prefers-color-scheme: light)" srcset="../../guide/assets/ai-agent-platform-hero-light.en.svg">
-<img src="../../guide/assets/ai-agent-platform-hero-dark.en.svg" width="100%" alt="Agent as data: an exploded drawing of an AI agent, a brief above four plates on a solid contract">
+<img src="../../guide/assets/ai-agent-platform-hero-dark.en.svg" width="100%" alt="Stylised screens: a task described in prose, the agent definition made from it, and the agent in three channels">
 </picture>
 
 <details><summary>Figure description</summary>
 
-An agent drawn as an assembly. The operator's plain-text brief is the top sheet. Under it lie four plates: purpose, instructions, tools and knowledge. The base is the contract, the explicit definition that lets the platform treat the agent as data. In the animation the brief is written, the plates close into one block and open again.
+Stylised screens drawn from the text of this page; they are not screenshots, and the sample brief is made up of the tasks named here. In the agent builder a brief in plain language stands on the left; on the right is the agent definition with its four parts: purpose, instructions, tools and knowledge. Beside it the same agent works in three channels: a website chat, an add-in in the mail client and an email agent with no human in the loop. In the animation the brief is typed, the four parts are filled in and the channels appear.
 
 </details>
 <!-- /visual -->
@@ -60,14 +60,14 @@ configuration rather than a new project.
 <source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="../../guide/assets/ai-agent-platform-flow-mobile-light.en.svg">
 <source media="(max-width: 767px)" srcset="../../guide/assets/ai-agent-platform-flow-mobile-dark.en.svg">
 <source media="(prefers-color-scheme: light)" srcset="../../guide/assets/ai-agent-platform-flow-light.en.svg">
-<img src="../../guide/assets/ai-agent-platform-flow-dark.en.svg" width="100%" alt="Diagram: one brief in plain text becomes one agent definition that feeds three channels, all within one tenant">
+<img src="../../guide/assets/ai-agent-platform-flow-dark.en.svg" width="100%" alt="Diagram: a meta-agent and sub-makers turn a brief into one agent definition that feeds three channels of one tenant">
 </picture>
 
 </details>
 
 <details><summary>Figure description</summary>
 
-Left to right (top to bottom on a phone), inside the frame of one tenant; on a wide screen the edges behind it are other tenants. A brief in plain text goes to the meta-agent, which hands parts of the work to specialized sub-makers; the dashed one means that there may be others. Their results make one agent definition. The same definition feeds three channels: a website chat widget, a mail-client add-in and an autonomous email agent. In every channel work comes in (square) and a result goes out (dot). In the animation a ring carries the brief through these steps, then work and results begin to move.
+Left to right (top to bottom on a phone), inside the frame of one tenant. A brief in plain words goes to the meta-agent. The meta-agent decomposes it and hands parts of the work to specialized sub-makers, drawn as circles on the strands; their number here is not a claim. The results make one agent definition with four parts: purpose, instructions, tools and knowledge. The same definition, all four parts of it, feeds three channels: a website chat, a mail-client add-in and an autonomous email agent. In the animation the strands grow in this order.
 
 </details>
 <!-- /visual -->

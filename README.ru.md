@@ -12,7 +12,7 @@
 <source media="(max-width: 1099px) and (prefers-color-scheme: light)" srcset="guide/assets/banner-mobile-light.ru.svg">
 <source media="(max-width: 1099px)" srcset="guide/assets/banner-mobile-dark.ru.svg">
 <source media="(prefers-color-scheme: light)" srcset="guide/assets/banner-light.ru.svg">
-<img src="guide/assets/banner-dark.ru.svg" width="100%" alt="Инженерное портфолио ASRP. Проекты, реализованные ASRP: задача, решение, роль ASRP; клиент не назван">
+<img src="guide/assets/banner-dark.ru.svg" width="100%" alt="Инженерное портфолио ASRP. Платформа ИИ-агентов: слова становятся агентом. Облачная телефония: звонят всем, соединён один">
 </picture>
 
 ## Кейсы
@@ -22,7 +22,7 @@
 <source media="(max-width: 1099px) and (prefers-color-scheme: light)" srcset="guide/assets/ai-agent-platform-hero-mobile-light.ru.svg">
 <source media="(max-width: 1099px)" srcset="guide/assets/ai-agent-platform-hero-mobile-dark.ru.svg">
 <source media="(prefers-color-scheme: light)" srcset="guide/assets/ai-agent-platform-hero-light.ru.svg">
-<img src="guide/assets/ai-agent-platform-hero-dark.ru.svg" width="100%" alt="Кейс: Мультитенантная платформа ИИ-агентов. Агент как данные: разнесённый чертёж ИИ-агента, описание над четырьмя пластинами, в основании контракт">
+<img src="guide/assets/ai-agent-platform-hero-dark.ru.svg" width="100%" alt="Кейс: Мультитенантная платформа ИИ-агентов. Стилизованные экраны: задача, описанная прозой, определение агента из неё и этот агент в трёх каналах">
 </picture>
 </a>
 
@@ -31,7 +31,7 @@
 <source media="(max-width: 1099px) and (prefers-color-scheme: light)" srcset="guide/assets/cloud-telephony-platform-hero-mobile-light.ru.svg">
 <source media="(max-width: 1099px)" srcset="guide/assets/cloud-telephony-platform-hero-mobile-dark.ru.svg">
 <source media="(prefers-color-scheme: light)" srcset="guide/assets/cloud-telephony-platform-hero-light.ru.svg">
-<img src="guide/assets/cloud-telephony-platform-hero-dark.ru.svg" width="100%" alt="Кейс: Платформа облачной телефонии: маршрутизация вызовов, интеграция с АТС и голосовой ИИ. Одна задача, увиденная трижды: одно тело, три проекции которого — треугольник, квадрат и круг">
+<img src="guide/assets/cloud-telephony-platform-hero-dark.ru.svg" width="100%" alt="Кейс: Платформа облачной телефонии: маршрутизация вызовов, интеграция с АТС и голосовой ИИ. Стилизованные экраны одной задачи, увиденной трижды: кто на линии, кто ответил первым, что сказал звонящий">
 </picture>
 </a>
 

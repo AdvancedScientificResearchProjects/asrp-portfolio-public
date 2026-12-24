@@ -9,7 +9,10 @@ CC BY 4.0 (see LICENSE):
   knowledge/ apart from the quotations. The schemas in rules/knowledge/ are copied from ASRP_All_Memory, CC BY 4.0.
 
 MIT (see LICENSE-CODE):
-- Code in tools/ and tests/, including tools/theme/.
+- Code in tools/ and tests/, including tools/theme/ apart from the letter outlines below.
+
+SIL Open Font License 1.1 (see tools/theme/OFL-SofiaSans.txt):
+- Letter outlines in tools/theme/type.json, taken from Sofia Sans Semi Condensed, (c) 2019 The Sofia Sans Project Authors.
 
 NOT licensed:
 1. The ASRP name and logo.
