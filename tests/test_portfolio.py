@@ -88,7 +88,11 @@ class Portfolio(unittest.TestCase):
                 name = re.match(r"guide/assets/([\w-]+?)(?:-mobile)?-(?:dark|light)\.(\w\w)\.svg", rel)
                 self.assertEqual(root.find("{*}title").text, build_visuals.ALT[name[1], name[2]])
                 sizes = [float(t.get("font-size")) for t in root.iter() if t.tag.endswith("}text")]
-                self.assertGreaterEqual(min(sizes), 22 if "-mobile" in rel else 20)
+                self.assertGreaterEqual(min(sizes), 24 if "-mobile" in rel else 20)
+                self.assertLessEqual(len(build_visuals.ALT[name[1], name[2]]), 130)
+                for seconds, delay, cycles in re.findall(r"\{animation:\w+ ([\d.]+)s \S+ (?:([\d.]+)s )?(\d+)", svg):
+                    if not name[1].endswith("-flow"):  # diagrams stand in a block that the reader can close
+                        self.assertLessEqual(float(seconds) * int(cycles) + float(delay or 0), 5)
 
     def test_drawings_rest_on_a_complete_still_frame(self):
         """Without animation, and at the start and the end of it, every element looks as its attributes say."""
@@ -104,6 +108,9 @@ class Portfolio(unittest.TestCase):
             for e in used:
                 steps = frames[rules[e.get("class")]]
                 self.assertEqual(steps["0"], steps["100"], rel)
+                for step in steps.values():
+                    names = [d.split(":")[0] for d in step.split(";")]
+                    self.assertEqual(len(names), len(set(names)), rel)
                 for prop, value in (d.split(":", 1) for d in steps["0"].split(";")):
                     if prop == "transform":
                         self.assertRegex(value, r"^translate[XY]\(0px\)$")
@@ -121,6 +128,7 @@ class Portfolio(unittest.TestCase):
             text = page.read_text(encoding="utf-8")
             for kind in ("hero", "flow"):
                 self.assertIn(build_visuals.figure(f"{slug}-{kind}", lang, "../../"), text)
+            self.assertEqual(text.count("<details open>"), 1)
 
     def test_contrast(self):
         def lum(h):

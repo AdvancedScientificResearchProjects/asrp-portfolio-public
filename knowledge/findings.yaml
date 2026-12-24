@@ -83,7 +83,7 @@ findings:
   design: n/a
   evidence:
   - source: self
-    locator: projects/ai-agent-platform/README.md:79
+    locator: projects/ai-agent-platform/README.md:83
     quote: '**Three deployment channels from one agent**'
     relation: supports
   independence:
@@ -116,7 +116,7 @@ findings:
   design: n/a
   evidence:
   - source: self
-    locator: projects/ai-agent-platform/README.md:72
+    locator: projects/ai-agent-platform/README.md:76
     quote: data isolation enforced at the storage layer
     relation: supports
   independence:
@@ -182,7 +182,7 @@ findings:
   design: n/a
   evidence:
   - source: self
-    locator: projects/ai-agent-platform/README.md:91
+    locator: projects/ai-agent-platform/README.md:95
     quote: ASRP worked across the platform's principal codebases
     relation: supports
   independence:
@@ -215,7 +215,7 @@ findings:
   design: n/a
   evidence:
   - source: self
-    locator: projects/ai-agent-platform/README.md:94
+    locator: projects/ai-agent-platform/README.md:98
     quote: staging → production release flow
     relation: supports
   independence:
@@ -287,11 +287,11 @@ findings:
   design: n/a
   evidence:
   - source: self
-    locator: projects/cloud-telephony-platform/README.md:80
+    locator: projects/cloud-telephony-platform/README.md:84
     quote: is authoritative for *live* external state
     relation: supports
   - source: self
-    locator: projects/cloud-telephony-platform/README.md:81
+    locator: projects/cloud-telephony-platform/README.md:85
     quote: is authoritative for **interface reads**
     relation: supports
   independence:
@@ -324,7 +324,7 @@ findings:
   design: n/a
   evidence:
   - source: self
-    locator: projects/cloud-telephony-platform/README.md:113
+    locator: projects/cloud-telephony-platform/README.md:117
     quote: exactly one wins, with no double-answer and no dropped caller
     relation: supports
   independence:
@@ -358,11 +358,11 @@ findings:
   design: n/a
   evidence:
   - source: self
-    locator: projects/cloud-telephony-platform/README.md:153
+    locator: projects/cloud-telephony-platform/README.md:157
     quote: '**buffered with a bounded TTL** instead of being dropped'
     relation: supports
   - source: self
-    locator: projects/cloud-telephony-platform/README.md:153
+    locator: projects/cloud-telephony-platform/README.md:157
     quote: the platform **replays** the buffered events for that call
     relation: supports
   independence:
@@ -395,7 +395,7 @@ findings:
   design: n/a
   evidence:
   - source: self
-    locator: projects/cloud-telephony-platform/README.md:137
+    locator: projects/cloud-telephony-platform/README.md:141
     quote: The model *reports* what it understood; the backend decides what happens next.
     relation: supports
   independence:
@@ -428,7 +428,7 @@ findings:
   design: n/a
   evidence:
   - source: self
-    locator: projects/cloud-telephony-platform/README.md:239
+    locator: projects/cloud-telephony-platform/README.md:243
     quote: No adoption, latency, or utilization figures are given, because none were measured on production-scale traffic
       during the engagement
     relation: supports

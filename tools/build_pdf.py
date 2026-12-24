@@ -49,7 +49,7 @@ def figures(text):
     """Replace each figure of the page by its light drawing (a still frame on paper) and the description under it."""
     def still(m):
         svg = ROOT / re.search(r'media="\(prefers-color-scheme: light\)" srcset="[./]*([^"]+)"', m[0])[1]
-        caption = re.search(r"</summary>(.*?)</details>", m[0], re.S)[1].strip()
+        caption = re.search(r"(?:Figure description|Описание рисунка)</summary>(.*?)</details>", m[0], re.S)[1].strip()
         caption = re.sub(r" (?:In the animation|В анимации).*", "", caption, flags=re.S)
         return f'<figure><img src="{svg.as_uri()}" alt=""><figcaption>{caption}</figcaption></figure>'
     return re.sub(r"<!-- visual: .*?<!-- /visual -->", still, text, flags=re.S)

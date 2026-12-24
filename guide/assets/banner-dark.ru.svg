@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-labelledby="t" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, Segoe UI, sans-serif">
-<title id="t">Инженерное портфолио ASRP: в каждом кейсе задача, решение и роль ASRP; клиенты не названы</title>
-<style>@media (prefers-reduced-motion:no-preference){@keyframes k0{0%{opacity:1;stroke-dashoffset:0}7.14%{opacity:1;stroke-dashoffset:0}20.71%{opacity:1;stroke-dashoffset:-1000}21.79%{opacity:0}22.14%{stroke-dashoffset:-1000}22.21%{stroke-dashoffset:0}95.71%{opacity:0}100%{opacity:1;stroke-dashoffset:0}}@keyframes k1{0%{opacity:0;stroke-dashoffset:0}20.36%{opacity:0}20.71%{opacity:1;stroke-dashoffset:0}32.86%{opacity:1;stroke-dashoffset:-1000}33.93%{opacity:0}34.29%{stroke-dashoffset:-1000}34.36%{stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:0}}@keyframes k2{0%{opacity:0;stroke-dashoffset:0}32.5%{opacity:0}32.86%{opacity:1;stroke-dashoffset:0}44.29%{opacity:1;stroke-dashoffset:-1000}45.36%{opacity:0}45.71%{stroke-dashoffset:-1000}45.79%{stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:0}}@keyframes k3{0%{opacity:0;stroke-dashoffset:0}43.93%{opacity:0}44.29%{opacity:1;stroke-dashoffset:0}47.14%{opacity:1;stroke-dashoffset:-1000}48.21%{opacity:0}48.57%{stroke-dashoffset:-1000}48.64%{stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:0}}@keyframes k4{0%{opacity:0;stroke-dashoffset:0}46.79%{opacity:0}47.14%{opacity:1;stroke-dashoffset:0}55.71%{opacity:1;stroke-dashoffset:-1000}56.79%{opacity:0}57.14%{stroke-dashoffset:-1000}57.21%{stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:0}}@keyframes k5{0%{opacity:0}57.14%{opacity:0}58.57%{opacity:1}60%{opacity:1}61.43%{opacity:0}100%{opacity:0}}@keyframes k6{0%{opacity:0}62.86%{opacity:0}64.29%{opacity:1}65.71%{opacity:1}67.14%{opacity:0}100%{opacity:0}}@keyframes k7{0%{opacity:0}68.57%{opacity:0}70%{opacity:1}71.43%{opacity:1}72.86%{opacity:0}100%{opacity:0}}@keyframes k8{0%{opacity:0;stroke-dashoffset:0}55.36%{opacity:0}55.71%{opacity:1;stroke-dashoffset:0}60%{opacity:1;stroke-dashoffset:-1000}61.07%{opacity:0}61.43%{stroke-dashoffset:-1000}61.5%{stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:0}}.a0{animation:k0 14s linear 4}.a1{animation:k1 14s linear 4}.a2{animation:k2 14s linear 4}.a3{animation:k3 14s linear 4}.a4{animation:k4 14s linear 4}.a5{animation:k5 14s cubic-bezier(.45,0,.25,1) 4}.a6{animation:k6 14s cubic-bezier(.45,0,.25,1) 4}.a7{animation:k7 14s cubic-bezier(.45,0,.25,1) 4}.a8{animation:k8 14s linear 4}}</style>
+<title id="t">Инженерное портфолио ASRP. Проекты, реализованные ASRP: задача, решение, роль ASRP; клиент не назван</title>
+<style>@media (prefers-reduced-motion:no-preference){@keyframes k0{0%{opacity:1;stroke-dashoffset:0}4.167%{opacity:1;stroke-dashoffset:0}18.75%{opacity:1;stroke-dashoffset:-1000}21.875%{opacity:0}22.917%{stroke-dashoffset:-1000}23.125%{stroke-dashoffset:0}87.5%{opacity:0}100%{opacity:1;stroke-dashoffset:0}}@keyframes k1{0%{opacity:0;stroke-dashoffset:0}18.75%{opacity:0}19.792%{opacity:1;stroke-dashoffset:0}33.333%{opacity:1;stroke-dashoffset:-1000}36.458%{opacity:0}37.5%{stroke-dashoffset:-1000}37.708%{stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:0}}@keyframes k2{0%{opacity:0;stroke-dashoffset:0}33.333%{opacity:0}34.375%{opacity:1;stroke-dashoffset:0}46.875%{opacity:1;stroke-dashoffset:-1000}50%{opacity:0}51.042%{stroke-dashoffset:-1000}51.25%{stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:0}}@keyframes k3{0%{opacity:0;stroke-dashoffset:0}46.875%{opacity:0}47.917%{opacity:1;stroke-dashoffset:0}51.042%{opacity:1;stroke-dashoffset:-1000}54.167%{opacity:0}55.208%{stroke-dashoffset:-1000}55.417%{stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:0}}@keyframes k4{0%{opacity:0;stroke-dashoffset:0}51.042%{opacity:0}52.083%{opacity:1;stroke-dashoffset:0}61.458%{opacity:1;stroke-dashoffset:-1000}64.583%{opacity:0}65.625%{stroke-dashoffset:-1000}65.833%{stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:0}}@keyframes k5{0%{opacity:0}66.667%{opacity:0}69.792%{opacity:1}73.958%{opacity:1}78.125%{opacity:0}100%{opacity:0}}@keyframes k6{0%{opacity:0}75%{opacity:0}78.125%{opacity:1}82.292%{opacity:1}86.458%{opacity:0}100%{opacity:0}}@keyframes k7{0%{opacity:0}83.333%{opacity:0}86.458%{opacity:1}90.625%{opacity:1}94.792%{opacity:0}100%{opacity:0}}@keyframes k8{0%{opacity:0;stroke-dashoffset:0}61.458%{opacity:0}62.5%{opacity:1;stroke-dashoffset:0}66.667%{opacity:1;stroke-dashoffset:-1000}69.792%{opacity:0}70.833%{stroke-dashoffset:-1000}71.042%{stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:0}}.a0{animation:k0 4.8s linear 1}.a1{animation:k1 4.8s linear 1}.a2{animation:k2 4.8s linear 1}.a3{animation:k3 4.8s linear 1}.a4{animation:k4 4.8s linear 1}.a5{animation:k5 4.8s cubic-bezier(.45,0,.25,1) 1}.a6{animation:k6 4.8s cubic-bezier(.45,0,.25,1) 1}.a7{animation:k7 4.8s cubic-bezier(.45,0,.25,1) 1}.a8{animation:k8 4.8s linear 1}}</style>
 <rect x="0" y="0" width="1200" height="420" fill="#0B1220"/>
 <g transform="translate(4 0) scale(.92)">
 <path d="M30 48 H770" fill="none" stroke="#1B2944" stroke-width="2"/>
@@ -44,21 +44,21 @@
 <clipPath id="c"><rect x="1056" y="303" width="96" height="85"/></clipPath>
 <path d="M892 388 l85 -85 M906 388 l85 -85 M920 388 l85 -85 M934 388 l85 -85 M948 388 l85 -85 M962 388 l85 -85 M976 388 l85 -85 M990 388 l85 -85 M1004 388 l85 -85 M1018 388 l85 -85 M1032 388 l85 -85 M1046 388 l85 -85 M1060 388 l85 -85 M1074 388 l85 -85 M1088 388 l85 -85 M1102 388 l85 -85 M1116 388 l85 -85 M1130 388 l85 -85 M1144 388 l85 -85 M1158 388 l85 -85" fill="none" stroke="#6B7FA6" stroke-width="3" clip-path="url(#c)"/>
 <rect x="812" y="48" width="8" height="85" fill="#38BDF8"/>
-<rect x="820" y="48" width="6" height="85" fill="#38BDF8" opacity="0" class="a5"/>
-<text x="836" y="82" font-size="20" fill="#A5B4CE" font-weight="700">ЗАДАЧА</text>
-<text x="836" y="115" font-size="26" fill="#E8EEF8" font-weight="700">чего не хватало</text>
+<rect x="820" y="48" width="12" height="85" fill="#38BDF8" opacity="0" class="a5"/>
+<text x="840" y="82" font-size="20" fill="#A5B4CE" font-weight="700">ЗАДАЧА</text>
+<text x="840" y="115" font-size="26" fill="#E8EEF8" font-weight="700">чего не хватало</text>
 <rect x="812" y="133" width="8" height="85" fill="#38BDF8"/>
-<rect x="820" y="133" width="6" height="85" fill="#38BDF8" opacity="0" class="a6"/>
-<text x="836" y="167" font-size="20" fill="#A5B4CE" font-weight="700">РЕШЕНИЕ</text>
-<text x="836" y="200" font-size="26" fill="#E8EEF8" font-weight="700">что построено</text>
+<rect x="820" y="133" width="12" height="85" fill="#38BDF8" opacity="0" class="a6"/>
+<text x="840" y="167" font-size="20" fill="#A5B4CE" font-weight="700">РЕШЕНИЕ</text>
+<text x="840" y="200" font-size="26" fill="#E8EEF8" font-weight="700">что построено</text>
 <path d="M812 133 H1152" fill="none" stroke="#E8EEF8" stroke-width="2"/>
 <rect x="812" y="218" width="8" height="85" fill="#38BDF8"/>
-<rect x="820" y="218" width="6" height="85" fill="#38BDF8" opacity="0" class="a7"/>
-<text x="836" y="252" font-size="20" fill="#A5B4CE" font-weight="700">РОЛЬ</text>
-<text x="836" y="285" font-size="26" fill="#E8EEF8" font-weight="700">что сделала ASRP</text>
+<rect x="820" y="218" width="12" height="85" fill="#38BDF8" opacity="0" class="a7"/>
+<text x="840" y="252" font-size="20" fill="#A5B4CE" font-weight="700">РОЛЬ</text>
+<text x="840" y="285" font-size="26" fill="#E8EEF8" font-weight="700">что сделала ASRP</text>
 <path d="M812 218 H1152" fill="none" stroke="#E8EEF8" stroke-width="2"/>
-<text x="836" y="337" font-size="20" fill="#A5B4CE" font-weight="700">КЛИЕНТ</text>
-<text x="836" y="370" font-size="26" fill="#E8EEF8" font-weight="700">не назван</text>
+<text x="840" y="337" font-size="20" fill="#A5B4CE" font-weight="700">КЛИЕНТ</text>
+<text x="840" y="370" font-size="26" fill="#E8EEF8" font-weight="700">не назван</text>
 <path d="M812 303 H1152" fill="none" stroke="#E8EEF8" stroke-width="2"/>
 <rect x="812" y="48" width="340" height="340" fill="none" stroke="#E8EEF8" stroke-width="4"/>
 <path d="M675.6 106.7 H750 V90 H812" fill="none" stroke="#FBBF24" stroke-width="16" pathLength="1000" stroke-linecap="round" stroke-dasharray=".01 1100" stroke-dashoffset="0" opacity="0" class="a8"/>

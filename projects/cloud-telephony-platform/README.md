@@ -6,10 +6,10 @@
 
 <!-- visual: cloud-telephony-platform-hero -->
 <picture>
-<source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="../../guide/assets/cloud-telephony-platform-hero-mobile-light.en.svg">
-<source media="(max-width: 600px)" srcset="../../guide/assets/cloud-telephony-platform-hero-mobile-dark.en.svg">
+<source media="(max-width: 1011px) and (prefers-color-scheme: light)" srcset="../../guide/assets/cloud-telephony-platform-hero-mobile-light.en.svg">
+<source media="(max-width: 1011px)" srcset="../../guide/assets/cloud-telephony-platform-hero-mobile-dark.en.svg">
 <source media="(prefers-color-scheme: light)" srcset="../../guide/assets/cloud-telephony-platform-hero-light.en.svg">
-<img src="../../guide/assets/cloud-telephony-platform-hero-dark.en.svg" width="100%" alt="One solid seen in three projections, a triangle, a square and a circle: external phone system, ring-all routing and voice AI are three views of one problem">
+<img src="../../guide/assets/cloud-telephony-platform-hero-dark.en.svg" width="100%" alt="One problem, seen three times: one solid whose three projections are a triangle, a square and a circle">
 </picture>
 
 <details><summary>Figure description</summary>
@@ -59,16 +59,20 @@ The platform already had a call model, a web interface, and a first-generation q
 The three were built in overlapping periods and share a frontend, a database, and a set of conventions. Subsystem B exists partly because subsystem A demonstrated the cost of keeping queue behaviour and presence outside the platform — the same state living in two places that could disagree.
 
 <!-- visual: cloud-telephony-platform-flow -->
+<details open><summary>Animated diagram (close this block to hide the motion)</summary>
+
 <picture>
-<source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="../../guide/assets/cloud-telephony-platform-flow-mobile-light.en.svg">
-<source media="(max-width: 600px)" srcset="../../guide/assets/cloud-telephony-platform-flow-mobile-dark.en.svg">
+<source media="(max-width: 1011px) and (prefers-color-scheme: light)" srcset="../../guide/assets/cloud-telephony-platform-flow-mobile-light.en.svg">
+<source media="(max-width: 1011px)" srcset="../../guide/assets/cloud-telephony-platform-flow-mobile-dark.en.svg">
 <source media="(prefers-color-scheme: light)" srcset="../../guide/assets/cloud-telephony-platform-flow-light.en.svg">
-<img src="../../guide/assets/cloud-telephony-platform-flow-dark.en.svg" width="100%" alt="Diagram: a call passes a menu; voice AI, attached at one point, reports to the backend, and the backend decides. Everyone available rings, one lock connects the first answer and the later one is hung up; with no answer the fallback fires once">
+<img src="../../guide/assets/cloud-telephony-platform-flow-dark.en.svg" width="100%" alt="Diagram: voice AI reports, the backend decides, everyone available rings and one lock connects the first answer">
 </picture>
+
+</details>
 
 <details><summary>Figure description</summary>
 
-A call goes from the caller through a menu to one decision point, where voice AI joins it over a two-way audio link. The model only reports what it understood; the backend decides where the call goes. Everyone available rings at once. One lock admits the first answer, which is connected; a later answer is hung up. If nobody answers, the fallback route fires once. The drawing puts voice AI and ring-all routing on one line to save space; the case does not say that every call uses both. Four phones stand for everyone available. The external phone system is shown in section 3.
+A call goes from the caller through a menu to one decision point, where voice AI joins it over a two-way audio link. The model only reports what it understood; the backend decides where the call goes. Everyone available rings at once. One lock admits the first answer, which is connected (check mark); a later answer is hung up (cross). If nobody answers, the fallback route fires once. The drawing puts voice AI and ring-all routing on one line to save space; the case does not say that every call uses both. Four phones stand for everyone available. The external phone system is shown in section 3. In the animation a new call goes through these steps in the same order.
 
 </details>
 <!-- /visual -->

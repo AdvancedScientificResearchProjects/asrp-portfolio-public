@@ -6,7 +6,8 @@
 Called by tools/build_pages.py; the output is deterministic. Rules every drawing follows:
 - the attributes of the elements describe a complete still frame; CSS animation only adds motion and is switched on only
   when the reader has not asked for reduced motion. The first and the last keyframe equal the still frame;
-- the motion runs CYCLES times, then the drawing rests on the still frame;
+- the banner and the heroes move once, for at most 5 seconds (WCAG 2.2.2); a diagram runs CYCLES times and stands in an open
+  <details> block, so that the reader can hide it. Then the drawing rests on the still frame;
 - no scripts, links, external fonts or images; colour is never the only signal.
 """
 import json
@@ -19,7 +20,7 @@ THEME = json.loads((ROOT / "tools/theme/asrp-dark.json").read_text(encoding="utf
 C = THEME["colors"]
 FONT = THEME["fonts"]["sans"].replace("'", "")
 ASSETS = "guide/assets"
-CYCLES = 4
+CYCLES = 20  # about 5 minutes: the time runs from the loading of the page, also while the diagram is off screen
 EASE = "cubic-bezier(.45,0,.25,1)"
 # struct: what is built and stays; signal: what moves; on: text on either of them
 PAL = {"dark": {"bg": C["bg"], "face": C["panel"], "hi": C["panel_hi"], "ink": C["text"], "muted": C["muted"], "line": "#6B7FA6",
@@ -35,6 +36,7 @@ def num(v):
 class Drawing:
     def __init__(self, w, h, theme, seconds):
         self.w, self.h, self.p, self.seconds = w, h, PAL[theme], seconds
+        self.cycles, self.smallest = 1 if seconds <= 5 else CYCLES, 24 if w == 600 else 20
         self.o, self.frames, self.rules = [], {}, {}
         self.rect(0, 0, w, h, "bg")
 
@@ -57,7 +59,7 @@ class Drawing:
     def text(self, x, y, s, size, fill="ink", bold=False, anchor="start", extra=""):
         a = "" if anchor == "start" else f' text-anchor="{anchor}"'
         b = ' font-weight="700"' if bold else ""
-        self.o.append(f'<text x="{num(x)}" y="{num(y)}" font-size="{size}" fill="{self.color(fill)}"{a}{b}{" " + extra if extra else ""}>{escape(s)}</text>')
+        self.o.append(f'<text x="{num(x)}" y="{num(y)}" font-size="{max(size, self.smallest)}" fill="{self.color(fill)}"{a}{b}{" " + extra if extra else ""}>{escape(s)}</text>')
 
     def open(self, extra=""):
         self.o.append(f"<g {extra}>" if extra else "<g>")
@@ -73,10 +75,12 @@ class Drawing:
                 raise ValueError(f"{prop}: the loop does not close: {points}")
             points = [(0, points[0][1]), *[p for p in points if 0 < p[0] < self.seconds], (self.seconds, points[-1][1])]
             for t, v in points:
-                steps.setdefault(round(100 * t / self.seconds, 2), []).append(f"{prop}:{v}")
-        body = "".join(f"{num(k)}%{{{';'.join(v)}}}" for k, v in sorted(steps.items()))
+                step = steps.setdefault(round(100 * t / self.seconds, 3), {})
+                if step.setdefault(prop, v) != v:
+                    raise ValueError(f"{prop}: two values at {t} s: {points}")
+        body = "".join(f"{k:g}%{{{';'.join(f'{p}:{x}' for p, x in v.items())}}}" for k, v in sorted(steps.items()))
         k = self.frames.setdefault(body, f"k{len(self.frames)}")
-        rule = f"animation:{k} {self.seconds}s {ease} {num(delay) + 's ' if delay else ''}{CYCLES}{' backwards' if delay else ''}"
+        rule = f"animation:{k} {self.seconds}s {ease} {num(delay) + 's ' if delay else ''}{self.cycles}{' backwards' if delay else ''}"
         return f'class="{self.rules.setdefault(rule, f"a{len(self.rules)}")}"'
 
     def show(self, *spans, still=0):
@@ -86,7 +90,7 @@ class Drawing:
             pts += [(a, 0), (a + i, 1), (b, 1), (b + o, 0)]
         return {"opacity": pts + [(self.seconds, still)]}
 
-    def dot(self, d, runs, sw=20, stroke="signal", still=0):
+    def dot(self, d, runs, sw=20, stroke="signal", still=0, hole=0):
         """A round dot that travels along the path d in each run (from, to). Still frame: hidden, or parked at the start."""
         op, off = [(0, still)], [(0, 0)]
         for a, b in runs:
@@ -95,7 +99,9 @@ class Drawing:
         if still:
             op.append((self.seconds - .6, 0))
         cls = self.anim({"opacity": [*op, (self.seconds, still)], "stroke-dashoffset": [*off, (self.seconds, 0)]})
-        self.path(d, stroke, sw, None, f'pathLength="1000" stroke-linecap="round" stroke-dasharray=".01 1100" stroke-dashoffset="0" opacity="{still}" {cls}')
+        for color, width in ((stroke, sw), ("bg", hole)):
+            if width:
+                self.path(d, color, width, None, f'pathLength="1000" stroke-linecap="round" stroke-dasharray=".01 1100" stroke-dashoffset="0" opacity="{still}" {cls}')
 
     def grow(self, d, gone, start, end, sw=10, stroke="signal", extra=""):
         """A drawn line that fades out during gone (from, to) and is drawn again from start to end."""
@@ -112,59 +118,52 @@ class Drawing:
 
 # --- texts -----------------------------------------------------------------------------------------------------------
 ALT = {
-    ("banner", "en"): "ASRP Engineering Portfolio: each case states the problem, what was built and the role of ASRP; clients are not named",
-    ("banner", "ru"): "Инженерное портфолио ASRP: в каждом кейсе задача, решение и роль ASRP; клиенты не названы",
-    ("ai-agent-platform-hero", "en"): "Exploded drawing of an AI agent: a plain-text brief above four plates, purpose, instructions, tools and knowledge, "
-                                      "resting on a solid contract",
-    ("ai-agent-platform-hero", "ru"): "Разнесённый чертёж ИИ-агента: текстовое описание над четырьмя пластинами — назначение, инструкции, инструменты, "
-                                      "знания, — в основании контракт",
-    ("ai-agent-platform-flow", "en"): "Diagram: a plain-text brief goes to a meta-agent and its sub-makers, becomes one agent definition and feeds three "
-                                      "channels, website chat widget, mail-client add-in and autonomous email agent, within one tenant",
-    ("ai-agent-platform-flow", "ru"): "Схема: текстовое описание через мета-агента и суб-мейкеров становится одним определением агента и расходится в три "
-                                      "канала — чат-виджет на сайте, надстройка в почте, автономный почтовый агент — в пределах одного арендатора",
-    ("cloud-telephony-platform-hero", "en"): "One solid seen in three projections, a triangle, a square and a circle: external phone system, ring-all routing "
-                                             "and voice AI are three views of one problem",
-    ("cloud-telephony-platform-hero", "ru"): "Одно тело в трёх проекциях — треугольник, квадрат и круг: внешняя телефония, ring-all маршрутизация и голосовой "
-                                             "ИИ как три вида одной задачи",
-    ("cloud-telephony-platform-flow", "en"): "Diagram: a call passes a menu; voice AI, attached at one point, reports to the backend, and the backend decides. "
-                                             "Everyone available rings, one lock connects the first answer and the later one is hung up; with no answer the "
-                                             "fallback fires once",
-    ("cloud-telephony-platform-flow", "ru"): "Схема: звонок проходит меню; голосовой ИИ, подключённый в одной точке, сообщает результат, а решает backend. "
-                                             "Звонок идёт всем свободным, блокировка соединяет первого ответившего, более поздний ответ завершается; без ответа "
-                                             "резервный маршрут срабатывает один раз",
+    ("banner", "en"): "ASRP Engineering Portfolio. Software delivered by ASRP: the problem, what was built, the role of ASRP; the client is not named",
+    ("banner", "ru"): "Инженерное портфолио ASRP. Проекты, реализованные ASRP: задача, решение, роль ASRP; клиент не назван",
+    ("ai-agent-platform-hero", "en"): "Agent as data: an exploded drawing of an AI agent, a brief above four plates on a solid contract",
+    ("ai-agent-platform-hero", "ru"): "Агент как данные: разнесённый чертёж ИИ-агента, описание над четырьмя пластинами, в основании контракт",
+    ("ai-agent-platform-flow", "en"): "Diagram: one brief in plain text becomes one agent definition that feeds three channels, all within one tenant",
+    ("ai-agent-platform-flow", "ru"): "Схема: одно описание обычным текстом становится одним определением агента для трёх каналов в пределах одного арендатора",
+    ("cloud-telephony-platform-hero", "en"): "One problem, seen three times: one solid whose three projections are a triangle, a square and a circle",
+    ("cloud-telephony-platform-hero", "ru"): "Одна задача, увиденная трижды: одно тело, три проекции которого — треугольник, квадрат и круг",
+    ("cloud-telephony-platform-flow", "en"): "Diagram: voice AI reports, the backend decides, everyone available rings and one lock connects the first answer",
+    ("cloud-telephony-platform-flow", "ru"): "Схема: голосовой ИИ сообщает, backend решает, звонок идёт всем свободным, одна блокировка соединяет первого ответившего",
 }
 DESCRIPTION = {
-    ("ai-agent-platform-hero", "en"): "An agent drawn as an assembly. The operator's plain-text brief is the top sheet. Under it lie four plates: purpose, "
-        "instructions, tools and knowledge. The base is the contract, the explicit definition that lets the platform treat the agent as data. In the animation "
-        "the brief is written, the plates close into one block and open again.",
-    ("ai-agent-platform-hero", "ru"): "Агент показан как сборка. Верхний лист — описание, которое оператор пишет обычным текстом. Под ним четыре пластины: "
-        "назначение, инструкции, инструменты и знания. Основание — контракт, явное определение, благодаря которому платформа работает с агентом как с данными. "
-        "В анимации описание пишется, пластины сходятся в один блок и расходятся снова.",
-    ("ai-agent-platform-flow", "en"): "Left to right (top to bottom on a phone), inside the frame of one tenant. A brief in plain text goes to the meta-agent, "
-        "which hands parts of the work to specialized sub-makers; the dashed one means that there may be others. Their results make one agent definition. The "
-        "same definition feeds three channels: a website chat widget, a mail-client add-in and an autonomous email agent. In every channel work comes in "
-        "(square) and a result goes out (dot).",
-    ("ai-agent-platform-flow", "ru"): "Слева направо (на телефоне сверху вниз), внутри рамки одного арендатора. Описание обычным текстом получает мета-агент и "
-        "раздаёт части работы специализированным суб-мейкерам; пунктирный означает, что могут быть и другие. Из их результатов складывается одно определение "
-        "агента. Одно и то же определение питает три канала: чат-виджет на сайте, надстройку в почтовом клиенте и автономного почтового агента. В каждый канал "
-        "приходит задача (квадрат), а выходит результат (точка).",
-    ("cloud-telephony-platform-hero", "en"): "One solid whose three projections are a triangle, a square and a circle. Each view is correct and none is complete, "
-        "just as each system owns only a part of the truth about a call. View A is the external phone system: who is on the line. View B is ring-all routing: "
-        "who answered first. View C is voice AI: what the caller said. In the animation one line moves over the solid, and the three views follow it with a "
-        "short delay and agree again.",
-    ("cloud-telephony-platform-hero", "ru"): "Одно тело, три проекции которого — треугольник, квадрат и круг. Каждый вид верен, но ни один не полон: так и каждая "
-        "система владеет лишь частью истины о звонке. Вид A — внешняя телефония: кто на линии. Вид B — ring-all маршрутизация: кто ответил первым. Вид C — "
-        "голосовой ИИ: что сказал звонящий. В анимации по телу движется одна линия, а три вида повторяют её с небольшой задержкой и снова сходятся.",
-    ("cloud-telephony-platform-flow", "en"): "A call goes from the caller through a menu to one decision point, where voice AI joins it over a two-way audio link. "
-        "The model only reports what it understood; the backend decides where the call goes. Everyone available rings at once. One lock admits the first answer, "
-        "which is connected; a later answer is hung up. If nobody answers, the fallback route fires once. The drawing puts voice AI and ring-all routing on one "
-        "line to save space; the case does not say that every call uses both. Four phones stand for everyone available. The external phone system is shown in "
-        "section 3.",
-    ("cloud-telephony-platform-flow", "ru"): "Звонок идёт от звонящего через меню к одной точке решения, где к нему по двусторонней аудиосвязи подключается голосовой "
-        "ИИ. Модель только сообщает, что поняла; куда направить звонок, решает backend. Телефоны звонят у всех свободных одновременно. Одна блокировка пропускает "
-        "первый ответ, и он соединяется; более поздний завершается. Если никто не ответил, резервный маршрут срабатывает один раз. Голосовой ИИ и ring-all "
-        "маршрутизация нарисованы на одной линии ради краткости: в кейсе не сказано, что каждый звонок использует обе подсистемы. Четыре телефона обозначают всех "
-        "свободных. Внешняя телефонная система показана в разделе 3.",
+    ("ai-agent-platform-hero", "en"): "An agent drawn as an assembly. The operator's plain-text brief is the top sheet. Under it lie four plates: purpose, instructions, tools and "
+        "knowledge. The base is the contract, the explicit definition that lets the platform treat the agent as data. In the animation the brief is "
+        "written, the plates close into one block and open again.",
+    ("ai-agent-platform-hero", "ru"): "Агент показан как сборка. Верхний лист — описание, которое оператор пишет обычным текстом. Под ним четыре пластины: назначение, инструкции, "
+        "инструменты и знания. Основание — контракт, явное определение, благодаря которому платформа работает с агентом как с данными. В анимации "
+        "описание пишется, пластины сходятся в один блок и расходятся снова.",
+    ("ai-agent-platform-flow", "en"): "Left to right (top to bottom on a phone), inside the frame of one tenant; on a wide screen the edges behind it are other tenants. A brief in "
+        "plain text goes to the meta-agent, which hands parts of the work to specialized sub-makers; the dashed one means that there may be others. "
+        "Their results make one agent definition. The same definition feeds three channels: a website chat widget, a mail-client add-in and an "
+        "autonomous email agent. In every channel work comes in (square) and a result goes out (dot). In the animation a ring carries the brief "
+        "through these steps, then work and results begin to move.",
+    ("ai-agent-platform-flow", "ru"): "Слева направо (на телефоне сверху вниз), внутри рамки одного арендатора; на широком экране края за ней — другие арендаторы. Описание обычным "
+        "текстом получает мета-агент и раздаёт части работы специализированным суб-мейкерам; пунктирный означает, что могут быть и другие. Из их "
+        "результатов складывается одно определение агента. Одно и то же определение используется в трёх каналах: в чат-виджете на сайте, в надстройке "
+        "почтового клиента и в автономном почтовом агенте. В каждый канал приходит задача (квадрат), а выходит результат (точка). В анимации кольцо "
+        "проводит описание по этим шагам, затем начинают двигаться задачи и результаты.",
+    ("cloud-telephony-platform-hero", "en"): "One solid whose three projections are a triangle, a square and a circle. Each view is correct and none is complete, just as each system owns "
+        "only a part of the truth about a call. View A is the external phone system: who is on the line. View B is ring-all routing: who answered "
+        "first. View C is voice AI: what the caller said. In the animation one line moves over the solid, and the three views follow it with a short "
+        "delay and agree again.",
+    ("cloud-telephony-platform-hero", "ru"): "Одно тело, три проекции которого — треугольник, квадрат и круг. Каждый вид верен, но ни один не полон: так и каждая система владеет лишь "
+        "частью истины о звонке. Вид A — внешняя телефония: кто на линии. Вид B — ring-all маршрутизация: кто ответил первым. Вид C — голосовой ИИ: "
+        "что сказал звонящий. В анимации по телу движется одна линия, а три вида повторяют её с небольшой задержкой и снова сходятся.",
+    ("cloud-telephony-platform-flow", "en"): "A call goes from the caller through a menu to one decision point, where voice AI joins it over a two-way audio link. The model only reports "
+        "what it understood; the backend decides where the call goes. Everyone available rings at once. One lock admits the first answer, which is "
+        "connected (check mark); a later answer is hung up (cross). If nobody answers, the fallback route fires once. The drawing puts voice AI and "
+        "ring-all routing on one line to save space; the case does not say that every call uses both. Four phones stand for everyone available. The "
+        "external phone system is shown in section 3. In the animation a new call goes through these steps in the same order.",
+    ("cloud-telephony-platform-flow", "ru"): "Звонок идёт от звонящего через меню к одной точке решения, где к нему по двусторонней аудиосвязи подключается голосовой ИИ. Модель только "
+        "сообщает, что поняла; куда направить звонок, решает backend. Телефоны звонят у всех свободных одновременно. Одна блокировка пропускает "
+        "первый ответ, и он соединяется (галочка); более поздний завершается (крестик). Если никто не ответил, резервный маршрут срабатывает один "
+        "раз. Голосовой ИИ и ring-all маршрутизация нарисованы на одной линии ради краткости: в кейсе не сказано, что каждый звонок использует обе "
+        "подсистемы. Четыре телефона обозначают всех свободных. Внешняя телефонная система показана в разделе 3. В анимации новый звонок проходит эти "
+        "шаги в том же порядке.",
 }
 
 
@@ -172,7 +171,7 @@ DESCRIPTION = {
 LETTERS = ("M74 268 V130 A56 56 0 0 1 186 130 V268", "M74 186 H186", "M254 242 H320 A42 42 0 0 0 320 158 H296 A42 42 0 0 1 296 74 H362",
            "M430 268 V74 H500 A42 42 0 0 1 500 158 H430", "M482 158 L548 257", "M618 268 V74 H688 A42 42 0 0 1 688 158 H618")
 # the signal: path inside the letters, seconds
-TRACK = ((LETTERS[0], 1, 2.9), (LETTERS[2], 2.9, 4.6), (LETTERS[3], 4.6, 6.2), (LETTERS[4], 6.2, 6.6), ("M618 268 V74 H688 A42 42 0 0 1 730 116", 6.6, 7.8))
+TRACK = ((LETTERS[0], .2, .9), (LETTERS[2], .95, 1.6), (LETTERS[3], 1.65, 2.25), (LETTERS[4], 2.3, 2.45), ("M618 268 V74 H688 A42 42 0 0 1 730 116", 2.5, 2.95))
 BANNER = {
     "en": ("Engineering portfolio", "Software delivered by ASRP.",
            (("PROBLEM", "what was missing"), ("BUILT", "what was delivered"), ("ROLE", "what ASRP did"), ("CLIENT", "not named"))),
@@ -183,7 +182,7 @@ BANNER = {
 
 def banner(lang, theme, mobile):
     title, sub, rows = BANNER[lang]
-    s = Drawing(*((600, 720) if mobile else (1200, 420)), theme, 14)
+    s = Drawing(*((600, 720) if mobile else (1200, 420)), theme, 4.8)
     s.open(f'transform="{"translate(-4 0) scale(.75)" if mobile else "translate(4 0) scale(.92)"}"')
     for y in (48, 74, 158, 242, 268):
         s.path(f"M30 {y} H770", "grid", 2)
@@ -214,14 +213,14 @@ def banner(lang, theme, mobile):
         yy = y + i * h
         if i < 3:
             s.rect(x, yy, 8, h, "struct")
-            a = 8 + i * .8
-            s.rect(x + 8, yy, 6, h, "struct", extra='opacity="0" ' + s.anim(s.show((a, a + .4, .2, .2)), EASE))
-        s.text(x + 24, yy + 34, label, 22 if mobile else 20, "muted", True)
-        s.text(x + 24, yy + 67, value, 26, bold=True)
+            a = 3.2 + i * .4
+            s.rect(x + 8, yy, 12, h, "struct", extra='opacity="0" ' + s.anim(s.show((a, a + .35, .15, .2)), EASE))
+        s.text(x + 28, yy + 34, label, 22 if mobile else 20, "muted", True)
+        s.text(x + 28, yy + 67, value, 26, bold=True)
         if i:
             s.path(f"M{x} {yy} H{x + w}", "ink", 2)
     s.rect(x, y, w, 4 * h, None, "ink", 4)
-    s.dot(leader, [(7.8, 8.4)], 16)
+    s.dot(leader, [(3, 3.2)], 16)
     return s
 
 
@@ -236,7 +235,7 @@ AGENT = {
 
 def agent_hero(lang, theme, mobile):
     head, sub, labels, brief = AGENT[lang]
-    s = Drawing(*((600, 860) if mobile else (1200, 610)), theme, 16)
+    s = Drawing(*((600, 860) if mobile else (1200, 610)), theme, 4.9)
     cx, c0, a = (190, 690, 150) if mobile else (764, 436, 174)
     hh, th, pitch = a / math.sqrt(3), 32, 60
     lx = cx + a + (18 if mobile else 28)
@@ -244,12 +243,12 @@ def agent_hero(lang, theme, mobile):
     def slide(k, shut, back):
         d = f"translateY({28 * k}px)"
         z = "translateY(0px)"
-        return s.anim({"transform": [(0, z), (shut, z), (shut + .9, d), (back, d), (back + .9, z), (16, z)]}, EASE)
+        return s.anim({"transform": [(0, z), (shut, z), (shut + .5, d), (back, d), (back + .5, z), (s.seconds, z)]}, EASE)
 
     s.path(f"M{cx} {num(c0 + hh + th)} v30", "signal", 3, None, 'stroke-dasharray="18 6 3 6"')
     for k, label in enumerate(labels):
         c, base = c0 - k * pitch, k == 0
-        s.open() if base else s.open(slide(k, 3 + .5 * (k - 1), 10 + .5 * (4 - k)))
+        s.open() if base else s.open(slide(k, 1.3 + .22 * (k - 1), 3.4 + .22 * (4 - k)))
         s.path(f"M{cx - a} {c} L{cx} {num(c + hh)} V{num(c + hh + th)} L{cx - a} {c + th}Z", "ink", 3, "struct" if base else "hi")
         s.path(f"M{cx + a} {c} L{cx} {num(c + hh)} V{num(c + hh + th)} L{cx + a} {c + th}Z", "ink", 3, "struct" if base else "face")
         s.path(f"M{cx - a} {c} L{cx} {num(c - hh)} L{cx + a} {c} L{cx} {num(c + hh)}Z", "ink", 3, "struct" if base else "face")
@@ -272,13 +271,13 @@ def agent_hero(lang, theme, mobile):
         s.text(lx + 8, c + 24, label, 24, bold=True)
         s.close()
     c = c0 - 5 * pitch - 22
-    s.open(slide(4, 4.7, 10))
+    s.open(slide(4, 2.06, 3.4))
     s.path(f"M{cx - a} {c} L{cx} {num(c - hh)} L{cx + a} {c} L{cx} {num(c + hh)}Z", "signal", 3, "bg")
     for j, u1 in enumerate((.86, .7, .82, .55, .88, .76, .4)):
         v = .14 + j * .12
         p = [num(q) for u in (.12, u1) for q in (cx + a * (u - v), c - hh + hh * (u + v))]
-        t = 1.2 + j * .25
-        s.grow("M{} {} L{} {}".format(*p), (.6, 1), t, t + .25, 4)
+        t = .45 + j * .12
+        s.grow("M{} {} L{} {}".format(*p), (.1, .35), t, t + .12, 4)
     s.path(f"M{cx + a} {c} H{lx}", "line", 2)
     for i, x in enumerate(brief):
         s.text(lx + 8, c - 2 + 28 * i, x, 24, "signal", True)
@@ -307,7 +306,9 @@ def add_in(s, x, y):
 def autonomous(s, x, y):
     s.rect(x, y, 84, 56, "face", "ink", 4)
     s.path(f"M{x} {y} l42 28 l42 -28", "ink", 4)
-    s.path(f"M{x + 20} {y + 68} a30 12 0 0 0 44 0 M{x + 55} {y + 66} l10 1 l-2 10", "ink", 4)
+    cx, cy = x + 74, y + 56  # a badge with a loop arrow: it works by itself
+    s.circle(cx, cy, 17, "bg", "ink", 3)
+    s.path(f"M{cx + 5} {cy - 7} A8.6 8.6 0 1 0 {cx + 8.6} {cy + 1} M{cx - 1} {cy - 9} L{cx + 6} {cy - 7} L{cx + 3} {cy}", "ink", 3)
 
 
 GLYPHS = (chat, add_in, autonomous)
@@ -340,25 +341,25 @@ def agent_flow(lang, theme, mobile):
         s.rect(16, 40, 568, 1072, "bg", "ink", 3)
         s.rect(28, 24, 222 if lang == "ru" else 152, 34, "bg")
         s.text(36, 50, x["tenant"], 24, bold=True)
-        s.path("M224 142 H300 V240 M300 280 L170 340 M300 280 V340 M300 280 L430 340 M170 380 L300 440 M300 380 V440 M430 380 L300 440", "ink", 4)
+        s.path("M142 200 V262 H270 M300 280 L120 340 M300 280 L240 340 M300 280 L360 340 M120 380 L300 440 M240 380 L300 440 M360 380 L300 440", "ink", 4)
         s.path("M60 84 H200 L224 108 V200 H60Z", "signal", 4, "face")
         for j, w in enumerate((112, 130, 84)):
             s.path(f"M80 {116 + j * 28} h{w}", "signal", 5)
-        s.text(320, 112, x["brief"][0], 24, bold=True)
-        s.text(320, 142, x["brief"][1], 22, "muted")
+        s.text(248, 134, x["brief"][0], 24, bold=True)
+        s.text(248, 164, x["brief"][1], 22, "muted")
         s.path("M300 228 L334 262 L300 296 L266 262Z", "ink", 4, "hi")
         s.text(350, 270, x["meta"], 22)
-        for i, px in enumerate((170, 300, 430)):
+        for i, px in enumerate((120, 240, 360)):
             s.path(f"M{px - 26} 336 v32 l26 16 l26 -16 v-32Z", "ink", 4, "face", dash if i == 2 else "")
-        s.text(572, 324, x["sub"], 22, anchor="end")
+        s.text(404, 368, x["sub"], 22)
         feeds = [f"M{a} 590 V620 L{b} 670 V702" for a, b in ((220, 110), (300, 300), (380, 490))]
         shape = "M140 440 H280 L300 456 L320 440 H460 V560 L430 590 H170 L140 560Z"
-        intake, makers = "M224 142 H300 V262", [f"M300 262 L{px} 340 V380 L300 446" for px in (170, 300, 430)]
+        intake, makers = "M142 200 V262 H300", [f"M300 262 L{px} 340 V380 L300 446" for px in (120, 240, 360)]
     else:
         for k in (2, 1):
             s.rect(28 + k * 10, 64 - k * 14, 1144 - k * 10, 540, "bg", "line", 2)
         s.rect(28, 64, 1134, 540, "bg", "ink", 3)
-        s.rect(48, 48, 226 if lang == "ru" else 156, 34, "bg")
+        s.rect(48, 56, 226 if lang == "ru" else 156, 26, "bg")
         s.text(60, 73, x["tenant"], 24, bold=True)
         s.path("M210 334 H300 M340 334 L430 224 M340 334 H430 M340 334 L430 444 M470 224 L560 334 M470 334 H578 M470 444 L560 334", "ink", 4)
         s.path("M60 254 H188 L212 278 V414 H60Z", "signal", 4, "face")
@@ -376,16 +377,16 @@ def agent_flow(lang, theme, mobile):
         intake, makers = "M212 334 H320", [f"M320 334 L430 {y} H470 L566 334" for y in (224, 334, 444)]
     for d in feeds:
         s.path(d, "struct", 8)
-    s.dot(intake, [(1.5, 3)])
+    s.dot(intake, [(1.5, 3)], 22, hole=9)  # a ring: the agent being built; the filled dot means a result
     for d in makers:
-        s.dot(d, [(3, 5.5)], 16)
+        s.dot(d, [(3, 5.5)], 22, hole=9)
     s.path(shape, "ink", 4, "struct", pulse)
     lines = x["defm" if mobile else "def"]
     for i, t in enumerate(lines):
         cx, y, size = (300, 512, 28 if lang == "en" else 25) if mobile else (674, 326 if len(lines) == 2 else 306, 26 if lang == "en" else 23)
         s.text(cx, y + i * 36, t, size, "on", True, "middle")
     for d in feeds:
-        s.dot(d, [(6.3, 8)])
+        s.dot(d, [(6.3, 8)], 22, hole=9)
     for i, (glyph, name) in enumerate(zip(GLYPHS, x["ch"])):
         if mobile:
             px = (110, 300, 490)[i]
@@ -423,9 +424,13 @@ SOLID = {
 
 def phone_hero(lang, theme, mobile):
     head, legend = SOLID[lang]
-    s = Drawing(*((600, 1100) if mobile else (1200, 640)), theme, 12.8)
+    n, lit = (12, 9) if mobile else (16, 12)
+    far_end = 3 if mobile else 4
+    walk = [*range(lit, far_end, -1), *range(far_end, lit)]  # there and back
+    step = .38 if mobile else .29
+    s = Drawing(*((600, 1100) if mobile else (1200, 640)), theme, round(step * len(walk), 2))
     cx, cy, r, far = (300, 500, 84, 214) if mobile else (868, 296, 88, 222)
-    h, n, e, lit = 2 * r, 16, r + 22, 10
+    h, e = 2 * r, r + 22
 
     def at(x, y, z):
         return cx + (x - y) * math.cos(math.pi / 6), cy + (x + y) * .5 - (z - r)
@@ -450,8 +455,6 @@ def phone_hero(lang, theme, mobile):
         x = -r * math.cos(math.pi * i / n)
         cut.append((x, math.sqrt(max(0, r * r - x * x))))
     s.path("".join(line((x, -y, 0), (x, 0, h), (x, y, 0)) for x, y in cut), "ink", 1.8)
-    walk = [*range(lit, n), *range(n, 0, -1), *range(0, lit)]
-    step = s.seconds / len(walk)
     for i, (x, y) in enumerate(cut):
         still, pts = int(i == lit), []
         for k in (k for k, v in enumerate(walk) if v == i):
@@ -487,17 +490,19 @@ def phone_hero(lang, theme, mobile):
 
 # --- telephony: diagram ----------------------------------------------------------------------------------------------
 CALL = {
-    "en": {"caller": "caller", "menu": "menu", "ai": ("Voice AI", "reports"), "be": ("Backend", "decides"), "ring": "everyone available rings", "lock": "one lock",
+    "en": {"caller": "caller", "menu": "menu", "ai": ("Voice AI", "reports"), "be": ("Backend", "decides"), "ring": ("everyone", "available rings"), "lock": ("one lock",),
            "won": "connected", "late": "hung up", "none": ("no answer:", "fallback, once")},
-    "ru": {"caller": "звонящий", "menu": "меню", "ai": ("Голосовой ИИ", "сообщает"), "be": ("Backend", "решает"), "ring": "звонок всем свободным",
-           "lock": "блокировка", "won": "соединён", "late": "завершён", "none": ("нет ответа:", "резерв, один раз")},
+    "ru": {"caller": "звонящий", "menu": "меню", "ai": ("Голосовой ИИ", "сообщает"), "be": ("Backend", "решает"), "ring": ("звонок всем", "свободным"),
+           "lock": ("одна", "блокировка"), "won": "соединён", "late": "завершён", "none": ("нет ответа:", "резерв, один раз")},
 }
 GONE = (2, 2.6)
 
 
 def handset(s, x, y):
-    s.path(f"M{x - 20} {y + 8} C{x - 20} {y - 18} {x + 20} {y - 18} {x + 20} {y + 8}", "ink", 7)
-    s.path(f"M{x - 26} {y + 4} h14 v11 h-14Z M{x + 12} {y + 4} h14 v11 h-14Z", None, 0, "ink")
+    s.open(f'transform="translate({x} {y + 2}) rotate(-40)"')
+    s.path("M-20 2 C-20 -15 20 -15 20 2", "ink", 9)
+    s.path("M-29 -1 h17 v13 q0 3 -3 3 h-11 q-3 0 -3 -3Z M12 -1 h17 v13 q0 3 -3 3 h-11 q-3 0 -3 -3Z", None, 0, "ink")
+    s.close()
 
 
 def keypad(s, x, y):
@@ -545,33 +550,35 @@ def phones(s, spots, tick, cross):
 
 def phone_flow(lang, theme, mobile):
     x = CALL[lang]
-    s = Drawing(*((600, 1100) if mobile else (1200, 640)), theme, 16)
-    dash = 'stroke-dasharray="8 8"'
+    s = Drawing(*((600, 1060) if mobile else (1200, 640)), theme, 16)
+    dash, rare = 'stroke-dasharray="8 8"', 'stroke-dasharray="20 7"'  # a leg that was not used; the fallback route
     if mobile:
-        spots = [(px, 880) for px in (80, 226, 372, 520)]
-        legs = [f"M300 734 L{px} 780 V840" for px, _ in spots]
+        spots = [(px, 920) for px in (80, 226, 372, 520)]
+        legs = [f"M300 734 V780 L{px} 820 V880" for px, _ in spots]
         parts = ("M150 100 V350", "M150 350 V480", "M150 600 V700 H266")
         s.path(" ".join(parts), "line", 3)
         s.path(" ".join(legs), "line", 3, None, dash)
         audio, report = ("M164 344 H330", "M330 356 H164"), "M405 408 V540 H214"
         s.path("M234 532 L222 540 L234 548", "struct", 3)
-        s.path("M32 1066 H92", "line", 3, None, dash)
-        tick, cross = "M212 946 l10 11 l20 -24", "M510 934 l20 20 m0 -20 l-20 20"
+        s.path("M334 700 H556", "muted", 3, None, rare)
+        s.path("M548 692 L560 700 L548 708", "muted", 3)
+        tick, cross = "M212 986 l10 11 l20 -24", "M510 974 l20 20 m0 -20 l-20 20"
         switch, exits, lit = "M150 480 V540", "M150 540 L124 574 M150 540 L176 574", "M150 480 V540 L176 574 V600"
-        late = "M520 840 V780 L338 741"
+        late = "M520 880 V820 L350 789"
     else:
         spots = [(984, y) for y in (110, 235, 360, 485)]
         legs = [f"M834 360 L884 {y} H944" for _, y in spots]
         parts = ("M96 360 H370", "M370 360 H510", "M630 360 H766")
         s.path(" ".join(parts), "line", 3)
         s.path(" ".join(legs), "line", 3, None, dash)
-        s.path("M800 400 V560", "line", 3, None, dash)
+        s.path("M800 396 V552", "muted", 3, None, rare)
+        s.path("M792 544 L800 556 L808 544", "muted", 3)
         audio, report = ("M364 346 V190", "M376 190 V346"), "M440 133 H570 V304"
         s.path("M562 286 L570 298 L578 286", "struct", 3)
         tick, cross = "M1038 235 l10 11 l20 -24", "M1042 463 l20 20 m0 -20 l-20 20"
         switch, exits, lit = "M510 360 H570", "M570 360 L604 334 M570 360 L604 386", "M510 360 H570 L604 334"
         late = "M944 485 H884 L852 405"
-    s.grow(parts[0], GONE, 2.6, 4.6)
+    s.grow(parts[0], GONE, 2.7, 4.6)
     s.grow(parts[1], GONE, 8.2, 8.5)
     s.grow(parts[2], GONE, 8.8, 9.6)
     s.grow(legs[1], GONE, 12.7, 13.3)
@@ -591,9 +598,10 @@ def phone_flow(lang, theme, mobile):
         lock(s, 300, 700)
         for px, py, t, size, fill, bold in ((212, 92, x["caller"], 24, "ink", True), (212, 218, x["menu"], 24, "ink", True), (330, 276, x["ai"][0], 24, "ink", True),
                                             (422, 470, x["ai"][1], 22, "struct", False), (230, 584, " ".join(x["be"]), 24, "ink", True),
-                                            (350, 708, x["lock"], 24, "ink", True), (106, 1074, " ".join(x["none"]), 22, "muted", False)):
+                                            (350, 676, " ".join(x["lock"]), 24, "ink", True), (350, 734, x["none"][0], 22, "muted", False),
+                                            (350, 762, x["none"][1], 22, "muted", False), (24, 752, x["ring"][0], 22, "ink", False),
+                                            (24, 780, x["ring"][1], 22, "ink", False)):
             s.text(px, py, t, size, fill, bold)
-        s.text(300, 1030, x["ring"], 22, anchor="middle")
     else:
         s.circle(84, 360, 44, "bg", "ink", 4)
         handset(s, 84, 359)
@@ -604,17 +612,17 @@ def phone_flow(lang, theme, mobile):
         for px, py, t, size, fill, bold, anchor in (
                 (84, 436, x["caller"], 22, "ink", False, "middle"), (230, 436, x["menu"], 22, "ink", False, "middle"), (300, 60, x["ai"][0], 24, "ink", True, "start"),
                 (456, 118, x["ai"][1], 22, "struct", False, "start"), (570, 454, x["be"][0], 24, "ink", True, "middle"),
-                (570, 482, x["be"][1], 22, "muted", False, "middle"), (788, 426, x["lock"], 22, "ink", True, "end"), (1160, 34, x["ring"], 22, "ink", False, "end"),
+                (570, 482, x["be"][1], 22, "muted", False, "middle"), *((788, 426 + 26 * i, t, 22, "ink", True, "end") for i, t in enumerate(x["lock"])), (1160, 34, " ".join(x["ring"]), 22, "ink", False, "end"),
                 (818, 560, x["none"][0], 22, "muted", False, "start"), (818, 588, x["none"][1], 22, "muted", False, "start")):
             s.text(px, py, t, size, fill, bold, anchor)
     phones(s, spots, tick, cross)
-    (wx, wy, wa), (hx, hy, ha) = ((226, 986, "middle"), (520, 986, "middle")) if mobile else ((1046, 279, "start"), (1038, 519, "start"))
+    (wx, wy, wa), (hx, hy, ha) = ((226, 1026, "middle"), (520, 1026, "middle")) if mobile else ((1038, 279, "start"), (1038, 519, "start"))
     s.text(wx, wy, x["won"], 22, bold=True, anchor=wa, extra=back(s, 13.4))
     s.text(hx, hy, x["late"], 22, "muted", anchor=ha, extra=back(s, 13))
-    for d, runs in zip(audio, ([(4.6, 5.6), (5.9, 6.9)], [(5.1, 6.1), (6.3, 7.1)])):
+    for d, runs in zip(audio, ([(4.6, 5.6), (5.9, 6.9)], [(5.1, 6.1), (6.4, 7.1)])):
         s.dot(d, runs, 11)
     s.dot(report, [(7.2, 8.2)], 16)
-    s.dot("M226 840 V780 L300 734" if mobile else "M944 235 H884 L834 360", [(11.6, 12.4)], 18)
+    s.dot("M226 880 V820 L300 780 V734" if mobile else "M944 235 H884 L834 360", [(11.6, 12.4)], 18)
     s.dot(late, [(11.8, 12.9)], 18)
     return s
 
@@ -628,14 +636,22 @@ def outputs():
             for name, draw in DRAWINGS.items() for lang in ("en", "ru") for theme in PAL for mob in (False, True)}
 
 
-def picture(name, lang, up=""):
+def picture(name, lang, up="", alt=None):
+    """The narrow drawing is used up to 1011 px: on wider screens the text column is wide enough for the other one."""
     b = f"{up}{ASSETS}/{name}"
-    return (f'<picture>\n<source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="{b}-mobile-light.{lang}.svg">\n'
-            f'<source media="(max-width: 600px)" srcset="{b}-mobile-dark.{lang}.svg">\n'
+    return (f'<picture>\n<source media="(max-width: 1011px) and (prefers-color-scheme: light)" srcset="{b}-mobile-light.{lang}.svg">\n'
+            f'<source media="(max-width: 1011px)" srcset="{b}-mobile-dark.{lang}.svg">\n'
             f'<source media="(prefers-color-scheme: light)" srcset="{b}-light.{lang}.svg">\n'
-            f'<img src="{b}-dark.{lang}.svg" width="100%" alt="{escape(ALT[name, lang])}">\n</picture>')
+            f'<img src="{b}-dark.{lang}.svg" width="100%" alt="{escape(alt or ALT[name, lang])}">\n</picture>')
+
+
+LABELS = {"en": ("Animated diagram (close this block to hide the motion)", "Figure description"),
+          "ru": ("Анимированная схема (сверните блок, чтобы скрыть движение)", "Описание рисунка")}
 
 
 def figure(name, lang, up=""):
-    label = "Figure description" if lang == "en" else "Описание рисунка"
-    return f"{picture(name, lang, up)}\n\n<details><summary>{label}</summary>\n\n{DESCRIPTION[name, lang]}\n\n</details>"
+    moving, label = LABELS[lang]
+    image = picture(name, lang, up)
+    if name.endswith("-flow"):  # longer than 5 seconds: the reader must be able to hide it (WCAG 2.2.2)
+        image = f"<details open><summary>{moving}</summary>\n\n{image}\n\n</details>"
+    return f"{image}\n\n<details><summary>{label}</summary>\n\n{DESCRIPTION[name, lang]}\n\n</details>"

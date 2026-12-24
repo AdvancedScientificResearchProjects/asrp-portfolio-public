@@ -9,29 +9,29 @@
 > Кейсы **анонимизированы**: клиенты и продукты не названы. Это собственный рассказ ASRP о своей работе; независимо он не проверялся.
 
 <picture>
-<source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="guide/assets/banner-mobile-light.ru.svg">
-<source media="(max-width: 600px)" srcset="guide/assets/banner-mobile-dark.ru.svg">
+<source media="(max-width: 1011px) and (prefers-color-scheme: light)" srcset="guide/assets/banner-mobile-light.ru.svg">
+<source media="(max-width: 1011px)" srcset="guide/assets/banner-mobile-dark.ru.svg">
 <source media="(prefers-color-scheme: light)" srcset="guide/assets/banner-light.ru.svg">
-<img src="guide/assets/banner-dark.ru.svg" width="100%" alt="Инженерное портфолио ASRP: в каждом кейсе задача, решение и роль ASRP; клиенты не названы">
+<img src="guide/assets/banner-dark.ru.svg" width="100%" alt="Инженерное портфолио ASRP. Проекты, реализованные ASRP: задача, решение, роль ASRP; клиент не назван">
 </picture>
 
 ## Кейсы
 
 <a href="projects/ai-agent-platform/README.ru.md">
 <picture>
-<source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="guide/assets/ai-agent-platform-hero-mobile-light.ru.svg">
-<source media="(max-width: 600px)" srcset="guide/assets/ai-agent-platform-hero-mobile-dark.ru.svg">
+<source media="(max-width: 1011px) and (prefers-color-scheme: light)" srcset="guide/assets/ai-agent-platform-hero-mobile-light.ru.svg">
+<source media="(max-width: 1011px)" srcset="guide/assets/ai-agent-platform-hero-mobile-dark.ru.svg">
 <source media="(prefers-color-scheme: light)" srcset="guide/assets/ai-agent-platform-hero-light.ru.svg">
-<img src="guide/assets/ai-agent-platform-hero-dark.ru.svg" width="100%" alt="Разнесённый чертёж ИИ-агента: текстовое описание над четырьмя пластинами — назначение, инструкции, инструменты, знания, — в основании контракт">
+<img src="guide/assets/ai-agent-platform-hero-dark.ru.svg" width="100%" alt="Кейс: Мультитенантная платформа ИИ-агентов. Агент как данные: разнесённый чертёж ИИ-агента, описание над четырьмя пластинами, в основании контракт">
 </picture>
 </a>
 
 <a href="projects/cloud-telephony-platform/README.ru.md">
 <picture>
-<source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="guide/assets/cloud-telephony-platform-hero-mobile-light.ru.svg">
-<source media="(max-width: 600px)" srcset="guide/assets/cloud-telephony-platform-hero-mobile-dark.ru.svg">
+<source media="(max-width: 1011px) and (prefers-color-scheme: light)" srcset="guide/assets/cloud-telephony-platform-hero-mobile-light.ru.svg">
+<source media="(max-width: 1011px)" srcset="guide/assets/cloud-telephony-platform-hero-mobile-dark.ru.svg">
 <source media="(prefers-color-scheme: light)" srcset="guide/assets/cloud-telephony-platform-hero-light.ru.svg">
-<img src="guide/assets/cloud-telephony-platform-hero-dark.ru.svg" width="100%" alt="Одно тело в трёх проекциях — треугольник, квадрат и круг: внешняя телефония, ring-all маршрутизация и голосовой ИИ как три вида одной задачи">
+<img src="guide/assets/cloud-telephony-platform-hero-dark.ru.svg" width="100%" alt="Кейс: Платформа облачной телефонии: маршрутизация вызовов, интеграция с АТС и голосовой ИИ. Одна задача, увиденная трижды: одно тело, три проекции которого — треугольник, квадрат и круг">
 </picture>
 </a>
 

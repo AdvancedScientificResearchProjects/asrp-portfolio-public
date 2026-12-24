@@ -6,10 +6,10 @@
 
 <!-- visual: ai-agent-platform-hero -->
 <picture>
-<source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="../../guide/assets/ai-agent-platform-hero-mobile-light.en.svg">
-<source media="(max-width: 600px)" srcset="../../guide/assets/ai-agent-platform-hero-mobile-dark.en.svg">
+<source media="(max-width: 1011px) and (prefers-color-scheme: light)" srcset="../../guide/assets/ai-agent-platform-hero-mobile-light.en.svg">
+<source media="(max-width: 1011px)" srcset="../../guide/assets/ai-agent-platform-hero-mobile-dark.en.svg">
 <source media="(prefers-color-scheme: light)" srcset="../../guide/assets/ai-agent-platform-hero-light.en.svg">
-<img src="../../guide/assets/ai-agent-platform-hero-dark.en.svg" width="100%" alt="Exploded drawing of an AI agent: a plain-text brief above four plates, purpose, instructions, tools and knowledge, resting on a solid contract">
+<img src="../../guide/assets/ai-agent-platform-hero-dark.en.svg" width="100%" alt="Agent as data: an exploded drawing of an AI agent, a brief above four plates on a solid contract">
 </picture>
 
 <details><summary>Figure description</summary>
@@ -54,16 +54,20 @@ configuration rather than a new project.
 ## 3. What was built
 
 <!-- visual: ai-agent-platform-flow -->
+<details open><summary>Animated diagram (close this block to hide the motion)</summary>
+
 <picture>
-<source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="../../guide/assets/ai-agent-platform-flow-mobile-light.en.svg">
-<source media="(max-width: 600px)" srcset="../../guide/assets/ai-agent-platform-flow-mobile-dark.en.svg">
+<source media="(max-width: 1011px) and (prefers-color-scheme: light)" srcset="../../guide/assets/ai-agent-platform-flow-mobile-light.en.svg">
+<source media="(max-width: 1011px)" srcset="../../guide/assets/ai-agent-platform-flow-mobile-dark.en.svg">
 <source media="(prefers-color-scheme: light)" srcset="../../guide/assets/ai-agent-platform-flow-light.en.svg">
-<img src="../../guide/assets/ai-agent-platform-flow-dark.en.svg" width="100%" alt="Diagram: a plain-text brief goes to a meta-agent and its sub-makers, becomes one agent definition and feeds three channels, website chat widget, mail-client add-in and autonomous email agent, within one tenant">
+<img src="../../guide/assets/ai-agent-platform-flow-dark.en.svg" width="100%" alt="Diagram: one brief in plain text becomes one agent definition that feeds three channels, all within one tenant">
 </picture>
+
+</details>
 
 <details><summary>Figure description</summary>
 
-Left to right (top to bottom on a phone), inside the frame of one tenant. A brief in plain text goes to the meta-agent, which hands parts of the work to specialized sub-makers; the dashed one means that there may be others. Their results make one agent definition. The same definition feeds three channels: a website chat widget, a mail-client add-in and an autonomous email agent. In every channel work comes in (square) and a result goes out (dot).
+Left to right (top to bottom on a phone), inside the frame of one tenant; on a wide screen the edges behind it are other tenants. A brief in plain text goes to the meta-agent, which hands parts of the work to specialized sub-makers; the dashed one means that there may be others. Their results make one agent definition. The same definition feeds three channels: a website chat widget, a mail-client add-in and an autonomous email agent. In every channel work comes in (square) and a result goes out (dot). In the animation a ring carries the brief through these steps, then work and results begin to move.
 
 </details>
 <!-- /visual -->

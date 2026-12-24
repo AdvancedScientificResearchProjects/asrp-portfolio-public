@@ -46,8 +46,12 @@ def table(lang, up):
         f"| [EN]({up}{c['slug']}/pdfs/{c['slug']}-en.pdf) · [RU]({up}{c['slug']}/pdfs/{c['slug']}-ru.pdf) |" for c in CASES)
 
 
+def link_text(c, lang):
+    return f"{'Case' if lang == 'en' else 'Кейс'}: {c['title'][lang]}. {build_visuals.ALT[c['slug'] + '-hero', lang]}"
+
+
 def heroes(lang):
-    return "\n\n".join(f'<a href="projects/{c["slug"]}/README{md(lang)}">\n{build_visuals.picture(c["slug"] + "-hero", lang)}\n</a>' for c in CASES)
+    return "\n\n".join(f'<a href="projects/{c["slug"]}/README{md(lang)}">\n{build_visuals.picture(c["slug"] + "-hero", lang, alt=link_text(c, lang))}\n</a>' for c in CASES)
 
 
 def case_page(path, lang):

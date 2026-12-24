@@ -6,10 +6,10 @@
 
 <!-- visual: cloud-telephony-platform-hero -->
 <picture>
-<source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="../../guide/assets/cloud-telephony-platform-hero-mobile-light.ru.svg">
-<source media="(max-width: 600px)" srcset="../../guide/assets/cloud-telephony-platform-hero-mobile-dark.ru.svg">
+<source media="(max-width: 1011px) and (prefers-color-scheme: light)" srcset="../../guide/assets/cloud-telephony-platform-hero-mobile-light.ru.svg">
+<source media="(max-width: 1011px)" srcset="../../guide/assets/cloud-telephony-platform-hero-mobile-dark.ru.svg">
 <source media="(prefers-color-scheme: light)" srcset="../../guide/assets/cloud-telephony-platform-hero-light.ru.svg">
-<img src="../../guide/assets/cloud-telephony-platform-hero-dark.ru.svg" width="100%" alt="Одно тело в трёх проекциях — треугольник, квадрат и круг: внешняя телефония, ring-all маршрутизация и голосовой ИИ как три вида одной задачи">
+<img src="../../guide/assets/cloud-telephony-platform-hero-dark.ru.svg" width="100%" alt="Одна задача, увиденная трижды: одно тело, три проекции которого — треугольник, квадрат и круг">
 </picture>
 
 <details><summary>Описание рисунка</summary>
@@ -59,16 +59,20 @@ ASRP поставила три подсистемы для одной платф
 Три подсистемы строились в пересекающиеся периоды и разделяют фронтенд, базу данных и набор соглашений. Подсистема B существует отчасти потому, что подсистема A показала цену вынесения поведения очереди и присутствия за пределы платформы — одно и то же состояние в двух местах, которые могут разойтись.
 
 <!-- visual: cloud-telephony-platform-flow -->
+<details open><summary>Анимированная схема (сверните блок, чтобы скрыть движение)</summary>
+
 <picture>
-<source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="../../guide/assets/cloud-telephony-platform-flow-mobile-light.ru.svg">
-<source media="(max-width: 600px)" srcset="../../guide/assets/cloud-telephony-platform-flow-mobile-dark.ru.svg">
+<source media="(max-width: 1011px) and (prefers-color-scheme: light)" srcset="../../guide/assets/cloud-telephony-platform-flow-mobile-light.ru.svg">
+<source media="(max-width: 1011px)" srcset="../../guide/assets/cloud-telephony-platform-flow-mobile-dark.ru.svg">
 <source media="(prefers-color-scheme: light)" srcset="../../guide/assets/cloud-telephony-platform-flow-light.ru.svg">
-<img src="../../guide/assets/cloud-telephony-platform-flow-dark.ru.svg" width="100%" alt="Схема: звонок проходит меню; голосовой ИИ, подключённый в одной точке, сообщает результат, а решает backend. Звонок идёт всем свободным, блокировка соединяет первого ответившего, более поздний ответ завершается; без ответа резервный маршрут срабатывает один раз">
+<img src="../../guide/assets/cloud-telephony-platform-flow-dark.ru.svg" width="100%" alt="Схема: голосовой ИИ сообщает, backend решает, звонок идёт всем свободным, одна блокировка соединяет первого ответившего">
 </picture>
+
+</details>
 
 <details><summary>Описание рисунка</summary>
 
-Звонок идёт от звонящего через меню к одной точке решения, где к нему по двусторонней аудиосвязи подключается голосовой ИИ. Модель только сообщает, что поняла; куда направить звонок, решает backend. Телефоны звонят у всех свободных одновременно. Одна блокировка пропускает первый ответ, и он соединяется; более поздний завершается. Если никто не ответил, резервный маршрут срабатывает один раз. Голосовой ИИ и ring-all маршрутизация нарисованы на одной линии ради краткости: в кейсе не сказано, что каждый звонок использует обе подсистемы. Четыре телефона обозначают всех свободных. Внешняя телефонная система показана в разделе 3.
+Звонок идёт от звонящего через меню к одной точке решения, где к нему по двусторонней аудиосвязи подключается голосовой ИИ. Модель только сообщает, что поняла; куда направить звонок, решает backend. Телефоны звонят у всех свободных одновременно. Одна блокировка пропускает первый ответ, и он соединяется (галочка); более поздний завершается (крестик). Если никто не ответил, резервный маршрут срабатывает один раз. Голосовой ИИ и ring-all маршрутизация нарисованы на одной линии ради краткости: в кейсе не сказано, что каждый звонок использует обе подсистемы. Четыре телефона обозначают всех свободных. Внешняя телефонная система показана в разделе 3. В анимации новый звонок проходит эти шаги в том же порядке.
 
 </details>
 <!-- /visual -->
