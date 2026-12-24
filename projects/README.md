@@ -6,6 +6,7 @@
 
 # Projects
 
-| Project | ASRP's role | Started | Status | Disclosure | PDF |
+| Project | ASRP's role | Years | Status | Disclosure | PDF |
 |---|---|---|---|---|---|
-| **[Multi-Tenant AI-Agent Platform](ai-agent-platform/README.md)**<br>A platform where an operator describes an agent in prose and deploys it across several customer-facing channels. | Core engineering of the multi-tenant backend, agent-deployment layer, email pipeline, observability and agent contract | 2025 | in production (as of 2026-08-20) | anonymized | [EN](ai-agent-platform/pdfs/ai-agent-platform-en.pdf) · [RU](ai-agent-platform/pdfs/ai-agent-platform-ru.pdf) |
+| **[Multi-Tenant AI-Agent Platform](ai-agent-platform/README.md)**<br>A platform where an operator describes an agent in prose and deploys it across several customer-facing channels. | Core engineering of the multi-tenant backend, agent-deployment layer, email pipeline, observability and agent contract | since 2025 | in production (as of 2026-08-20) | anonymized | [EN](ai-agent-platform/pdfs/ai-agent-platform-en.pdf) · [RU](ai-agent-platform/pdfs/ai-agent-platform-ru.pdf) |
+| **[Cloud Telephony Platform: Call Routing, PBX Integration and Voice AI](cloud-telephony-platform/README.md)**<br>Three subsystems of one cloud-telephony platform with one shared problem: keeping state convergent across systems that each own part of the truth. | Three telephony subsystems end to end: external-PBX integration, in-house ring-all routing and the voice-AI call layer | 2025–2026 | pilot (as of 2026-07-11) | anonymized | [EN](cloud-telephony-platform/pdfs/cloud-telephony-platform-en.pdf) · [RU](cloud-telephony-platform/pdfs/cloud-telephony-platform-ru.pdf) |

@@ -1,9 +1,10 @@
 # ASRP Engineering Portfolio
 
-> Software projects delivered by Advanced Scientific Research Projects LLC (ASRP). Cases: 1. Clients are not named.
+> Software projects delivered by ASRP (Advanced Scientific Research Projects). Cases: 2. Clients are not named.
 
 ## Cases
 - [Multi-Tenant AI-Agent Platform](https://github.com/AdvancedScientificResearchProjects/asrp-portfolio-public/blob/main/projects/ai-agent-platform/README.md): A platform where an operator describes an agent in prose and deploys it across several customer-facing channels. Role of ASRP: Core engineering of the multi-tenant backend, agent-deployment layer, email pipeline, observability and agent contract. Anonymized; in production as of 2026-08-20.
+- [Cloud Telephony Platform: Call Routing, PBX Integration and Voice AI](https://github.com/AdvancedScientificResearchProjects/asrp-portfolio-public/blob/main/projects/cloud-telephony-platform/README.md): Three subsystems of one cloud-telephony platform with one shared problem: keeping state convergent across systems that each own part of the truth. Role of ASRP: Three telephony subsystems end to end: external-PBX integration, in-house ring-all routing and the voice-AI call layer. Anonymized; pilot as of 2026-07-11.
 
 ## Data
 - [metadata.yaml](https://github.com/AdvancedScientificResearchProjects/asrp-portfolio-public/blob/main/metadata.yaml): source of truth

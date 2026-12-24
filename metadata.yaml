@@ -24,8 +24,24 @@ cases:
   engagement: {en: contract, ru: контракт}
   domain: {en: 'SaaS platform, agent infrastructure, AI automation', ru: 'SaaS-платформа, инфраструктура агентов, ИИ-автоматизация'}
   started: 2025
+  ended: null
   status: {en: in production, ru: в продакшне}
   status_as_of: '2026-08-20'     # date of the last check against the source portfolio
+  disclosure: {en: anonymized, ru: анонимизирован}
+- slug: cloud-telephony-platform
+  title: {en: 'Cloud Telephony Platform: Call Routing, PBX Integration and Voice AI', ru: 'Платформа облачной телефонии: маршрутизация вызовов, интеграция с АТС и голосовой ИИ'}
+  summary:
+    en: 'Three subsystems of one cloud-telephony platform with one shared problem: keeping state convergent across systems that each own part of the truth.'
+    ru: 'Три подсистемы одной платформы облачной телефонии с общей задачей: удержать сходимость состояния между системами, каждая из которых владеет частью истины.'
+  role:
+    en: 'Three telephony subsystems end to end: external-PBX integration, in-house ring-all routing and the voice-AI call layer'
+    ru: 'Три подсистемы телефонии целиком: интеграция с внешней АТС, собственная ring-all маршрутизация и слой голосового ИИ'
+  engagement: {en: independent contractor, ru: независимый подрядчик}
+  domain: {en: 'telephony, voice AI, integration', ru: 'телефония, голосовой ИИ, интеграции'}
+  started: 2025
+  ended: 2026
+  status: {en: pilot, ru: пилот}
+  status_as_of: '2026-07-11'
   disclosure: {en: anonymized, ru: анонимизирован}
 ecosystem:
 - {repo: ASRP_Ecosystem_Marketing, en: 'the ASRP ecosystem, its directions and products', ru: 'экосистема ASRP, направления и продукты'}

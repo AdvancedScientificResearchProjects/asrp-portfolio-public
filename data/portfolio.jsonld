@@ -24,6 +24,9 @@
    "hasPart": [
     {
      "@id": "https://github.com/AdvancedScientificResearchProjects/asrp-portfolio-public#ai-agent-platform"
+    },
+    {
+     "@id": "https://github.com/AdvancedScientificResearchProjects/asrp-portfolio-public#cloud-telephony-platform"
     }
    ]
   },
@@ -36,7 +39,8 @@
    "abstract": "A platform where an operator describes an agent in prose and deploys it across several customer-facing channels.",
    "about": "SaaS platform, agent infrastructure, AI automation",
    "author": {
-    "@id": "https://ror.org/03v7hjb52"
+    "@type": "Organization",
+    "name": "ASRP"
    },
    "inLanguage": [
     "en",
@@ -57,6 +61,40 @@
      "encodingFormat": "application/pdf",
      "inLanguage": "ru",
      "contentUrl": "https://github.com/AdvancedScientificResearchProjects/asrp-portfolio-public/blob/main/projects/ai-agent-platform/pdfs/ai-agent-platform-ru.pdf"
+    }
+   ]
+  },
+  {
+   "@type": "CreativeWork",
+   "@id": "https://github.com/AdvancedScientificResearchProjects/asrp-portfolio-public#cloud-telephony-platform",
+   "additionalType": "case study",
+   "name": "Cloud Telephony Platform: Call Routing, PBX Integration and Voice AI",
+   "alternateName": "Платформа облачной телефонии: маршрутизация вызовов, интеграция с АТС и голосовой ИИ",
+   "abstract": "Three subsystems of one cloud-telephony platform with one shared problem: keeping state convergent across systems that each own part of the truth.",
+   "about": "telephony, voice AI, integration",
+   "author": {
+    "@type": "Organization",
+    "name": "ASRP"
+   },
+   "inLanguage": [
+    "en",
+    "ru"
+   ],
+   "url": "https://github.com/AdvancedScientificResearchProjects/asrp-portfolio-public/blob/main/projects/cloud-telephony-platform/README.md",
+   "usageInfo": "https://github.com/AdvancedScientificResearchProjects/asrp-portfolio-public/blob/main/NOTICE",
+   "disambiguatingDescription": "Anonymized; ASRP's own account, not independently verified",
+   "encoding": [
+    {
+     "@type": "MediaObject",
+     "encodingFormat": "application/pdf",
+     "inLanguage": "en",
+     "contentUrl": "https://github.com/AdvancedScientificResearchProjects/asrp-portfolio-public/blob/main/projects/cloud-telephony-platform/pdfs/cloud-telephony-platform-en.pdf"
+    },
+    {
+     "@type": "MediaObject",
+     "encodingFormat": "application/pdf",
+     "inLanguage": "ru",
+     "contentUrl": "https://github.com/AdvancedScientificResearchProjects/asrp-portfolio-public/blob/main/projects/cloud-telephony-platform/pdfs/cloud-telephony-platform-ru.pdf"
     }
    ]
   }

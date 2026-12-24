@@ -1,12 +1,26 @@
 {
  "projects/ai-agent-platform/pdfs/ai-agent-platform-en.pdf": {
-  "sha256": "367bcd1f2fedd5f83de61468fb854d80055956dfd4292a5e6cbf8cecdfac4760",
+  "sha256": "02ac8c108cb03b42970a6a0128e9d9f58001d9bbc378e522eed01808dabe105d",
   "source": "projects/ai-agent-platform/README.md",
-  "source_sha256": "45cad0320008fa251389c37e57310fbf865a8026cef0c60d3c9de3285930a519"
+  "source_sha256": "45cad0320008fa251389c37e57310fbf865a8026cef0c60d3c9de3285930a519",
+  "builder_sha256": "510b3a3fcb8bde63c380e6879e7c9cb2119cf221cd8aa50cf33b5b82ab06aae5"
  },
  "projects/ai-agent-platform/pdfs/ai-agent-platform-ru.pdf": {
-  "sha256": "3b82ac5a6519013b43938e9f57f39de925770c821b74cbb481b45615a556b83c",
+  "sha256": "ca5df0f62b80d99b961b49be402df4bf924da8f247340be320bb4095d13c3b51",
   "source": "projects/ai-agent-platform/README.ru.md",
-  "source_sha256": "1c3a3c126cf5668bc515997b0a496974886f53b0db056c99cc6bf4228344d2ce"
+  "source_sha256": "1c3a3c126cf5668bc515997b0a496974886f53b0db056c99cc6bf4228344d2ce",
+  "builder_sha256": "510b3a3fcb8bde63c380e6879e7c9cb2119cf221cd8aa50cf33b5b82ab06aae5"
+ },
+ "projects/cloud-telephony-platform/pdfs/cloud-telephony-platform-en.pdf": {
+  "sha256": "4bdd01ebae4976c21fb02aede0a01a33abc700b1ef85fb69047fae7f326ffd05",
+  "source": "projects/cloud-telephony-platform/README.md",
+  "source_sha256": "6698bc222d17403eac6554421a1895a06bfba238abfdfa4c1bc7aa1d3d7189d6",
+  "builder_sha256": "510b3a3fcb8bde63c380e6879e7c9cb2119cf221cd8aa50cf33b5b82ab06aae5"
+ },
+ "projects/cloud-telephony-platform/pdfs/cloud-telephony-platform-ru.pdf": {
+  "sha256": "2355eb592bc779f5383a60495a64d4bdae6eceb751edfe73ec5c0afc2be26c69",
+  "source": "projects/cloud-telephony-platform/README.ru.md",
+  "source_sha256": "dc2e6ae40d7d5a817689f0db6177ccdf6b7373ae0047ebba79d229e579ade41b",
+  "builder_sha256": "510b3a3fcb8bde63c380e6879e7c9cb2119cf221cd8aa50cf33b5b82ab06aae5"
  }
 }

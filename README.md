@@ -4,9 +4,9 @@
 
 # ASRP Engineering Portfolio
 
-**Software projects delivered by Advanced Scientific Research Projects LLC (ASRP).** Each case states the problem, what was built and what ASRP did. Cases in this portfolio: 1.
+**Software projects delivered by ASRP (Advanced Scientific Research Projects).** Each case states the problem, what was built and what ASRP did. Cases in this portfolio: 2.
 
-> The case is **anonymized**: the client and the product are not named. The text is ASRP's own account of its work; it has not been independently verified.
+> The cases are **anonymized**: clients and products are not named. The texts are ASRP's own account of its work; they have not been independently verified.
 
 <picture>
 <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="guide/assets/banner-mobile-light.en.svg">
@@ -17,9 +17,10 @@
 
 ## Cases
 
-| Project | ASRP's role | Started | Status | Disclosure | PDF |
+| Project | ASRP's role | Years | Status | Disclosure | PDF |
 |---|---|---|---|---|---|
-| **[Multi-Tenant AI-Agent Platform](projects/ai-agent-platform/README.md)**<br>A platform where an operator describes an agent in prose and deploys it across several customer-facing channels. | Core engineering of the multi-tenant backend, agent-deployment layer, email pipeline, observability and agent contract | 2025 | in production (as of 2026-08-20) | anonymized | [EN](projects/ai-agent-platform/pdfs/ai-agent-platform-en.pdf) · [RU](projects/ai-agent-platform/pdfs/ai-agent-platform-ru.pdf) |
+| **[Multi-Tenant AI-Agent Platform](projects/ai-agent-platform/README.md)**<br>A platform where an operator describes an agent in prose and deploys it across several customer-facing channels. | Core engineering of the multi-tenant backend, agent-deployment layer, email pipeline, observability and agent contract | since 2025 | in production (as of 2026-08-20) | anonymized | [EN](projects/ai-agent-platform/pdfs/ai-agent-platform-en.pdf) · [RU](projects/ai-agent-platform/pdfs/ai-agent-platform-ru.pdf) |
+| **[Cloud Telephony Platform: Call Routing, PBX Integration and Voice AI](projects/cloud-telephony-platform/README.md)**<br>Three subsystems of one cloud-telephony platform with one shared problem: keeping state convergent across systems that each own part of the truth. | Three telephony subsystems end to end: external-PBX integration, in-house ring-all routing and the voice-AI call layer | 2025–2026 | pilot (as of 2026-07-11) | anonymized | [EN](projects/cloud-telephony-platform/pdfs/cloud-telephony-platform-en.pdf) · [RU](projects/cloud-telephony-platform/pdfs/cloud-telephony-platform-ru.pdf) |
 
 ## Where to go next
 
