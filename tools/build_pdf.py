@@ -27,6 +27,7 @@ h2{font-size:14pt;margin:18pt 0 6pt;border-bottom:2px solid #0369A1;break-after:
 blockquote{margin:8pt 0;padding:4pt 12pt;border-left:3px solid #0369A1;background:#f6f8fa;color:#444;font-size:9.5pt}
 header{border-bottom:1.5pt solid #1a1a1a;padding-bottom:6pt}header b{font-size:12.5pt}header div{font-size:8.5pt;color:#555}
 code{font-size:9pt}pre.mermaid{text-align:center;break-inside:avoid}pre.mermaid svg{max-width:100%;max-height:170mm}h3{font-size:11.5pt;margin:12pt 0 4pt;break-after:avoid}
+figure{margin:10pt 0;break-inside:avoid}figure img{width:100%}figcaption{font-size:9pt;color:#444}
 @page{size:A4;margin:16mm 15mm}"""
 
 
@@ -44,6 +45,16 @@ def diagrams(body):
     return body, f"<script>{js}</script><script>mermaid.initialize({{startOnLoad:true,theme:'neutral'}})</script>"
 
 
+def figures(text):
+    """Replace each figure of the page by its light drawing (a still frame on paper) and the description under it."""
+    def still(m):
+        svg = ROOT / re.search(r'media="\(prefers-color-scheme: light\)" srcset="[./]*([^"]+)"', m[0])[1]
+        caption = re.search(r"(?:Figure description|Описание рисунка)</summary>(.*?)</details>", m[0], re.S)[1].strip()
+        caption = re.sub(r" (?:In the animation|В анимации).*", "", caption, flags=re.S)
+        return f'<figure><img src="{svg.as_uri()}" alt=""><figcaption>{caption}</figcaption></figure>'
+    return re.sub(r"<!-- visual: .*?<!-- /visual -->", still, text, flags=re.S)
+
+
 def sha(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
@@ -55,15 +66,22 @@ def main():
         for lang in ("en", "ru"):
             src = ROOT / "projects" / c["slug"] / ("README.md" if lang == "en" else "README.ru.md")
             pdf = src.parent / "pdfs" / f"{c['slug']}-{lang}.pdf"
-            text = re.sub(r"\A.*?(?=^# )", "", src.read_text(encoding="utf-8"), flags=re.S | re.M)
+            text = re.sub(r"\A.*?(?=^# )", "", figures(src.read_text(encoding="utf-8")), flags=re.S | re.M)
             body, script = diagrams(markdown.markdown(text, extensions=["fenced_code", "toc"], extension_configs={"toc": {"slugify": anchor}}))
             page = (f'<!doctype html><html lang="{lang}"><meta charset="utf-8"><title>{c["title"][lang]}</title><style>{CSS}</style>'
                     f'<header><b>ASRP</b><div>Advanced Scientific Research Projects · {org["url"]} · {org["email"]}</div></header>{body}{script}</html>')
-            with tempfile.TemporaryDirectory() as t:
+            with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as t:
                 h, raw = Path(t) / "case.html", Path(t) / "case.pdf"
                 h.write_text(page, encoding="utf-8")
-                subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-pdf-header-footer", "--virtual-time-budget=15000", f"--user-data-dir={t}/profile",
-                                f"--print-to-pdf={raw}", h.as_uri()], check=True, capture_output=True, timeout=60)
+                printed = [CHROME, "--headless=new", "--disable-gpu", "--no-pdf-header-footer", "--force-prefers-reduced-motion", "--virtual-time-budget=15000",
+                           f"--print-to-pdf={raw}"]
+                for attempt in (1, 2):  # headless Chrome hangs now and then; a normal run takes a second or two
+                    try:
+                        subprocess.run([*printed, f"--user-data-dir={t}/profile{attempt}", h.as_uri()], check=True, capture_output=True, timeout=20)
+                        break
+                    except subprocess.TimeoutExpired:
+                        if attempt == 2:
+                            raise
                 w = PdfWriter()
                 for p in PdfReader(raw).pages:
                     w.add_page(p)

@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" role="img" aria-labelledby="t" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, Segoe UI, sans-serif">
+<title id="t">Схема: голосовой ИИ сообщает, backend решает, звонок идёт всем свободным, одна блокировка соединяет первого ответившего</title>
+<style>@media (prefers-reduced-motion:no-preference){@keyframes k0{0%{opacity:1;stroke-dashoffset:0}12.5%{opacity:1}16.25%{opacity:0;stroke-dashoffset:0}16.312%{stroke-dashoffset:1000}16.813%{opacity:0}16.875%{opacity:1;stroke-dashoffset:1000}28.75%{stroke-dashoffset:0}100%{opacity:1;stroke-dashoffset:0}}@keyframes k1{0%{opacity:1;stroke-dashoffset:0}12.5%{opacity:1}16.25%{opacity:0;stroke-dashoffset:0}16.312%{stroke-dashoffset:1000}51.188%{opacity:0}51.25%{opacity:1;stroke-dashoffset:1000}53.125%{stroke-dashoffset:0}100%{opacity:1;stroke-dashoffset:0}}@keyframes k2{0%{opacity:1;stroke-dashoffset:0}12.5%{opacity:1}16.25%{opacity:0;stroke-dashoffset:0}16.312%{stroke-dashoffset:1000}54.938%{opacity:0}55%{opacity:1;stroke-dashoffset:1000}60%{stroke-dashoffset:0}100%{opacity:1;stroke-dashoffset:0}}@keyframes k3{0%{opacity:1;stroke-dashoffset:0}12.5%{opacity:1}16.25%{opacity:0;stroke-dashoffset:0}16.312%{stroke-dashoffset:1000}79.312%{opacity:0}79.375%{opacity:1;stroke-dashoffset:1000}83.125%{stroke-dashoffset:0}100%{opacity:1;stroke-dashoffset:0}}@keyframes k4{0%{opacity:1;stroke-dashoffset:0}12.5%{opacity:1}16.25%{opacity:0;stroke-dashoffset:0}16.312%{stroke-dashoffset:1000}52.438%{opacity:0}52.5%{opacity:1;stroke-dashoffset:1000}55%{stroke-dashoffset:0}100%{opacity:1;stroke-dashoffset:0}}@keyframes k5{0%{transform:translateY(0px)}12.5%{transform:translateY(0px)}16.25%{transform:translateY(-12px)}77.5%{transform:translateY(-12px)}79.375%{transform:translateY(0px)}100%{transform:translateY(0px)}}@keyframes k6{0%{opacity:0}60%{opacity:0}60.625%{opacity:1}63.125%{opacity:1}65.625%{opacity:0}66.25%{opacity:0}66.875%{opacity:1}69.375%{opacity:1}71.875%{opacity:0}100%{opacity:0}}@keyframes k7{0%{opacity:1}12.5%{opacity:1}16.25%{opacity:0}80.625%{opacity:0}83.125%{opacity:1}100%{opacity:1}}@keyframes k8{0%{opacity:1}12.5%{opacity:1}16.25%{opacity:0}83.75%{opacity:0}86.25%{opacity:1}100%{opacity:1}}@keyframes k9{0%{opacity:1}12.5%{opacity:1}16.25%{opacity:0}81.25%{opacity:0}83.75%{opacity:1}100%{opacity:1}}@keyframes k10{0%{opacity:0;stroke-dashoffset:0}28.438%{opacity:0}28.75%{opacity:1;stroke-dashoffset:0}35%{opacity:1;stroke-dashoffset:-1000}35.938%{opacity:0}36.25%{stroke-dashoffset:-1000}36.312%{stroke-dashoffset:0}36.562%{opacity:0}36.875%{opacity:1;stroke-dashoffset:0}43.125%{opacity:1;stroke-dashoffset:-1000}44.063%{opacity:0}44.375%{stroke-dashoffset:-1000}44.438%{stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:0}}@keyframes k11{0%{opacity:0;stroke-dashoffset:0}31.562%{opacity:0}31.875%{opacity:1;stroke-dashoffset:0}38.125%{opacity:1;stroke-dashoffset:-1000}39.062%{opacity:0}39.375%{stroke-dashoffset:-1000}39.438%{stroke-dashoffset:0}39.688%{opacity:0}40%{opacity:1;stroke-dashoffset:0}44.375%{opacity:1;stroke-dashoffset:-1000}45.312%{opacity:0}45.625%{stroke-dashoffset:-1000}45.688%{stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:0}}@keyframes k12{0%{opacity:0;stroke-dashoffset:0}44.688%{opacity:0}45%{opacity:1;stroke-dashoffset:0}51.25%{opacity:1;stroke-dashoffset:-1000}52.188%{opacity:0}52.5%{stroke-dashoffset:-1000}52.562%{stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:0}}@keyframes k13{0%{opacity:0;stroke-dashoffset:0}72.188%{opacity:0}72.5%{opacity:1;stroke-dashoffset:0}77.5%{opacity:1;stroke-dashoffset:-1000}78.438%{opacity:0}78.75%{stroke-dashoffset:-1000}78.813%{stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:0}}@keyframes k14{0%{opacity:0;stroke-dashoffset:0}73.438%{opacity:0}73.75%{opacity:1;stroke-dashoffset:0}80.625%{opacity:1;stroke-dashoffset:-1000}81.562%{opacity:0}81.875%{stroke-dashoffset:-1000}81.938%{stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:0}}.a0{animation:k0 16s linear 20}.a1{animation:k1 16s linear 20}.a2{animation:k2 16s linear 20}.a3{animation:k3 16s linear 20}.a4{animation:k4 16s linear 20}.a5{animation:k5 16s cubic-bezier(.45,0,.25,1) 20}.a6{animation:k6 16s linear 20}.a7{animation:k7 16s cubic-bezier(.45,0,.25,1) 20}.a8{animation:k8 16s cubic-bezier(.45,0,.25,1) 20}.a9{animation:k9 16s cubic-bezier(.45,0,.25,1) 20}.a10{animation:k10 16s linear 20}.a11{animation:k11 16s linear 20}.a12{animation:k12 16s linear 20}.a13{animation:k13 16s linear 20}.a14{animation:k14 16s linear 20}}</style>
+<rect x="0" y="0" width="1200" height="640" fill="#F8FAFD"/>
+<path d="M96 360 H370 M370 360 H510 M630 360 H766" fill="none" stroke="#6A7C9A" stroke-width="3"/>
+<path d="M834 360 L884 110 H944 M834 360 L884 235 H944 M834 360 L884 360 H944 M834 360 L884 485 H944" fill="none" stroke="#6A7C9A" stroke-width="3" stroke-dasharray="8 8"/>
+<path d="M800 396 V552" fill="none" stroke="#45556F" stroke-width="3" stroke-dasharray="20 7"/>
+<path d="M792 544 L800 556 L808 544" fill="none" stroke="#45556F" stroke-width="3"/>
+<path d="M562 286 L570 298 L578 286" fill="none" stroke="#0369A1" stroke-width="3"/>
+<path d="M96 360 H370" fill="none" stroke="#B45309" stroke-width="10" pathLength="1000" stroke-dasharray="1000 1000" stroke-dashoffset="0" class="a0"/>
+<path d="M370 360 H510" fill="none" stroke="#B45309" stroke-width="10" pathLength="1000" stroke-dasharray="1000 1000" stroke-dashoffset="0" class="a1"/>
+<path d="M630 360 H766" fill="none" stroke="#B45309" stroke-width="10" pathLength="1000" stroke-dasharray="1000 1000" stroke-dashoffset="0" class="a2"/>
+<path d="M834 360 L884 235 H944" fill="none" stroke="#B45309" stroke-width="10" pathLength="1000" stroke-dasharray="1000 1000" stroke-dashoffset="0" class="a3"/>
+<path d="M364 346 V190" fill="none" stroke="#0369A1" stroke-width="3"/>
+<path d="M376 190 V346" fill="none" stroke="#0369A1" stroke-width="3"/>
+<path d="M440 133 H570 V298" fill="none" stroke="#0369A1" stroke-width="3" stroke-dasharray="4 7"/>
+<rect x="510" y="300" width="120" height="120" fill="#FFFFFF" stroke="#0B1220" stroke-width="6"/>
+<path d="M510 360 H570 M570 360 L604 334 M570 360 L604 386" fill="none" stroke="#0B1220" stroke-width="5"/>
+<path d="M510 360 H570 L604 334" fill="none" stroke="#B45309" stroke-width="8" pathLength="1000" stroke-dasharray="1000 1000" stroke-dashoffset="0" class="a4"/>
+<circle cx="84" cy="360" r="44" fill="#F8FAFD" stroke="#0B1220" stroke-width="4"/>
+<g transform="translate(84 361) rotate(-40)">
+<path d="M-20 2 C-20 -15 20 -15 20 2" fill="none" stroke="#0B1220" stroke-width="9"/>
+<path d="M-29 -1 h17 v13 q0 3 -3 3 h-11 q-3 0 -3 -3Z M12 -1 h17 v13 q0 3 -3 3 h-11 q-3 0 -3 -3Z" fill="#0B1220"/>
+</g>
+<rect x="196" y="326" width="68" height="68" fill="#F8FAFD" stroke="#0B1220" stroke-width="4"/>
+<circle cx="214" cy="344" r="4.5" fill="#0B1220"/>
+<circle cx="230" cy="344" r="4.5" fill="#0B1220"/>
+<circle cx="246" cy="344" r="4.5" fill="#0B1220"/>
+<circle cx="214" cy="360" r="4.5" fill="#0B1220"/>
+<circle cx="230" cy="360" r="4.5" fill="#0B1220"/>
+<circle cx="246" cy="360" r="4.5" fill="#0B1220"/>
+<circle cx="214" cy="376" r="4.5" fill="#0B1220"/>
+<circle cx="230" cy="376" r="4.5" fill="#0B1220"/>
+<circle cx="246" cy="376" r="4.5" fill="#0B1220"/>
+<circle cx="370" cy="360" r="13" fill="#F8FAFD" stroke="#0B1220" stroke-width="4"/>
+<rect x="300" y="76" width="140" height="114" fill="#FFFFFF" stroke="#0369A1" stroke-width="4"/>
+<path d="M320 116 V150M330 106 V160M340 106 V160M350 116 V150M360 124 V142M370 110 V156M380 105 V161M390 110 V156M400 123 V143M410 116 V150M420 106 V160" fill="none" stroke="#0369A1" stroke-width="4"/>
+<path d="M780 350 V318 a20 20 0 0 1 40 0 V340" fill="none" stroke="#0B1220" stroke-width="6" class="a5"/>
+<rect x="766" y="334" width="68" height="60" fill="#B45309" stroke="#0B1220" stroke-width="4"/>
+<circle cx="800" cy="360" r="7" fill="#FFFFFF"/>
+<path d="M800 360 V376" fill="none" stroke="#FFFFFF" stroke-width="5"/>
+<text x="84" y="436" font-size="22" fill="#0B1220" text-anchor="middle">звонящий</text>
+<text x="230" y="436" font-size="22" fill="#0B1220" text-anchor="middle">меню</text>
+<text x="300" y="60" font-size="24" fill="#0B1220" font-weight="700">Голосовой ИИ</text>
+<text x="456" y="118" font-size="22" fill="#0369A1">сообщает</text>
+<text x="570" y="454" font-size="24" fill="#0B1220" text-anchor="middle" font-weight="700">Backend</text>
+<text x="570" y="482" font-size="22" fill="#45556F" text-anchor="middle">решает</text>
+<text x="788" y="426" font-size="22" fill="#0B1220" text-anchor="end" font-weight="700">одна</text>
+<text x="788" y="452" font-size="22" fill="#0B1220" text-anchor="end" font-weight="700">блокировка</text>
+<text x="1160" y="34" font-size="22" fill="#0B1220" text-anchor="end">звонок всем свободным</text>
+<text x="818" y="560" font-size="22" fill="#45556F">нет ответа:</text>
+<text x="818" y="588" font-size="22" fill="#45556F">резерв, один раз</text>
+<circle cx="984" cy="110" r="40" fill="#F8FAFD" stroke="#0B1220" stroke-width="3"/>
+<g transform="translate(984 111) rotate(-40)">
+<path d="M-20 2 C-20 -15 20 -15 20 2" fill="none" stroke="#0B1220" stroke-width="9"/>
+<path d="M-29 -1 h17 v13 q0 3 -3 3 h-11 q-3 0 -3 -3Z M12 -1 h17 v13 q0 3 -3 3 h-11 q-3 0 -3 -3Z" fill="#0B1220"/>
+</g>
+<path d="M1001.1 63.02 A50 50 0 0 1 1029.32 88.87 M938.68 88.87 A50 50 0 0 1 966.9 63.02 M1004.52 53.62 A60 60 0 0 1 1038.38 84.64 M929.62 84.64 A60 60 0 0 1 963.48 53.62" fill="none" stroke="#B45309" stroke-width="4" opacity="0" class="a6"/>
+<circle cx="984" cy="235" r="40" fill="#F8FAFD" stroke="#0B1220" stroke-width="3"/>
+<circle cx="984" cy="235" r="40" fill="none" stroke="#B45309" stroke-width="7" class="a7"/>
+<g transform="translate(984 236) rotate(-40)">
+<path d="M-20 2 C-20 -15 20 -15 20 2" fill="none" stroke="#0B1220" stroke-width="9"/>
+<path d="M-29 -1 h17 v13 q0 3 -3 3 h-11 q-3 0 -3 -3Z M12 -1 h17 v13 q0 3 -3 3 h-11 q-3 0 -3 -3Z" fill="#0B1220"/>
+</g>
+<path d="M1001.1 188.02 A50 50 0 0 1 1029.32 213.87 M938.68 213.87 A50 50 0 0 1 966.9 188.02 M1004.52 178.62 A60 60 0 0 1 1038.38 209.64 M929.62 209.64 A60 60 0 0 1 963.48 178.62" fill="none" stroke="#B45309" stroke-width="4" opacity="0" class="a6"/>
+<circle cx="984" cy="360" r="40" fill="#F8FAFD" stroke="#0B1220" stroke-width="3"/>
+<g transform="translate(984 361) rotate(-40)">
+<path d="M-20 2 C-20 -15 20 -15 20 2" fill="none" stroke="#0B1220" stroke-width="9"/>
+<path d="M-29 -1 h17 v13 q0 3 -3 3 h-11 q-3 0 -3 -3Z M12 -1 h17 v13 q0 3 -3 3 h-11 q-3 0 -3 -3Z" fill="#0B1220"/>
+</g>
+<path d="M1001.1 313.02 A50 50 0 0 1 1029.32 338.87 M938.68 338.87 A50 50 0 0 1 966.9 313.02 M1004.52 303.62 A60 60 0 0 1 1038.38 334.64 M929.62 334.64 A60 60 0 0 1 963.48 303.62" fill="none" stroke="#B45309" stroke-width="4" opacity="0" class="a6"/>
+<circle cx="984" cy="485" r="40" fill="#F8FAFD" stroke="#0B1220" stroke-width="3"/>
+<g transform="translate(984 486) rotate(-40)">
+<path d="M-20 2 C-20 -15 20 -15 20 2" fill="none" stroke="#0B1220" stroke-width="9"/>
+<path d="M-29 -1 h17 v13 q0 3 -3 3 h-11 q-3 0 -3 -3Z M12 -1 h17 v13 q0 3 -3 3 h-11 q-3 0 -3 -3Z" fill="#0B1220"/>
+</g>
+<path d="M1001.1 438.02 A50 50 0 0 1 1029.32 463.87 M938.68 463.87 A50 50 0 0 1 966.9 438.02 M1004.52 428.62 A60 60 0 0 1 1038.38 459.64 M929.62 459.64 A60 60 0 0 1 963.48 428.62" fill="none" stroke="#B45309" stroke-width="4" opacity="0" class="a6"/>
+<path d="M1038 235 l10 11 l20 -24" fill="none" stroke="#B45309" stroke-width="6" class="a8"/>
+<path d="M1042 463 l20 20 m0 -20 l-20 20" fill="none" stroke="#45556F" stroke-width="5" class="a9"/>
+<text x="1038" y="279" font-size="22" fill="#0B1220" font-weight="700" class="a8">соединён</text>
+<text x="1038" y="519" font-size="22" fill="#45556F" class="a9">завершён</text>
+<path d="M364 346 V190" fill="none" stroke="#B45309" stroke-width="11" pathLength="1000" stroke-linecap="round" stroke-dasharray=".01 1100" stroke-dashoffset="0" opacity="0" class="a10"/>
+<path d="M376 190 V346" fill="none" stroke="#B45309" stroke-width="11" pathLength="1000" stroke-linecap="round" stroke-dasharray=".01 1100" stroke-dashoffset="0" opacity="0" class="a11"/>
+<path d="M440 133 H570 V304" fill="none" stroke="#B45309" stroke-width="16" pathLength="1000" stroke-linecap="round" stroke-dasharray=".01 1100" stroke-dashoffset="0" opacity="0" class="a12"/>
+<path d="M944 235 H884 L834 360" fill="none" stroke="#B45309" stroke-width="18" pathLength="1000" stroke-linecap="round" stroke-dasharray=".01 1100" stroke-dashoffset="0" opacity="0" class="a13"/>
+<path d="M944 485 H884 L852 405" fill="none" stroke="#B45309" stroke-width="18" pathLength="1000" stroke-linecap="round" stroke-dasharray=".01 1100" stroke-dashoffset="0" opacity="0" class="a14"/>
+</svg>

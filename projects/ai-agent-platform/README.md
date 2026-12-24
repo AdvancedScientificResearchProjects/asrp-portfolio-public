@@ -4,6 +4,21 @@
 
 # Multi-Tenant AI-Agent Platform
 
+<!-- visual: ai-agent-platform-hero -->
+<picture>
+<source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="../../guide/assets/ai-agent-platform-hero-mobile-light.en.svg">
+<source media="(max-width: 767px)" srcset="../../guide/assets/ai-agent-platform-hero-mobile-dark.en.svg">
+<source media="(prefers-color-scheme: light)" srcset="../../guide/assets/ai-agent-platform-hero-light.en.svg">
+<img src="../../guide/assets/ai-agent-platform-hero-dark.en.svg" width="100%" alt="Agent as data: an exploded drawing of an AI agent, a brief above four plates on a solid contract">
+</picture>
+
+<details><summary>Figure description</summary>
+
+An agent drawn as an assembly. The operator's plain-text brief is the top sheet. Under it lie four plates: purpose, instructions, tools and knowledge. The base is the contract, the explicit definition that lets the platform treat the agent as data. In the animation the brief is written, the plates close into one block and open again.
+
+</details>
+<!-- /visual -->
+
 **Delivered by:** ASRP · **Role:** Core engineering: multi-tenant backend, tenant isolation, agent-deployment layer, email pipeline, execution observability, and the agent contract · **Engagement type:** Contract · **Domain:** Multi-tenant SaaS for business AI agents
 
 > **Anonymized case study.** Neither the client, its industry, nor the product is named. This page
@@ -37,6 +52,25 @@ multi-channel deployment are first-class, reusable primitives — so that onboar
 configuration rather than a new project.
 
 ## 3. What was built
+
+<!-- visual: ai-agent-platform-flow -->
+<details open><summary>Animated diagram (close this block to hide the motion)</summary>
+
+<picture>
+<source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="../../guide/assets/ai-agent-platform-flow-mobile-light.en.svg">
+<source media="(max-width: 767px)" srcset="../../guide/assets/ai-agent-platform-flow-mobile-dark.en.svg">
+<source media="(prefers-color-scheme: light)" srcset="../../guide/assets/ai-agent-platform-flow-light.en.svg">
+<img src="../../guide/assets/ai-agent-platform-flow-dark.en.svg" width="100%" alt="Diagram: one brief in plain text becomes one agent definition that feeds three channels, all within one tenant">
+</picture>
+
+</details>
+
+<details><summary>Figure description</summary>
+
+Left to right (top to bottom on a phone), inside the frame of one tenant; on a wide screen the edges behind it are other tenants. A brief in plain text goes to the meta-agent, which hands parts of the work to specialized sub-makers; the dashed one means that there may be others. Their results make one agent definition. The same definition feeds three channels: a website chat widget, a mail-client add-in and an autonomous email agent. In every channel work comes in (square) and a result goes out (dot). In the animation a ring carries the brief through these steps, then work and results begin to move.
+
+</details>
+<!-- /visual -->
 
 - **Multi-tenant control plane** — tenants, invite-only users, roles and statuses, and per-tenant
   data isolation enforced at the storage layer, with tenant context carried on every request.

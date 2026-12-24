@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 610" width="1200" height="610" role="img" aria-labelledby="t" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, Segoe UI, sans-serif">
+<title id="t">Agent as data: an exploded drawing of an AI agent, a brief above four plates on a solid contract</title>
+<style>@media (prefers-reduced-motion:no-preference){@keyframes k0{0%{transform:translateY(0px)}26.531%{transform:translateY(0px)}36.735%{transform:translateY(28px)}82.857%{transform:translateY(28px)}93.061%{transform:translateY(0px)}100%{transform:translateY(0px)}}@keyframes k1{0%{transform:translateY(0px)}31.02%{transform:translateY(0px)}41.224%{transform:translateY(56px)}78.367%{transform:translateY(56px)}88.571%{transform:translateY(0px)}100%{transform:translateY(0px)}}@keyframes k2{0%{transform:translateY(0px)}35.51%{transform:translateY(0px)}45.714%{transform:translateY(84px)}73.878%{transform:translateY(84px)}84.082%{transform:translateY(0px)}100%{transform:translateY(0px)}}@keyframes k3{0%{transform:translateY(0px)}40%{transform:translateY(0px)}50.204%{transform:translateY(112px)}69.388%{transform:translateY(112px)}79.592%{transform:translateY(0px)}100%{transform:translateY(0px)}}@keyframes k4{0%{transform:translateY(0px)}42.041%{transform:translateY(0px)}52.245%{transform:translateY(112px)}69.388%{transform:translateY(112px)}79.592%{transform:translateY(0px)}100%{transform:translateY(0px)}}@keyframes k5{0%{opacity:1;stroke-dashoffset:0}2.041%{opacity:1}7.143%{opacity:0;stroke-dashoffset:0}7.347%{stroke-dashoffset:1000}8.98%{opacity:0}9.184%{opacity:1;stroke-dashoffset:1000}11.633%{stroke-dashoffset:0}100%{opacity:1;stroke-dashoffset:0}}@keyframes k6{0%{opacity:1;stroke-dashoffset:0}2.041%{opacity:1}7.143%{opacity:0;stroke-dashoffset:0}7.347%{stroke-dashoffset:1000}11.429%{opacity:0}11.633%{opacity:1;stroke-dashoffset:1000}14.082%{stroke-dashoffset:0}100%{opacity:1;stroke-dashoffset:0}}@keyframes k7{0%{opacity:1;stroke-dashoffset:0}2.041%{opacity:1}7.143%{opacity:0;stroke-dashoffset:0}7.347%{stroke-dashoffset:1000}13.878%{opacity:0}14.082%{opacity:1;stroke-dashoffset:1000}16.531%{stroke-dashoffset:0}100%{opacity:1;stroke-dashoffset:0}}@keyframes k8{0%{opacity:1;stroke-dashoffset:0}2.041%{opacity:1}7.143%{opacity:0;stroke-dashoffset:0}7.347%{stroke-dashoffset:1000}16.327%{opacity:0}16.531%{opacity:1;stroke-dashoffset:1000}18.98%{stroke-dashoffset:0}100%{opacity:1;stroke-dashoffset:0}}@keyframes k9{0%{opacity:1;stroke-dashoffset:0}2.041%{opacity:1}7.143%{opacity:0;stroke-dashoffset:0}7.347%{stroke-dashoffset:1000}18.776%{opacity:0}18.98%{opacity:1;stroke-dashoffset:1000}21.429%{stroke-dashoffset:0}100%{opacity:1;stroke-dashoffset:0}}@keyframes k10{0%{opacity:1;stroke-dashoffset:0}2.041%{opacity:1}7.143%{opacity:0;stroke-dashoffset:0}7.347%{stroke-dashoffset:1000}21.224%{opacity:0}21.429%{opacity:1;stroke-dashoffset:1000}23.878%{stroke-dashoffset:0}100%{opacity:1;stroke-dashoffset:0}}@keyframes k11{0%{opacity:1;stroke-dashoffset:0}2.041%{opacity:1}7.143%{opacity:0;stroke-dashoffset:0}7.347%{stroke-dashoffset:1000}23.673%{opacity:0}23.878%{opacity:1;stroke-dashoffset:1000}26.327%{stroke-dashoffset:0}100%{opacity:1;stroke-dashoffset:0}}.a0{animation:k0 4.9s cubic-bezier(.45,0,.25,1) 1}.a1{animation:k1 4.9s cubic-bezier(.45,0,.25,1) 1}.a2{animation:k2 4.9s cubic-bezier(.45,0,.25,1) 1}.a3{animation:k3 4.9s cubic-bezier(.45,0,.25,1) 1}.a4{animation:k4 4.9s cubic-bezier(.45,0,.25,1) 1}.a5{animation:k5 4.9s linear 1}.a6{animation:k6 4.9s linear 1}.a7{animation:k7 4.9s linear 1}.a8{animation:k8 4.9s linear 1}.a9{animation:k9 4.9s linear 1}.a10{animation:k10 4.9s linear 1}.a11{animation:k11 4.9s linear 1}}</style>
+<rect x="0" y="0" width="1200" height="610" fill="#0B1220"/>
+<path d="M764 568.46 v30" fill="none" stroke="#FBBF24" stroke-width="3" stroke-dasharray="18 6 3 6"/>
+<g>
+<path d="M590 436 L764 536.46 V568.46 L590 468Z" fill="#38BDF8" stroke="#E8EEF8" stroke-width="3"/>
+<path d="M938 436 L764 536.46 V568.46 L938 468Z" fill="#38BDF8" stroke="#E8EEF8" stroke-width="3"/>
+<path d="M590 436 L764 335.54 L938 436 L764 536.46Z" fill="#38BDF8" stroke="#E8EEF8" stroke-width="3"/>
+<path d="M938 452 H966" fill="none" stroke="#6B7FA6" stroke-width="2"/>
+<text x="974" y="460" font-size="24" fill="#E8EEF8" font-weight="700">contract</text>
+</g>
+<g class="a0">
+<path d="M590 376 L764 476.46 V508.46 L590 408Z" fill="#18284A" stroke="#E8EEF8" stroke-width="3"/>
+<path d="M938 376 L764 476.46 V508.46 L938 408Z" fill="#121E34" stroke="#E8EEF8" stroke-width="3"/>
+<path d="M590 376 L764 275.54 L938 376 L764 476.46Z" fill="#121E34" stroke="#E8EEF8" stroke-width="3"/>
+<path d="M602.43 386.18 L602.43 412.18M614.86 393.35 L614.86 419.35M627.29 400.53 L627.29 426.53M639.71 407.7 L639.71 433.7M652.14 414.88 L652.14 440.88M664.57 422.05 L664.57 448.05M677 429.23 L677 455.23M689.43 436.41 L689.43 462.41M701.86 443.58 L701.86 469.58M714.29 450.76 L714.29 476.76M726.71 457.93 L726.71 483.93M739.14 465.11 L739.14 491.11M751.57 472.28 L751.57 498.28" fill="none" stroke="#E8EEF8" stroke-width="2"/>
+<path d="M925.57 386.18 L925.57 412.18M913.14 393.35 L913.14 419.35M900.71 400.53 L900.71 426.53M888.29 407.7 L888.29 433.7M875.86 414.88 L875.86 440.88M863.43 422.05 L863.43 448.05M851 429.23 L851 455.23M838.57 436.41 L838.57 462.41M826.14 443.58 L826.14 469.58M813.71 450.76 L813.71 476.76M801.29 457.93 L801.29 483.93M788.86 465.11 L788.86 491.11M776.43 472.28 L776.43 498.28" fill="none" stroke="#E8EEF8" stroke-width="2"/>
+<path d="M938 392 H966" fill="none" stroke="#6B7FA6" stroke-width="2"/>
+<text x="974" y="400" font-size="24" fill="#E8EEF8" font-weight="700">knowledge</text>
+</g>
+<g class="a1">
+<path d="M590 316 L764 416.46 V448.46 L590 348Z" fill="#18284A" stroke="#E8EEF8" stroke-width="3"/>
+<path d="M938 316 L764 416.46 V448.46 L938 348Z" fill="#121E34" stroke="#E8EEF8" stroke-width="3"/>
+<path d="M590 316 L764 215.54 L938 316 L764 416.46Z" fill="#121E34" stroke="#E8EEF8" stroke-width="3"/>
+<circle cx="616.1" cy="347.07" r="5.5" fill="#0B1220" stroke="#E8EEF8" stroke-width="2.5"/>
+<circle cx="645.68" cy="364.15" r="5.5" fill="#0B1220" stroke="#E8EEF8" stroke-width="2.5"/>
+<circle cx="677" cy="382.23" r="5.5" fill="#0B1220" stroke="#E8EEF8" stroke-width="2.5"/>
+<circle cx="706.58" cy="399.31" r="5.5" fill="#0B1220" stroke="#E8EEF8" stroke-width="2.5"/>
+<circle cx="736.16" cy="416.39" r="5.5" fill="#0B1220" stroke="#E8EEF8" stroke-width="2.5"/>
+<circle cx="911.9" cy="347.07" r="5.5" fill="#0B1220" stroke="#E8EEF8" stroke-width="2.5"/>
+<circle cx="882.32" cy="364.15" r="5.5" fill="#0B1220" stroke="#E8EEF8" stroke-width="2.5"/>
+<circle cx="851" cy="382.23" r="5.5" fill="#0B1220" stroke="#E8EEF8" stroke-width="2.5"/>
+<circle cx="821.42" cy="399.31" r="5.5" fill="#0B1220" stroke="#E8EEF8" stroke-width="2.5"/>
+<circle cx="791.84" cy="416.39" r="5.5" fill="#0B1220" stroke="#E8EEF8" stroke-width="2.5"/>
+<path d="M938 332 H966" fill="none" stroke="#6B7FA6" stroke-width="2"/>
+<text x="974" y="340" font-size="24" fill="#E8EEF8" font-weight="700">tools</text>
+</g>
+<g class="a2">
+<path d="M590 256 L764 356.46 V388.46 L590 288Z" fill="#18284A" stroke="#E8EEF8" stroke-width="3"/>
+<path d="M938 256 L764 356.46 V388.46 L938 288Z" fill="#121E34" stroke="#E8EEF8" stroke-width="3"/>
+<path d="M590 256 L764 155.54 L938 256 L764 356.46Z" fill="#121E34" stroke="#E8EEF8" stroke-width="3"/>
+<path d="M610.88 279.06 L743.12 355.4M610.88 289.06 L694.4 337.28" fill="none" stroke="#E8EEF8" stroke-width="3"/>
+<path d="M917.12 279.06 L784.88 355.4M917.12 289.06 L833.6 337.28" fill="none" stroke="#E8EEF8" stroke-width="3"/>
+<path d="M938 272 H966" fill="none" stroke="#6B7FA6" stroke-width="2"/>
+<text x="974" y="280" font-size="24" fill="#E8EEF8" font-weight="700">instructions</text>
+</g>
+<g class="a3">
+<path d="M590 196 L764 296.46 V328.46 L590 228Z" fill="#18284A" stroke="#E8EEF8" stroke-width="3"/>
+<path d="M938 196 L764 296.46 V328.46 L938 228Z" fill="#121E34" stroke="#E8EEF8" stroke-width="3"/>
+<path d="M590 196 L764 95.54 L938 196 L764 296.46Z" fill="#121E34" stroke="#E8EEF8" stroke-width="3"/>
+<circle cx="677" cy="262.23" r="9" fill="#0B1220" stroke="#E8EEF8" stroke-width="3"/>
+<circle cx="851" cy="262.23" r="9" fill="#0B1220" stroke="#E8EEF8" stroke-width="3"/>
+<path d="M938 212 H966" fill="none" stroke="#6B7FA6" stroke-width="2"/>
+<text x="974" y="220" font-size="24" fill="#E8EEF8" font-weight="700">purpose</text>
+</g>
+<g class="a4">
+<path d="M590 114 L764 13.54 L938 114 L764 214.46Z" fill="#0B1220" stroke="#FBBF24" stroke-width="3"/>
+<path d="M760.52 39.66 L889.28 114" fill="none" stroke="#FBBF24" stroke-width="4" pathLength="1000" stroke-dasharray="1000 1000" stroke-dashoffset="0" class="a5"/>
+<path d="M739.64 51.72 L840.56 109.98" fill="none" stroke="#FBBF24" stroke-width="4" pathLength="1000" stroke-dasharray="1000 1000" stroke-dashoffset="0" class="a6"/>
+<path d="M718.76 63.77 L840.56 134.09" fill="none" stroke="#FBBF24" stroke-width="4" pathLength="1000" stroke-dasharray="1000 1000" stroke-dashoffset="0" class="a7"/>
+<path d="M697.88 75.83 L772.7 119.02" fill="none" stroke="#FBBF24" stroke-width="4" pathLength="1000" stroke-dasharray="1000 1000" stroke-dashoffset="0" class="a8"/>
+<path d="M677 87.88 L809.24 164.23" fill="none" stroke="#FBBF24" stroke-width="4" pathLength="1000" stroke-dasharray="1000 1000" stroke-dashoffset="0" class="a9"/>
+<path d="M656.12 99.94 L767.48 164.23" fill="none" stroke="#FBBF24" stroke-width="4" pathLength="1000" stroke-dasharray="1000 1000" stroke-dashoffset="0" class="a10"/>
+<path d="M635.24 111.99 L683.96 140.12" fill="none" stroke="#FBBF24" stroke-width="4" pathLength="1000" stroke-dasharray="1000 1000" stroke-dashoffset="0" class="a11"/>
+<path d="M938 114 H966" fill="none" stroke="#6B7FA6" stroke-width="2"/>
+<text x="974" y="112" font-size="24" fill="#FBBF24" font-weight="700">plain-text</text>
+<text x="974" y="140" font-size="24" fill="#FBBF24" font-weight="700">brief</text>
+<path d="M764 214.46 V296.46" fill="none" stroke="#FBBF24" stroke-width="3" stroke-dasharray="18 6 3 6"/>
+</g>
+<text x="48" y="190" font-size="100" fill="#E8EEF8" font-weight="700">Agent</text>
+<text x="48" y="294" font-size="100" fill="#E8EEF8" font-weight="700">as data</text>
+<text x="48" y="370" font-size="24" fill="#A5B4CE">Described in plain language.</text>
+<text x="48" y="404" font-size="24" fill="#A5B4CE">Held as an explicit contract.</text>
+</svg>

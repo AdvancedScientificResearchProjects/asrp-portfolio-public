@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" role="img" aria-labelledby="t" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, Segoe UI, sans-serif">
+<title id="t">Одна задача, увиденная трижды: одно тело, три проекции которого — треугольник, квадрат и круг</title>
+<style>@media (prefers-reduced-motion:no-preference){@keyframes k0{0%{opacity:0}100%{opacity:0}}@keyframes k1{0%{opacity:0}48.922%{opacity:0}51.078%{opacity:1}55.172%{opacity:1}57.328%{opacity:0}100%{opacity:0}}@keyframes k2{0%{opacity:0}42.672%{opacity:0}44.828%{opacity:1}48.922%{opacity:1}51.078%{opacity:0}55.172%{opacity:0}57.328%{opacity:1}61.422%{opacity:1}63.578%{opacity:0}100%{opacity:0}}@keyframes k3{0%{opacity:0}36.422%{opacity:0}38.578%{opacity:1}42.672%{opacity:1}44.828%{opacity:0}61.422%{opacity:0}63.578%{opacity:1}67.672%{opacity:1}69.828%{opacity:0}100%{opacity:0}}@keyframes k4{0%{opacity:0}30.172%{opacity:0}32.328%{opacity:1}36.422%{opacity:1}38.578%{opacity:0}67.672%{opacity:0}69.828%{opacity:1}73.922%{opacity:1}76.078%{opacity:0}100%{opacity:0}}@keyframes k5{0%{opacity:0}23.922%{opacity:0}26.078%{opacity:1}30.172%{opacity:1}32.328%{opacity:0}73.922%{opacity:0}76.078%{opacity:1}80.172%{opacity:1}82.328%{opacity:0}100%{opacity:0}}@keyframes k6{0%{opacity:0}17.672%{opacity:0}19.828%{opacity:1}23.922%{opacity:1}26.078%{opacity:0}80.172%{opacity:0}82.328%{opacity:1}86.422%{opacity:1}88.578%{opacity:0}100%{opacity:0}}@keyframes k7{0%{opacity:0}11.422%{opacity:0}13.578%{opacity:1}17.672%{opacity:1}19.828%{opacity:0}86.422%{opacity:0}88.578%{opacity:1}92.672%{opacity:1}94.828%{opacity:0}100%{opacity:0}}@keyframes k8{0%{opacity:0}5.172%{opacity:0}7.328%{opacity:1}11.422%{opacity:1}13.578%{opacity:0}92.672%{opacity:0}94.828%{opacity:1}98.922%{opacity:1}100%{opacity:0}}@keyframes k9{0%{opacity:1}5.172%{opacity:1}7.328%{opacity:0}98.922%{opacity:0}100%{opacity:1}}.a0{animation:k0 4.64s linear 1}.a1{animation:k0 4.64s linear 0.24s 1 backwards}.a2{animation:k1 4.64s linear 1}.a3{animation:k1 4.64s linear 0.24s 1 backwards}.a4{animation:k2 4.64s linear 1}.a5{animation:k2 4.64s linear 0.24s 1 backwards}.a6{animation:k3 4.64s linear 1}.a7{animation:k3 4.64s linear 0.24s 1 backwards}.a8{animation:k4 4.64s linear 1}.a9{animation:k4 4.64s linear 0.24s 1 backwards}.a10{animation:k5 4.64s linear 1}.a11{animation:k5 4.64s linear 0.24s 1 backwards}.a12{animation:k6 4.64s linear 1}.a13{animation:k6 4.64s linear 0.24s 1 backwards}.a14{animation:k7 4.64s linear 1}.a15{animation:k7 4.64s linear 0.24s 1 backwards}.a16{animation:k8 4.64s linear 1}.a17{animation:k8 4.64s linear 0.24s 1 backwards}.a18{animation:k9 4.64s linear 1}.a19{animation:k9 4.64s linear 0.24s 1 backwards}}</style>
+<rect x="0" y="0" width="1200" height="640" fill="#F8FAFD"/>
+<path d="M771 240 L580.5 350 L580.5 130 L771 20Z" fill="#FFFFFF" stroke="#6A7C9A" stroke-width="2"/>
+<path d="M965 240 L1155.5 350 L1155.5 130 L965 20Z" fill="#FFFFFF" stroke="#6A7C9A" stroke-width="2"/>
+<path d="M868 408 L1058.5 518 L868 628 L677.5 518Z" fill="#FFFFFF" stroke="#6A7C9A" stroke-width="2"/>
+<path d="M868 208 L675.7 97M868 208 L1060.3 97M944.2 428 L944.2 562M791.8 340 L791.8 474M944.2 340 L752 229M791.8 428 L599.5 317M944.2 428 L1136.5 317M944.2 252 L1136.5 141" fill="none" stroke="#6A7C9A" stroke-width="1.5" stroke-dasharray="6 6"/>
+<path d="M752 229 L599.5 317 L675.7 97Z" fill="#E3ECF8" stroke="#0369A1" stroke-width="4"/>
+<path d="M984 229 L1136.5 317 L1136.5 141 L984 53Z" fill="#E3ECF8" stroke="#0369A1" stroke-width="4"/>
+<path d="M944.2 562 L933.6 567.4 L921.9 571.9 L909.2 575.5 L895.9 578.1 L882.1 579.7 L868 580.2 L853.9 579.7 L840.1 578.1 L826.8 575.5 L814.1 571.9 L802.4 567.4 L791.8 562 L782.5 555.9 L774.7 549.1 L768.4 541.8 L763.9 534.1 L761.1 526.1 L760.2 518 L761.1 509.9 L763.9 501.9 L768.4 494.2 L774.7 486.9 L782.5 480.1 L791.8 474 L802.4 468.6 L814.1 464.1 L826.8 460.5 L840.1 457.9 L853.9 456.3 L868 455.8 L882.1 456.3 L895.9 457.9 L909.2 460.5 L921.9 464.1 L933.6 468.6 L944.2 474 L953.5 480.1 L961.3 486.9 L967.6 494.2 L972.1 501.9 L974.9 509.9 L975.8 518 L974.9 526.1 L972.1 534.1 L967.6 541.8 L961.3 549.1 L953.5 555.9Z" fill="#E3ECF8" stroke="#0369A1" stroke-width="4"/>
+<path d="M944.2 428 L933.6 433.4 L921.9 437.9 L909.2 441.5 L895.9 444.1 L882.1 445.7 L868 446.2 L853.9 445.7 L840.1 444.1 L826.8 441.5 L814.1 437.9 L802.4 433.4 L791.8 428 L782.5 421.9 L774.7 415.1 L768.4 407.8 L763.9 400.1 L761.1 392.1 L760.2 384 L761.1 375.9 L763.9 367.9 L768.4 360.2 L774.7 352.9 L782.5 346.1 L791.8 340 L802.4 334.6 L814.1 330.1 L826.8 326.5 L840.1 323.9 L853.9 322.3 L868 321.8 L882.1 322.3 L895.9 323.9 L909.2 326.5 L921.9 330.1 L933.6 334.6 L944.2 340 L953.5 346.1 L961.3 352.9 L967.6 360.2 L972.1 367.9 L974.9 375.9 L975.8 384 L974.9 392.1 L972.1 400.1 L967.6 407.8 L961.3 415.1 L953.5 421.9Z" fill="#FFFFFF" stroke="#0B1220" stroke-width="3"/>
+<path d="M791.8 340 L791.8 164 L791.8 340M808.1 332.3 L793.3 164.8 L778.4 349.4M826.8 326.5 L797.6 167.3 L768.4 360.2M847 323 L804.6 171.4 L762.3 371.9M868 321.8 L814.1 176.9 L760.2 384M889 323 L825.7 183.6 L762.3 396.1M909.2 326.5 L838.8 191.2 L768.4 407.8M927.9 332.3 L853.1 199.4 L778.4 418.6M944.2 340 L868 208 L791.8 428M957.6 349.4 L882.9 216.6 L808.1 435.7M967.6 360.2 L897.2 224.8 L826.8 441.5M973.7 371.9 L910.3 232.4 L847 445M975.8 384 L921.9 239.1 L868 446.2M973.7 396.1 L931.4 244.6 L889 445M967.6 407.8 L938.4 248.7 L909.2 441.5M957.6 418.6 L942.7 251.2 L927.9 435.7M944.2 428 L944.2 252 L944.2 428" fill="none" stroke="#0B1220" stroke-width="1.8"/>
+<path d="M791.8 340 L791.8 164 L791.8 340" fill="none" stroke="#B45309" stroke-width="5" opacity="0" class="a0"/>
+<path d="M791.8 474 L791.8 474M984 229 L984 53M675.7 273 L675.7 97 L675.7 273" fill="none" stroke="#B45309" stroke-width="5" opacity="0" class="a1"/>
+<path d="M808.1 332.3 L793.3 164.8 L778.4 349.4" fill="none" stroke="#B45309" stroke-width="5" opacity="0" class="a0"/>
+<path d="M808.1 466.3 L778.4 483.4M985.5 229.8 L985.5 53.8M690.6 264.4 L675.7 97 L660.9 281.6" fill="none" stroke="#B45309" stroke-width="5" opacity="0" class="a1"/>
+<path d="M826.8 326.5 L797.6 167.3 L768.4 360.2" fill="none" stroke="#B45309" stroke-width="5" opacity="0" class="a0"/>
+<path d="M826.8 460.5 L768.4 494.2M989.8 232.3 L989.8 56.3M704.9 256.2 L675.7 97 L646.6 289.8" fill="none" stroke="#B45309" stroke-width="5" opacity="0" class="a1"/>
+<path d="M847 323 L804.6 171.4 L762.3 371.9" fill="none" stroke="#B45309" stroke-width="5" opacity="0" class="a0"/>
+<path d="M847 457 L762.3 505.9M996.9 236.4 L996.9 60.4M718.1 248.6 L675.7 97 L633.4 297.4" fill="none" stroke="#B45309" stroke-width="5" opacity="0" class="a1"/>
+<path d="M868 321.8 L814.1 176.9 L760.2 384" fill="none" stroke="#B45309" stroke-width="5" opacity="0" class="a2"/>
+<path d="M868 455.8 L760.2 518M1006.4 241.9 L1006.4 65.9M729.6 241.9 L675.7 97 L621.9 304.1" fill="none" stroke="#B45309" stroke-width="5" opacity="0" class="a3"/>
+<path d="M889 323 L825.7 183.6 L762.3 396.1" fill="none" stroke="#B45309" stroke-width="5" opacity="0" class="a4"/>
+<path d="M889 457 L762.3 530.1M1017.9 248.6 L1017.9 72.6M739.1 236.4 L675.7 97 L612.4 309.6" fill="none" stroke="#B45309" stroke-width="5" opacity="0" class="a5"/>
+<path d="M909.2 326.5 L838.8 191.2 L768.4 407.8" fill="none" stroke="#B45309" stroke-width="5" opacity="0" class="a6"/>
+<path d="M909.2 460.5 L768.4 541.8M1031.1 256.2 L1031.1 80.2M746.2 232.3 L675.7 97 L605.3 313.7" fill="none" stroke="#B45309" stroke-width="5" opacity="0" class="a7"/>
+<path d="M927.9 332.3 L853.1 199.4 L778.4 418.6" fill="none" stroke="#B45309" stroke-width="5" opacity="0" class="a8"/>
+<path d="M927.9 466.3 L778.4 552.6M1045.4 264.4 L1045.4 88.4M750.5 229.8 L675.7 97 L601 316.2" fill="none" stroke="#B45309" stroke-width="5" opacity="0" class="a9"/>
+<path d="M944.2 340 L868 208 L791.8 428" fill="none" stroke="#B45309" stroke-width="5" opacity="0" class="a10"/>
+<path d="M944.2 474 L791.8 562M1060.3 273 L1060.3 97M752 229 L675.7 97 L599.5 317" fill="none" stroke="#B45309" stroke-width="5" opacity="0" class="a11"/>
+<path d="M957.6 349.4 L882.9 216.6 L808.1 435.7" fill="none" stroke="#B45309" stroke-width="5" opacity="0" class="a12"/>
+<path d="M957.6 483.4 L808.1 569.7M1075.1 281.6 L1075.1 105.6M750.5 229.8 L675.7 97 L601 316.2" fill="none" stroke="#B45309" stroke-width="5" opacity="0" class="a13"/>
+<path d="M967.6 360.2 L897.2 224.8 L826.8 441.5" fill="none" stroke="#B45309" stroke-width="5" opacity="0" class="a14"/>
+<path d="M967.6 494.2 L826.8 575.5M1089.4 289.8 L1089.4 113.8M746.2 232.3 L675.7 97 L605.3 313.7" fill="none" stroke="#B45309" stroke-width="5" opacity="0" class="a15"/>
+<path d="M973.7 371.9 L910.3 232.4 L847 445" fill="none" stroke="#B45309" stroke-width="5" opacity="0" class="a16"/>
+<path d="M973.7 505.9 L847 579M1102.6 297.4 L1102.6 121.4M739.1 236.4 L675.7 97 L612.4 309.6" fill="none" stroke="#B45309" stroke-width="5" opacity="0" class="a17"/>
+<path d="M975.8 384 L921.9 239.1 L868 446.2" fill="none" stroke="#B45309" stroke-width="5" opacity="1" class="a18"/>
+<path d="M975.8 518 L868 580.2M1114.1 304.1 L1114.1 128.1M729.6 241.9 L675.7 97 L621.9 304.1" fill="none" stroke="#B45309" stroke-width="5" opacity="1" class="a19"/>
+<path d="M973.7 396.1 L931.4 244.6 L889 445" fill="none" stroke="#B45309" stroke-width="5" opacity="0" class="a0"/>
+<path d="M973.7 530.1 L889 579M1123.6 309.6 L1123.6 133.6M718.1 248.6 L675.7 97 L633.4 297.4" fill="none" stroke="#B45309" stroke-width="5" opacity="0" class="a1"/>
+<path d="M967.6 407.8 L938.4 248.7 L909.2 441.5" fill="none" stroke="#B45309" stroke-width="5" opacity="0" class="a0"/>
+<path d="M967.6 541.8 L909.2 575.5M1130.7 313.7 L1130.7 137.7M704.9 256.2 L675.7 97 L646.6 289.8" fill="none" stroke="#B45309" stroke-width="5" opacity="0" class="a1"/>
+<path d="M957.6 418.6 L942.7 251.2 L927.9 435.7" fill="none" stroke="#B45309" stroke-width="5" opacity="0" class="a0"/>
+<path d="M957.6 552.6 L927.9 569.7M1135 316.2 L1135 140.2M690.6 264.4 L675.7 97 L660.9 281.6" fill="none" stroke="#B45309" stroke-width="5" opacity="0" class="a1"/>
+<path d="M944.2 428 L944.2 252 L944.2 428" fill="none" stroke="#B45309" stroke-width="5" opacity="0" class="a0"/>
+<path d="M944.2 562 L944.2 562M1136.5 317 L1136.5 141M675.7 273 L675.7 97 L675.7 273" fill="none" stroke="#B45309" stroke-width="5" opacity="0" class="a1"/>
+<path d="M791.8 164 L944.2 252" fill="none" stroke="#0B1220" stroke-width="7"/>
+<text x="582" y="386" font-size="30" fill="#0369A1" font-weight="700">A</text>
+<text x="1154" y="386" font-size="30" fill="#0369A1" text-anchor="end" font-weight="700">B</text>
+<text x="667" y="528" font-size="30" fill="#0369A1" text-anchor="end" font-weight="700">C</text>
+<path d="M48 353.0 V359.0M57 350.0 V362.0M66 346.3 V365.7M75 342.8 V369.2M84 340.4 V371.6M93 339.7 V372.3M102 341.2 V370.8M111 344.8 V367.2M120 350.1 V361.9M129 349.9 V362.1M138 344.0 V368.0M147 339.4 V372.6M156 336.8 V375.2M165 336.6 V375.4M174 338.8 V373.2M183 342.9 V369.1M192 348.0 V364.0M201 352.9 V359.1M210 348.7 V363.3M219 346.0 V366.0M228 345.1 V366.9M237 345.9 V366.1M246 347.8 V364.2M255 350.2 V361.8M264 352.1 V359.9M273 353.0 V359.0M282 352.6 V359.4M291 350.9 V361.1M300 348.5 V363.5M309 345.9 V366.1M318 344.0 V368.0M327 343.6 V368.4M336 345.1 V366.9M345 348.4 V363.6M354 352.8 V359.2M363 347.3 V364.7M372 342.1 V369.9M381 338.1 V373.9M390 336.2 V375.8M399 336.7 V375.3M408 339.7 V372.3M417 344.5 V367.5M426 350.3 V361.7M435 349.9 V362.1M444 345.0 V367.0M453 342.0 V370.0M462 340.9 V371.1M471 341.9 V370.1M480 344.5 V367.5M489 347.7 V364.3M498 350.8 V361.2M507 352.9 V359.1M516 351.9 V360.1M525 352.4 V359.6M534 352.1 V359.9M543 350.2 V361.8" fill="none" stroke="#B45309" stroke-width="3"/>
+<text x="48" y="104" font-size="62" fill="#0B1220" font-weight="700">Одна задача,</text>
+<text x="48" y="178" font-size="62" fill="#0B1220" font-weight="700">увиденная</text>
+<text x="48" y="252" font-size="62" fill="#0B1220" font-weight="700">трижды</text>
+<circle cx="70" cy="416" r="22" fill="none" stroke="#0369A1" stroke-width="3"/>
+<text x="70" y="425" font-size="24" fill="#0369A1" text-anchor="middle" font-weight="700">A</text>
+<text x="110" y="413" font-size="24" fill="#0B1220" font-weight="700">Внешняя телефония</text>
+<text x="110" y="441" font-size="22" fill="#45556F">кто на линии</text>
+<circle cx="70" cy="482" r="22" fill="none" stroke="#0369A1" stroke-width="3"/>
+<text x="70" y="491" font-size="24" fill="#0369A1" text-anchor="middle" font-weight="700">B</text>
+<text x="110" y="479" font-size="24" fill="#0B1220" font-weight="700">Ring-all маршрутизация</text>
+<text x="110" y="507" font-size="22" fill="#45556F">кто ответил первым</text>
+<circle cx="70" cy="548" r="22" fill="none" stroke="#0369A1" stroke-width="3"/>
+<text x="70" y="557" font-size="24" fill="#0369A1" text-anchor="middle" font-weight="700">C</text>
+<text x="110" y="545" font-size="24" fill="#0B1220" font-weight="700">Голосовой ИИ</text>
+<text x="110" y="573" font-size="22" fill="#45556F">что сказал звонящий</text>
+</svg>

@@ -9,6 +9,7 @@
 ### Added
 - Case: Cloud Telephony Platform (external-PBX integration, ring-all routing, voice AI).
 - Separate English and Russian pages, a banner for light and dark themes and for phones.
+- Animated drawings (`tools/build_visuals.py`): a new banner, and a hero and a diagram for each case, with figure descriptions.
 - `metadata.yaml` as the source of truth; `llms.txt`, `CITATION.cff`, `data/portfolio.jsonld`, `.asrp/project.yaml`.
 - Licences and `NOTICE`; knowledge corner under the ASRP knowledge standard 1.2; checks and tests.
 
