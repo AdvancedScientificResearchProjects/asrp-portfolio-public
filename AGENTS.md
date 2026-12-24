@@ -12,13 +12,15 @@ Entry point for any agent or person who opens this repository: the public engine
 
 1. Catalog data: edit `metadata.yaml`. Generated files (`README*`, `projects/README*`, `llms.txt`, `CITATION.cff`,
    `data/portfolio.jsonld`, `guide/assets/`) are never edited by hand.
+   Drawings: edit `tools/build_visuals.py`. In a case page the text between `<!-- visual: name -->` and `<!-- /visual -->` is
+   generated too; a new case needs a hero and a diagram there.
 2. Case text: edit `projects/<slug>/README.md` and `README.ru.md` together, rebuild the PDFs, and update the quotes in `knowledge/`.
 3. Run:
 
 ```bash
 pip install -r tools/requirements.txt
 python3 tools/build_pages.py
-python3 tools/build_pdf.py        # only after a case text changed; needs Google Chrome and MERMAID_JS, see the file
+python3 tools/build_pdf.py        # after a case text or its light drawing changed; needs Google Chrome and MERMAID_JS, see the file
 python3 -m unittest discover -s tests
 ```
 

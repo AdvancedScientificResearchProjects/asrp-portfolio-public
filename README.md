@@ -17,6 +17,24 @@
 
 ## Cases
 
+<a href="projects/ai-agent-platform/README.md">
+<picture>
+<source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="guide/assets/ai-agent-platform-hero-mobile-light.en.svg">
+<source media="(max-width: 600px)" srcset="guide/assets/ai-agent-platform-hero-mobile-dark.en.svg">
+<source media="(prefers-color-scheme: light)" srcset="guide/assets/ai-agent-platform-hero-light.en.svg">
+<img src="guide/assets/ai-agent-platform-hero-dark.en.svg" width="100%" alt="Exploded drawing of an AI agent: a plain-text brief above four plates, purpose, instructions, tools and knowledge, resting on a solid contract">
+</picture>
+</a>
+
+<a href="projects/cloud-telephony-platform/README.md">
+<picture>
+<source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="guide/assets/cloud-telephony-platform-hero-mobile-light.en.svg">
+<source media="(max-width: 600px)" srcset="guide/assets/cloud-telephony-platform-hero-mobile-dark.en.svg">
+<source media="(prefers-color-scheme: light)" srcset="guide/assets/cloud-telephony-platform-hero-light.en.svg">
+<img src="guide/assets/cloud-telephony-platform-hero-dark.en.svg" width="100%" alt="One solid seen in three projections, a triangle, a square and a circle: external phone system, ring-all routing and voice AI are three views of one problem">
+</picture>
+</a>
+
 | Project | ASRP's role | Years | Status | Disclosure | PDF |
 |---|---|---|---|---|---|
 | **[Multi-Tenant AI-Agent Platform](projects/ai-agent-platform/README.md)**<br>A platform where an operator describes an agent in prose and deploys it across several customer-facing channels. | Core engineering of the multi-tenant backend, agent-deployment layer, email pipeline, observability and agent contract | since 2025 | in production (as of 2026-08-20) | anonymized | [EN](projects/ai-agent-platform/pdfs/ai-agent-platform-en.pdf) · [RU](projects/ai-agent-platform/pdfs/ai-agent-platform-ru.pdf) |

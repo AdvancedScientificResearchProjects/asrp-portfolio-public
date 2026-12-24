@@ -1,20 +1,65 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 500" width="600" height="500" role="img" aria-labelledby="t" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, Segoe UI, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" width="600" height="720" role="img" aria-labelledby="t" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, Segoe UI, sans-serif">
 <title id="t">Инженерное портфолио ASRP: в каждом кейсе задача, решение и роль ASRP; клиенты не названы</title>
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B1220"/><stop offset="1" stop-color="#0F1A2E"/></linearGradient></defs>
-<rect x="1" y="1" width="598" height="498" rx="18" fill="url(#g)" stroke="#2A3B5E"/>
-<text x="32" y="56" font-size="20" fill="#38BDF8" font-weight="700">ASRP</text>
-<text x="32" y="108" font-size="42" fill="#E8EEF8" font-weight="700">Инженерное портфолио</text>
-<text x="32" y="150" font-size="22" fill="#A5B4CE">Проекты, реализованные ASRP,</text>
-<text x="32" y="180" font-size="22" fill="#A5B4CE">без имён клиентов</text>
-<rect x="32" y="214" width="536" height="72" rx="12" fill="#121E34" stroke="#38BDF8" stroke-width="1.5"/>
-<text x="48" y="246" font-size="24" fill="#38BDF8" font-weight="700">Задача</text>
-<text x="48" y="272" font-size="19" fill="#A5B4CE">чего не хватало</text>
-<path d="M60 286 v16" stroke="#A5B4CE" stroke-width="2"/>
-<rect x="32" y="302" width="536" height="72" rx="12" fill="#121E34" stroke="#818CF8" stroke-width="1.5"/>
-<text x="48" y="334" font-size="24" fill="#818CF8" font-weight="700">Решение</text>
-<text x="48" y="360" font-size="19" fill="#A5B4CE">что построено</text>
-<path d="M60 374 v16" stroke="#A5B4CE" stroke-width="2"/>
-<rect x="32" y="390" width="536" height="72" rx="12" fill="#121E34" stroke="#FBBF24" stroke-width="1.5"/>
-<text x="48" y="422" font-size="24" fill="#FBBF24" font-weight="700">Роль</text>
-<text x="48" y="448" font-size="19" fill="#A5B4CE">что сделала ASRP</text>
+<style>@media (prefers-reduced-motion:no-preference){@keyframes k0{0%{opacity:1;stroke-dashoffset:0}7.14%{opacity:1;stroke-dashoffset:0}20.71%{opacity:1;stroke-dashoffset:-1000}21.79%{opacity:0}22.14%{stroke-dashoffset:-1000}22.21%{stroke-dashoffset:0}95.71%{opacity:0}100%{opacity:1;stroke-dashoffset:0}}@keyframes k1{0%{opacity:0;stroke-dashoffset:0}20.36%{opacity:0}20.71%{opacity:1;stroke-dashoffset:0}32.86%{opacity:1;stroke-dashoffset:-1000}33.93%{opacity:0}34.29%{stroke-dashoffset:-1000}34.36%{stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:0}}@keyframes k2{0%{opacity:0;stroke-dashoffset:0}32.5%{opacity:0}32.86%{opacity:1;stroke-dashoffset:0}44.29%{opacity:1;stroke-dashoffset:-1000}45.36%{opacity:0}45.71%{stroke-dashoffset:-1000}45.79%{stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:0}}@keyframes k3{0%{opacity:0;stroke-dashoffset:0}43.93%{opacity:0}44.29%{opacity:1;stroke-dashoffset:0}47.14%{opacity:1;stroke-dashoffset:-1000}48.21%{opacity:0}48.57%{stroke-dashoffset:-1000}48.64%{stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:0}}@keyframes k4{0%{opacity:0;stroke-dashoffset:0}46.79%{opacity:0}47.14%{opacity:1;stroke-dashoffset:0}55.71%{opacity:1;stroke-dashoffset:-1000}56.79%{opacity:0}57.14%{stroke-dashoffset:-1000}57.21%{stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:0}}@keyframes k5{0%{opacity:0}57.14%{opacity:0}58.57%{opacity:1}60%{opacity:1}61.43%{opacity:0}100%{opacity:0}}@keyframes k6{0%{opacity:0}62.86%{opacity:0}64.29%{opacity:1}65.71%{opacity:1}67.14%{opacity:0}100%{opacity:0}}@keyframes k7{0%{opacity:0}68.57%{opacity:0}70%{opacity:1}71.43%{opacity:1}72.86%{opacity:0}100%{opacity:0}}@keyframes k8{0%{opacity:0;stroke-dashoffset:0}55.36%{opacity:0}55.71%{opacity:1;stroke-dashoffset:0}60%{opacity:1;stroke-dashoffset:-1000}61.07%{opacity:0}61.43%{stroke-dashoffset:-1000}61.5%{stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:0}}.a0{animation:k0 14s linear 4}.a1{animation:k1 14s linear 4}.a2{animation:k2 14s linear 4}.a3{animation:k3 14s linear 4}.a4{animation:k4 14s linear 4}.a5{animation:k5 14s cubic-bezier(.45,0,.25,1) 4}.a6{animation:k6 14s cubic-bezier(.45,0,.25,1) 4}.a7{animation:k7 14s cubic-bezier(.45,0,.25,1) 4}.a8{animation:k8 14s linear 4}}</style>
+<rect x="0" y="0" width="600" height="720" fill="#0B1220"/>
+<g transform="translate(-4 0) scale(.75)">
+<path d="M30 48 H770" fill="none" stroke="#1B2944" stroke-width="2"/>
+<path d="M30 74 H770" fill="none" stroke="#1B2944" stroke-width="2"/>
+<path d="M30 158 H770" fill="none" stroke="#1B2944" stroke-width="2"/>
+<path d="M30 242 H770" fill="none" stroke="#1B2944" stroke-width="2"/>
+<path d="M30 268 H770" fill="none" stroke="#1B2944" stroke-width="2"/>
+<circle cx="130" cy="130" r="70" fill="none" stroke="#1B2944" stroke-width="2"/>
+<circle cx="320" cy="200" r="70" fill="none" stroke="#1B2944" stroke-width="2"/>
+<circle cx="296" cy="116" r="70" fill="none" stroke="#1B2944" stroke-width="2"/>
+<circle cx="500" cy="116" r="70" fill="none" stroke="#1B2944" stroke-width="2"/>
+<circle cx="688" cy="116" r="70" fill="none" stroke="#1B2944" stroke-width="2"/>
+<path d="M74 268 V130 A56 56 0 0 1 186 130 V268" fill="none" stroke="#E8EEF8" stroke-width="52"/>
+<path d="M74 186 H186" fill="none" stroke="#E8EEF8" stroke-width="52"/>
+<path d="M254 242 H320 A42 42 0 0 0 320 158 H296 A42 42 0 0 1 296 74 H362" fill="none" stroke="#E8EEF8" stroke-width="52"/>
+<path d="M430 268 V74 H500 A42 42 0 0 1 500 158 H430" fill="none" stroke="#E8EEF8" stroke-width="52"/>
+<path d="M482 158 L548 257" fill="none" stroke="#E8EEF8" stroke-width="52"/>
+<path d="M618 268 V74 H688 A42 42 0 0 1 688 158 H618" fill="none" stroke="#E8EEF8" stroke-width="52"/>
+<path d="M74 268 V130 A56 56 0 0 1 186 130 V268" fill="none" stroke="#0B1220" stroke-width="12"/>
+<path d="M74 186 H186" fill="none" stroke="#0B1220" stroke-width="12"/>
+<path d="M254 242 H320 A42 42 0 0 0 320 158 H296 A42 42 0 0 1 296 74 H362" fill="none" stroke="#0B1220" stroke-width="12"/>
+<path d="M430 268 V74 H500 A42 42 0 0 1 500 158 H430" fill="none" stroke="#0B1220" stroke-width="12"/>
+<path d="M482 158 L548 257" fill="none" stroke="#0B1220" stroke-width="12"/>
+<path d="M618 268 V74 H688 A42 42 0 0 1 688 158 H618" fill="none" stroke="#0B1220" stroke-width="12"/>
+<path d="M74 268 V130 A56 56 0 0 1 186 130 V268" fill="none" stroke="#38BDF8" stroke-width="2.5"/>
+<path d="M74 186 H186" fill="none" stroke="#38BDF8" stroke-width="2.5"/>
+<path d="M254 242 H320 A42 42 0 0 0 320 158 H296 A42 42 0 0 1 296 74 H362" fill="none" stroke="#38BDF8" stroke-width="2.5"/>
+<path d="M430 268 V74 H500 A42 42 0 0 1 500 158 H430" fill="none" stroke="#38BDF8" stroke-width="2.5"/>
+<path d="M482 158 L548 257" fill="none" stroke="#38BDF8" stroke-width="2.5"/>
+<path d="M618 268 V74 H688 A42 42 0 0 1 688 158 H618" fill="none" stroke="#38BDF8" stroke-width="2.5"/>
+<path d="M74 268 V130 A56 56 0 0 1 186 130 V268" fill="none" stroke="#FBBF24" stroke-width="22" pathLength="1000" stroke-linecap="round" stroke-dasharray=".01 1100" stroke-dashoffset="0" opacity="1" class="a0"/>
+<path d="M254 242 H320 A42 42 0 0 0 320 158 H296 A42 42 0 0 1 296 74 H362" fill="none" stroke="#FBBF24" stroke-width="22" pathLength="1000" stroke-linecap="round" stroke-dasharray=".01 1100" stroke-dashoffset="0" opacity="0" class="a1"/>
+<path d="M430 268 V74 H500 A42 42 0 0 1 500 158 H430" fill="none" stroke="#FBBF24" stroke-width="22" pathLength="1000" stroke-linecap="round" stroke-dasharray=".01 1100" stroke-dashoffset="0" opacity="0" class="a2"/>
+<path d="M482 158 L548 257" fill="none" stroke="#FBBF24" stroke-width="22" pathLength="1000" stroke-linecap="round" stroke-dasharray=".01 1100" stroke-dashoffset="0" opacity="0" class="a3"/>
+<path d="M618 268 V74 H688 A42 42 0 0 1 730 116" fill="none" stroke="#FBBF24" stroke-width="22" pathLength="1000" stroke-linecap="round" stroke-dasharray=".01 1100" stroke-dashoffset="0" opacity="0" class="a4"/>
+</g>
+<text x="32" y="284" font-size="38" fill="#E8EEF8" font-weight="700">Инженерное портфолио</text>
+<text x="32" y="330" font-size="22" fill="#A5B4CE">Проекты, реализованные ASRP.</text>
+<path d="M543.5 87 H584 V398 H568" fill="none" stroke="#FBBF24" stroke-width="3"/>
+<path d="M580 392 L568 398 L580 404" fill="none" stroke="#FBBF24" stroke-width="3"/>
+<clipPath id="c"><rect x="398" y="608" width="170" height="84"/></clipPath>
+<path d="M308 692 l84 -84 M322 692 l84 -84 M336 692 l84 -84 M350 692 l84 -84 M364 692 l84 -84 M378 692 l84 -84 M392 692 l84 -84 M406 692 l84 -84 M420 692 l84 -84 M434 692 l84 -84 M448 692 l84 -84 M462 692 l84 -84 M476 692 l84 -84 M490 692 l84 -84 M504 692 l84 -84 M518 692 l84 -84 M532 692 l84 -84 M546 692 l84 -84 M560 692 l84 -84 M574 692 l84 -84" fill="none" stroke="#6B7FA6" stroke-width="3" clip-path="url(#c)"/>
+<rect x="32" y="356" width="8" height="84" fill="#38BDF8"/>
+<rect x="40" y="356" width="6" height="84" fill="#38BDF8" opacity="0" class="a5"/>
+<text x="56" y="390" font-size="22" fill="#A5B4CE" font-weight="700">ЗАДАЧА</text>
+<text x="56" y="423" font-size="26" fill="#E8EEF8" font-weight="700">чего не хватало</text>
+<rect x="32" y="440" width="8" height="84" fill="#38BDF8"/>
+<rect x="40" y="440" width="6" height="84" fill="#38BDF8" opacity="0" class="a6"/>
+<text x="56" y="474" font-size="22" fill="#A5B4CE" font-weight="700">РЕШЕНИЕ</text>
+<text x="56" y="507" font-size="26" fill="#E8EEF8" font-weight="700">что построено</text>
+<path d="M32 440 H568" fill="none" stroke="#E8EEF8" stroke-width="2"/>
+<rect x="32" y="524" width="8" height="84" fill="#38BDF8"/>
+<rect x="40" y="524" width="6" height="84" fill="#38BDF8" opacity="0" class="a7"/>
+<text x="56" y="558" font-size="22" fill="#A5B4CE" font-weight="700">РОЛЬ</text>
+<text x="56" y="591" font-size="26" fill="#E8EEF8" font-weight="700">что сделала ASRP</text>
+<path d="M32 524 H568" fill="none" stroke="#E8EEF8" stroke-width="2"/>
+<text x="56" y="642" font-size="22" fill="#A5B4CE" font-weight="700">КЛИЕНТ</text>
+<text x="56" y="675" font-size="26" fill="#E8EEF8" font-weight="700">не назван</text>
+<path d="M32 608 H568" fill="none" stroke="#E8EEF8" stroke-width="2"/>
+<rect x="32" y="356" width="536" height="336" fill="none" stroke="#E8EEF8" stroke-width="4"/>
+<path d="M543.5 87 H584 V398 H568" fill="none" stroke="#FBBF24" stroke-width="16" pathLength="1000" stroke-linecap="round" stroke-dasharray=".01 1100" stroke-dashoffset="0" opacity="0" class="a8"/>
 </svg>

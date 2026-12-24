@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1100" width="600" height="1100" role="img" aria-labelledby="t" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, Segoe UI, sans-serif">
+<title id="t">Схема: звонок проходит меню; голосовой ИИ, подключённый в одной точке, сообщает результат, а решает backend. Звонок идёт всем свободным, блокировка соединяет первого ответившего, более поздний ответ завершается; без ответа резервный маршрут срабатывает один раз</title>
+<style>@media (prefers-reduced-motion:no-preference){@keyframes k0{0%{opacity:1;stroke-dashoffset:0}12.5%{opacity:1}16.19%{opacity:0}16.25%{opacity:0;opacity:1;stroke-dashoffset:0;stroke-dashoffset:1000}16.31%{stroke-dashoffset:1000}28.75%{stroke-dashoffset:0}100%{opacity:1;stroke-dashoffset:0}}@keyframes k1{0%{opacity:1;stroke-dashoffset:0}12.5%{opacity:1}16.25%{opacity:0;stroke-dashoffset:0}16.31%{stroke-dashoffset:1000}51.19%{opacity:0}51.25%{opacity:1;stroke-dashoffset:1000}53.12%{stroke-dashoffset:0}100%{opacity:1;stroke-dashoffset:0}}@keyframes k2{0%{opacity:1;stroke-dashoffset:0}12.5%{opacity:1}16.25%{opacity:0;stroke-dashoffset:0}16.31%{stroke-dashoffset:1000}54.94%{opacity:0}55%{opacity:1;stroke-dashoffset:1000}60%{stroke-dashoffset:0}100%{opacity:1;stroke-dashoffset:0}}@keyframes k3{0%{opacity:1;stroke-dashoffset:0}12.5%{opacity:1}16.25%{opacity:0;stroke-dashoffset:0}16.31%{stroke-dashoffset:1000}79.31%{opacity:0}79.38%{opacity:1;stroke-dashoffset:1000}83.12%{stroke-dashoffset:0}100%{opacity:1;stroke-dashoffset:0}}@keyframes k4{0%{opacity:1;stroke-dashoffset:0}12.5%{opacity:1}16.25%{opacity:0;stroke-dashoffset:0}16.31%{stroke-dashoffset:1000}52.44%{opacity:0}52.5%{opacity:1;stroke-dashoffset:1000}55%{stroke-dashoffset:0}100%{opacity:1;stroke-dashoffset:0}}@keyframes k5{0%{transform:translateY(0px)}12.5%{transform:translateY(0px)}16.25%{transform:translateY(-12px)}77.5%{transform:translateY(-12px)}79.38%{transform:translateY(0px)}100%{transform:translateY(0px)}}@keyframes k6{0%{opacity:0}60%{opacity:0}60.62%{opacity:1}63.12%{opacity:1}65.62%{opacity:0}66.25%{opacity:0}66.88%{opacity:1}69.38%{opacity:1}71.88%{opacity:0}100%{opacity:0}}@keyframes k7{0%{opacity:1}12.5%{opacity:1}16.25%{opacity:0}80.62%{opacity:0}83.12%{opacity:1}100%{opacity:1}}@keyframes k8{0%{opacity:1}12.5%{opacity:1}16.25%{opacity:0}83.75%{opacity:0}86.25%{opacity:1}100%{opacity:1}}@keyframes k9{0%{opacity:1}12.5%{opacity:1}16.25%{opacity:0}81.25%{opacity:0}83.75%{opacity:1}100%{opacity:1}}@keyframes k10{0%{opacity:0;stroke-dashoffset:0}28.44%{opacity:0}28.75%{opacity:1;stroke-dashoffset:0}35%{opacity:1;stroke-dashoffset:-1000}35.94%{opacity:0}36.25%{stroke-dashoffset:-1000}36.31%{stroke-dashoffset:0}36.56%{opacity:0}36.88%{opacity:1;stroke-dashoffset:0}43.12%{opacity:1;stroke-dashoffset:-1000}44.06%{opacity:0}44.38%{stroke-dashoffset:-1000}44.44%{stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:0}}@keyframes k11{0%{opacity:0;stroke-dashoffset:0}31.56%{opacity:0}31.87%{opacity:1;stroke-dashoffset:0}38.12%{opacity:1;stroke-dashoffset:-1000}39.06%{opacity:0;opacity:0}39.38%{opacity:1;stroke-dashoffset:-1000;stroke-dashoffset:0}39.44%{stroke-dashoffset:0}44.38%{opacity:1;stroke-dashoffset:-1000}45.31%{opacity:0}45.62%{stroke-dashoffset:-1000}45.69%{stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:0}}@keyframes k12{0%{opacity:0;stroke-dashoffset:0}44.69%{opacity:0}45%{opacity:1;stroke-dashoffset:0}51.25%{opacity:1;stroke-dashoffset:-1000}52.19%{opacity:0}52.5%{stroke-dashoffset:-1000}52.56%{stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:0}}@keyframes k13{0%{opacity:0;stroke-dashoffset:0}72.19%{opacity:0}72.5%{opacity:1;stroke-dashoffset:0}77.5%{opacity:1;stroke-dashoffset:-1000}78.44%{opacity:0}78.75%{stroke-dashoffset:-1000}78.81%{stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:0}}@keyframes k14{0%{opacity:0;stroke-dashoffset:0}73.44%{opacity:0}73.75%{opacity:1;stroke-dashoffset:0}80.62%{opacity:1;stroke-dashoffset:-1000}81.56%{opacity:0}81.88%{stroke-dashoffset:-1000}81.94%{stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:0}}.a0{animation:k0 16s linear 4}.a1{animation:k1 16s linear 4}.a2{animation:k2 16s linear 4}.a3{animation:k3 16s linear 4}.a4{animation:k4 16s linear 4}.a5{animation:k5 16s cubic-bezier(.45,0,.25,1) 4}.a6{animation:k6 16s linear 4}.a7{animation:k7 16s cubic-bezier(.45,0,.25,1) 4}.a8{animation:k8 16s cubic-bezier(.45,0,.25,1) 4}.a9{animation:k9 16s cubic-bezier(.45,0,.25,1) 4}.a10{animation:k10 16s linear 4}.a11{animation:k11 16s linear 4}.a12{animation:k12 16s linear 4}.a13{animation:k13 16s linear 4}.a14{animation:k14 16s linear 4}}</style>
+<rect x="0" y="0" width="600" height="1100" fill="#0B1220"/>
+<path d="M150 100 V350 M150 350 V480 M150 600 V700 H266" fill="none" stroke="#6B7FA6" stroke-width="3"/>
+<path d="M300 734 L80 780 V840 M300 734 L226 780 V840 M300 734 L372 780 V840 M300 734 L520 780 V840" fill="none" stroke="#6B7FA6" stroke-width="3" stroke-dasharray="8 8"/>
+<path d="M234 532 L222 540 L234 548" fill="none" stroke="#38BDF8" stroke-width="3"/>
+<path d="M32 1066 H92" fill="none" stroke="#6B7FA6" stroke-width="3" stroke-dasharray="8 8"/>
+<path d="M150 100 V350" fill="none" stroke="#FBBF24" stroke-width="10" pathLength="1000" stroke-dasharray="1000 1000" stroke-dashoffset="0" class="a0"/>
+<path d="M150 350 V480" fill="none" stroke="#FBBF24" stroke-width="10" pathLength="1000" stroke-dasharray="1000 1000" stroke-dashoffset="0" class="a1"/>
+<path d="M150 600 V700 H266" fill="none" stroke="#FBBF24" stroke-width="10" pathLength="1000" stroke-dasharray="1000 1000" stroke-dashoffset="0" class="a2"/>
+<path d="M300 734 L226 780 V840" fill="none" stroke="#FBBF24" stroke-width="10" pathLength="1000" stroke-dasharray="1000 1000" stroke-dashoffset="0" class="a3"/>
+<path d="M164 344 H330" fill="none" stroke="#38BDF8" stroke-width="3"/>
+<path d="M330 356 H164" fill="none" stroke="#38BDF8" stroke-width="3"/>
+<path d="M405 408 V540 H222" fill="none" stroke="#38BDF8" stroke-width="3" stroke-dasharray="4 7"/>
+<rect x="90" y="480" width="120" height="120" fill="#121E34" stroke="#E8EEF8" stroke-width="6"/>
+<path d="M150 480 V540 M150 540 L124 574 M150 540 L176 574" fill="none" stroke="#E8EEF8" stroke-width="5"/>
+<path d="M150 480 V540 L176 574" fill="none" stroke="#FBBF24" stroke-width="8" pathLength="1000" stroke-dasharray="1000 1000" stroke-dashoffset="0" class="a4"/>
+<circle cx="150" cy="84" r="44" fill="#0B1220" stroke="#E8EEF8" stroke-width="4"/>
+<path d="M130 91 C130 65 170 65 170 91" fill="none" stroke="#E8EEF8" stroke-width="7"/>
+<path d="M124 87 h14 v11 h-14Z M162 87 h14 v11 h-14Z" fill="#E8EEF8"/>
+<rect x="116" y="176" width="68" height="68" fill="#0B1220" stroke="#E8EEF8" stroke-width="4"/>
+<circle cx="134" cy="194" r="4.5" fill="#E8EEF8"/>
+<circle cx="150" cy="194" r="4.5" fill="#E8EEF8"/>
+<circle cx="166" cy="194" r="4.5" fill="#E8EEF8"/>
+<circle cx="134" cy="210" r="4.5" fill="#E8EEF8"/>
+<circle cx="150" cy="210" r="4.5" fill="#E8EEF8"/>
+<circle cx="166" cy="210" r="4.5" fill="#E8EEF8"/>
+<circle cx="134" cy="226" r="4.5" fill="#E8EEF8"/>
+<circle cx="150" cy="226" r="4.5" fill="#E8EEF8"/>
+<circle cx="166" cy="226" r="4.5" fill="#E8EEF8"/>
+<circle cx="150" cy="350" r="13" fill="#0B1220" stroke="#E8EEF8" stroke-width="4"/>
+<rect x="330" y="292" width="150" height="116" fill="#121E34" stroke="#38BDF8" stroke-width="4"/>
+<path d="M355 333 V367M365 323 V377M375 323 V377M385 333 V367M395 341 V359M405 327 V373M415 322 V378M425 327 V373M435 340 V360M445 333 V367M455 323 V377" fill="none" stroke="#38BDF8" stroke-width="4"/>
+<path d="M280 690 V658 a20 20 0 0 1 40 0 V680" fill="none" stroke="#E8EEF8" stroke-width="6" class="a5"/>
+<rect x="266" y="674" width="68" height="60" fill="#FBBF24" stroke="#E8EEF8" stroke-width="4"/>
+<circle cx="300" cy="700" r="7" fill="#0B1220"/>
+<path d="M300 700 V716" fill="none" stroke="#0B1220" stroke-width="5"/>
+<text x="212" y="92" font-size="24" fill="#E8EEF8" font-weight="700">звонящий</text>
+<text x="212" y="218" font-size="24" fill="#E8EEF8" font-weight="700">меню</text>
+<text x="330" y="276" font-size="24" fill="#E8EEF8" font-weight="700">Голосовой ИИ</text>
+<text x="422" y="470" font-size="22" fill="#38BDF8">сообщает</text>
+<text x="230" y="584" font-size="24" fill="#E8EEF8" font-weight="700">Backend решает</text>
+<text x="350" y="708" font-size="24" fill="#E8EEF8" font-weight="700">блокировка</text>
+<text x="106" y="1074" font-size="22" fill="#A5B4CE">нет ответа: резерв, один раз</text>
+<text x="300" y="1030" font-size="22" fill="#E8EEF8" text-anchor="middle">звонок всем свободным</text>
+<circle cx="80" cy="880" r="40" fill="#0B1220" stroke="#E8EEF8" stroke-width="3"/>
+<path d="M60 887 C60 861 100 861 100 887" fill="none" stroke="#E8EEF8" stroke-width="7"/>
+<path d="M54 883 h14 v11 h-14Z M92 883 h14 v11 h-14Z" fill="#E8EEF8"/>
+<path d="M97.1 833.02 A50 50 0 0 1 125.32 858.87 M34.68 858.87 A50 50 0 0 1 62.9 833.02 M100.52 823.62 A60 60 0 0 1 134.38 854.64 M25.62 854.64 A60 60 0 0 1 59.48 823.62" fill="none" stroke="#FBBF24" stroke-width="4" opacity="0" class="a6"/>
+<circle cx="226" cy="880" r="40" fill="#0B1220" stroke="#E8EEF8" stroke-width="3"/>
+<circle cx="226" cy="880" r="40" fill="none" stroke="#FBBF24" stroke-width="7" class="a7"/>
+<path d="M206 887 C206 861 246 861 246 887" fill="none" stroke="#E8EEF8" stroke-width="7"/>
+<path d="M200 883 h14 v11 h-14Z M238 883 h14 v11 h-14Z" fill="#E8EEF8"/>
+<path d="M243.1 833.02 A50 50 0 0 1 271.32 858.87 M180.68 858.87 A50 50 0 0 1 208.9 833.02 M246.52 823.62 A60 60 0 0 1 280.38 854.64 M171.62 854.64 A60 60 0 0 1 205.48 823.62" fill="none" stroke="#FBBF24" stroke-width="4" opacity="0" class="a6"/>
+<circle cx="372" cy="880" r="40" fill="#0B1220" stroke="#E8EEF8" stroke-width="3"/>
+<path d="M352 887 C352 861 392 861 392 887" fill="none" stroke="#E8EEF8" stroke-width="7"/>
+<path d="M346 883 h14 v11 h-14Z M384 883 h14 v11 h-14Z" fill="#E8EEF8"/>
+<path d="M389.1 833.02 A50 50 0 0 1 417.32 858.87 M326.68 858.87 A50 50 0 0 1 354.9 833.02 M392.52 823.62 A60 60 0 0 1 426.38 854.64 M317.62 854.64 A60 60 0 0 1 351.48 823.62" fill="none" stroke="#FBBF24" stroke-width="4" opacity="0" class="a6"/>
+<circle cx="520" cy="880" r="40" fill="#0B1220" stroke="#E8EEF8" stroke-width="3"/>
+<path d="M500 887 C500 861 540 861 540 887" fill="none" stroke="#E8EEF8" stroke-width="7"/>
+<path d="M494 883 h14 v11 h-14Z M532 883 h14 v11 h-14Z" fill="#E8EEF8"/>
+<path d="M537.1 833.02 A50 50 0 0 1 565.32 858.87 M474.68 858.87 A50 50 0 0 1 502.9 833.02 M540.52 823.62 A60 60 0 0 1 574.38 854.64 M465.62 854.64 A60 60 0 0 1 499.48 823.62" fill="none" stroke="#FBBF24" stroke-width="4" opacity="0" class="a6"/>
+<path d="M212 946 l10 11 l20 -24" fill="none" stroke="#FBBF24" stroke-width="6" class="a8"/>
+<path d="M510 934 l20 20 m0 -20 l-20 20" fill="none" stroke="#A5B4CE" stroke-width="5" class="a9"/>
+<text x="226" y="986" font-size="22" fill="#E8EEF8" text-anchor="middle" font-weight="700" class="a8">соединён</text>
+<text x="520" y="986" font-size="22" fill="#A5B4CE" text-anchor="middle" class="a9">завершён</text>
+<path d="M164 344 H330" fill="none" stroke="#FBBF24" stroke-width="11" pathLength="1000" stroke-linecap="round" stroke-dasharray=".01 1100" stroke-dashoffset="0" opacity="0" class="a10"/>
+<path d="M330 356 H164" fill="none" stroke="#FBBF24" stroke-width="11" pathLength="1000" stroke-linecap="round" stroke-dasharray=".01 1100" stroke-dashoffset="0" opacity="0" class="a11"/>
+<path d="M405 408 V540 H214" fill="none" stroke="#FBBF24" stroke-width="16" pathLength="1000" stroke-linecap="round" stroke-dasharray=".01 1100" stroke-dashoffset="0" opacity="0" class="a12"/>
+<path d="M226 840 V780 L300 734" fill="none" stroke="#FBBF24" stroke-width="18" pathLength="1000" stroke-linecap="round" stroke-dasharray=".01 1100" stroke-dashoffset="0" opacity="0" class="a13"/>
+<path d="M520 840 V780 L338 741" fill="none" stroke="#FBBF24" stroke-width="18" pathLength="1000" stroke-linecap="round" stroke-dasharray=".01 1100" stroke-dashoffset="0" opacity="0" class="a14"/>
+</svg>

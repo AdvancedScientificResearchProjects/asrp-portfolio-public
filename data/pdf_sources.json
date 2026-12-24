@@ -1,26 +1,26 @@
 {
  "projects/ai-agent-platform/pdfs/ai-agent-platform-en.pdf": {
-  "sha256": "02ac8c108cb03b42970a6a0128e9d9f58001d9bbc378e522eed01808dabe105d",
+  "sha256": "a54fe1bf1f5cdc418b9092e70d28b5e997dae44d9130c424f68271a1c934cf0d",
   "source": "projects/ai-agent-platform/README.md",
-  "source_sha256": "45cad0320008fa251389c37e57310fbf865a8026cef0c60d3c9de3285930a519",
-  "builder_sha256": "510b3a3fcb8bde63c380e6879e7c9cb2119cf221cd8aa50cf33b5b82ab06aae5"
+  "source_sha256": "d8f119844372c936fd8c817d61db2d31a93ec30c1b5569e9a0191a0ca27cb7ae",
+  "builder_sha256": "5d97e1c456564af4833de5d518fd105a0368b84cce2641b075ce6613417183ba"
  },
  "projects/ai-agent-platform/pdfs/ai-agent-platform-ru.pdf": {
-  "sha256": "ca5df0f62b80d99b961b49be402df4bf924da8f247340be320bb4095d13c3b51",
+  "sha256": "edd9f69674b3b336d6548cc515d60665a2fcaa9ed1a49cc81a2d37d003091583",
   "source": "projects/ai-agent-platform/README.ru.md",
-  "source_sha256": "1c3a3c126cf5668bc515997b0a496974886f53b0db056c99cc6bf4228344d2ce",
-  "builder_sha256": "510b3a3fcb8bde63c380e6879e7c9cb2119cf221cd8aa50cf33b5b82ab06aae5"
+  "source_sha256": "fefde57f66ac1f8e18c6c94195b02d504a026740d34b25ba8036809c33d8056a",
+  "builder_sha256": "5d97e1c456564af4833de5d518fd105a0368b84cce2641b075ce6613417183ba"
  },
  "projects/cloud-telephony-platform/pdfs/cloud-telephony-platform-en.pdf": {
-  "sha256": "4bdd01ebae4976c21fb02aede0a01a33abc700b1ef85fb69047fae7f326ffd05",
+  "sha256": "303bf945fc860dab11dba872346026be032a58d2ef8a0ab4835561d9652380b2",
   "source": "projects/cloud-telephony-platform/README.md",
-  "source_sha256": "6698bc222d17403eac6554421a1895a06bfba238abfdfa4c1bc7aa1d3d7189d6",
-  "builder_sha256": "510b3a3fcb8bde63c380e6879e7c9cb2119cf221cd8aa50cf33b5b82ab06aae5"
+  "source_sha256": "f1d3a21f0fd05a0dc178199f4b78274026aa19f32ec5b2e10aa8ee1c547fbd15",
+  "builder_sha256": "5d97e1c456564af4833de5d518fd105a0368b84cce2641b075ce6613417183ba"
  },
  "projects/cloud-telephony-platform/pdfs/cloud-telephony-platform-ru.pdf": {
-  "sha256": "2355eb592bc779f5383a60495a64d4bdae6eceb751edfe73ec5c0afc2be26c69",
+  "sha256": "f9e768599f4104d5c34f4e38f193293ff0035b4586856dd3905c6c8c5e1b4502",
   "source": "projects/cloud-telephony-platform/README.ru.md",
-  "source_sha256": "dc2e6ae40d7d5a817689f0db6177ccdf6b7373ae0047ebba79d229e579ade41b",
-  "builder_sha256": "510b3a3fcb8bde63c380e6879e7c9cb2119cf221cd8aa50cf33b5b82ab06aae5"
+  "source_sha256": "7cfce0f7044ea02489f66e381e2880c609dfcebc7e748908849fea520a4d579c",
+  "builder_sha256": "5d97e1c456564af4833de5d518fd105a0368b84cce2641b075ce6613417183ba"
  }
 }
