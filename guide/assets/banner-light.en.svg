@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-labelledby="t" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, Segoe UI, sans-serif">
+<title id="t">ASRP Engineering Portfolio: each case states the problem, what was built and the role of ASRP; clients are not named</title>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8FAFD"/><stop offset="1" stop-color="#EAF1FA"/></linearGradient></defs>
+<rect x="1" y="1" width="1198" height="298" rx="18" fill="url(#g)" stroke="#C3D0E4"/>
+<text x="48" y="72" font-size="20" fill="#0369A1" font-weight="700">ASRP</text>
+<text x="48" y="132" font-size="44" fill="#0B1220" font-weight="700">Engineering Portfolio</text>
+<text x="48" y="176" font-size="21" fill="#45556F">Software delivered by ASRP,</text>
+<text x="48" y="206" font-size="21" fill="#45556F">described without naming the client</text>
+<rect x="610" y="84" width="172" height="116" rx="12" fill="#FFFFFF" stroke="#0369A1" stroke-width="1.5"/>
+<text x="626" y="130" font-size="24" fill="#0369A1" font-weight="700">Problem</text>
+<text x="626" y="162" font-size="15" fill="#45556F">what was missing</text>
+<path d="M782 142 h16" stroke="#45556F" stroke-width="2"/>
+<rect x="798" y="100" width="172" height="116" rx="12" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.5"/>
+<text x="814" y="146" font-size="24" fill="#4F46E5" font-weight="700">Built</text>
+<text x="814" y="178" font-size="15" fill="#45556F">what was delivered</text>
+<path d="M970 158 h16" stroke="#45556F" stroke-width="2"/>
+<rect x="986" y="116" width="172" height="116" rx="12" fill="#FFFFFF" stroke="#92600A" stroke-width="1.5"/>
+<text x="1002" y="162" font-size="24" fill="#92600A" font-weight="700">Role</text>
+<text x="1002" y="194" font-size="15" fill="#45556F">what ASRP did</text>
+</svg>

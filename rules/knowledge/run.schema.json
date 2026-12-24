@@ -1,0 +1,165 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "asrp-knowledge/1.2/run",
+ "title": "ASRP knowledge — runs/<run-id>.yaml",
+ "type": "object",
+ "required": [
+  "run_id",
+  "date",
+  "corner",
+  "step",
+  "models",
+  "prompt_version",
+  "inputs",
+  "outputs"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "standard": {
+   "enum": [
+    "asrp-knowledge/1.0",
+    "asrp-knowledge/1.1",
+    "asrp-knowledge/1.2"
+   ]
+  },
+  "run_id": {
+   "type": "string",
+   "pattern": "^[a-z0-9][a-z0-9-]*$"
+  },
+  "date": {
+   "type": [
+    "string"
+   ],
+   "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+  },
+  "corner": {
+   "type": "string",
+   "pattern": "^[a-z0-9][a-z0-9-]*$"
+  },
+  "step": {
+   "enum": [
+    "sources",
+    "extract",
+    "mechanical",
+    "semantic",
+    "adversarial",
+    "spot-check",
+    "argument"
+   ]
+  },
+  "models": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "string"
+   }
+  },
+  "prompt_version": {
+   "type": "string"
+  },
+  "inputs": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "path"
+    ],
+    "properties": {
+     "path": {
+      "type": "string"
+     },
+     "sha256": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    }
+   }
+  },
+  "outputs": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "path"
+    ],
+    "properties": {
+     "path": {
+      "type": "string"
+     },
+     "sha256": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    }
+   }
+  },
+  "counts": {
+   "type": "object"
+  },
+  "spot_check": {
+   "type": "object"
+  },
+  "notes": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "documents": {
+   "type": "array",
+   "description": "1.2 amendment: per-document results of a semantic run in a content hub",
+   "items": {
+    "type": "object",
+    "required": [
+     "path"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "path": {
+      "type": "string"
+     },
+     "findings_checked": {
+      "type": "integer"
+     },
+     "passed": {
+      "type": "integer"
+     },
+     "failed": {
+      "type": "integer"
+     },
+     "failed_ids": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "promoted_core": {
+      "type": "integer"
+     },
+     "sources_added": {
+      "type": "integer"
+     },
+     "links_removed": {
+      "type": "integer"
+     },
+     "normalised_fields": {},
+     "notes_en": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "notes_ru": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    }
+   }
+  }
+ }
+}

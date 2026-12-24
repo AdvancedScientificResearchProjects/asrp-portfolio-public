@@ -1,0 +1,598 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "asrp-knowledge/1.2/findings",
+ "title": "ASRP knowledge — findings.yaml",
+ "type": "object",
+ "required": [
+  "standard",
+  "corner",
+  "findings"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "standard": {
+   "enum": [
+    "asrp-knowledge/1.0",
+    "asrp-knowledge/1.1",
+    "asrp-knowledge/1.2"
+   ]
+  },
+  "corner": {
+   "type": "string",
+   "pattern": "^[a-z0-9][a-z0-9-]*$"
+  },
+  "findings": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "claim_en",
+     "claim_ru",
+     "type",
+     "polarity",
+     "record_status",
+     "evidence_level",
+     "evidence",
+     "independence",
+     "verification",
+     "external",
+     "as_of",
+     "checked",
+     "origin"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+     },
+     "claim_en": {
+      "type": "string",
+      "minLength": 3
+     },
+     "claim_ru": {
+      "type": "string",
+      "minLength": 3
+     },
+     "type": {
+      "enum": [
+       "observation",
+       "correlation",
+       "causal",
+       "mechanism",
+       "prediction",
+       "definition",
+       "method",
+       "null-result",
+       "review-statement",
+       "teaching",
+       "opinion",
+       "personal-account",
+       "hypothesis",
+       "epistemic-stance",
+       "internal-inconsistency",
+       "claim-check"
+      ]
+     },
+     "polarity": {
+      "enum": [
+       "positive",
+       "negative",
+       "null",
+       null
+      ]
+     },
+     "scope_en": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "scope_ru": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "record_status": {
+      "enum": [
+       "proven",
+       "stated",
+       "open",
+       "refuted"
+      ]
+     },
+     "evidence_level": {
+      "enum": [
+       "E0",
+       "E1",
+       "E2",
+       "E3",
+       "E4"
+      ]
+     },
+     "design": {
+      "enum": [
+       "rct",
+       "cohort",
+       "case-control",
+       "case-series",
+       "case",
+       "observational",
+       "simulation",
+       "literature-review",
+       "expert-opinion",
+       "theoretical",
+       "n/a",
+       null
+      ]
+     },
+     "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "source",
+        "locator",
+        "quote",
+        "relation"
+       ],
+       "properties": {
+        "source": {
+         "type": "string",
+         "pattern": "^([a-z0-9][a-z0-9.-]*:)?[a-z0-9][a-z0-9-]*$"
+        },
+        "locator": {
+         "type": "string",
+         "minLength": 1
+        },
+        "quote": {
+         "type": "string",
+         "minLength": 3
+        },
+        "quote_lang": {
+         "type": "string"
+        },
+        "relation": {
+         "enum": [
+          "supports",
+          "undermines",
+          "qualifies"
+         ]
+        }
+       }
+      }
+     },
+     "independence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "independent_sources",
+       "shared_authors",
+       "asrp_affiliated",
+       "circular"
+      ],
+      "properties": {
+       "independent_sources": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "shared_authors": {
+        "enum": [
+         "yes",
+         "no",
+         "unknown"
+        ]
+       },
+       "asrp_affiliated": {
+        "enum": [
+         "yes",
+         "no",
+         "unknown"
+        ]
+       },
+       "circular": {
+        "enum": [
+         "yes",
+         "no",
+         "unknown"
+        ]
+       }
+      }
+     },
+     "effect": {
+      "type": "object",
+      "properties": {
+       "size": {},
+       "ci": {},
+       "n": {},
+       "p": {}
+      }
+     },
+     "falsifiable_by_en": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "falsifiable_by_ru": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "alternatives_en": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "alternatives_ru": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "assumptions_en": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "assumptions_ru": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "mechanical",
+       "semantic"
+      ],
+      "properties": {
+       "mechanical": {
+        "enum": [
+         "pass",
+         "fail",
+         "pending"
+        ]
+       },
+       "semantic": {
+        "enum": [
+         "pass",
+         "fail",
+         "pending",
+         "contested"
+        ]
+       },
+       "verified_by": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "verified_at": {
+        "anyOf": [
+         {
+          "type": [
+           "string"
+          ],
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+         },
+         {
+          "type": "null"
+         }
+        ]
+       },
+       "signed_by": {
+        "type": "array",
+        "items": {
+         "enum": [
+          "kapustin",
+          "banchenko"
+         ]
+        }
+       },
+       "spot_checked": {
+        "enum": [
+         "yes",
+         "no",
+         "unknown"
+        ]
+       },
+       "notes": {
+        "type": [
+         "string",
+         "null"
+        ]
+       }
+      }
+     },
+     "external": {
+      "enum": [
+       "ok",
+       "caveat",
+       "no"
+      ]
+     },
+     "as_of": {
+      "type": "string",
+      "pattern": "^\\d{4}(-Q[1-4]|-\\d{2}(-\\d{2})?)$",
+      "description": "date of the state described: YYYY-MM-DD, or coarser as printed: YYYY-MM or YYYY-Qn (1.2 amendment)"
+     },
+     "checked": {
+      "type": [
+       "string"
+      ],
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+     },
+     "origin": {
+      "type": "string",
+      "minLength": 3
+     },
+     "supersedes": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "tier": {
+      "enum": [
+       "core",
+       "raw"
+      ]
+     },
+     "basis": {
+      "enum": [
+       "source-text",
+       "study-text",
+       "own-data",
+       "own-text"
+      ]
+     },
+     "speaker": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "1.2: who says it inside the document (interviewee, quoted person); null = the document's author"
+     },
+     "voice": {
+      "enum": [
+       "author",
+       "speaker",
+       "editor",
+       null
+      ],
+      "description": "1.2: whose voice the quoted text is — the author, a speaker in the piece, or the editor (retelling of unclear origin)"
+     },
+     "repo_check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "status"
+      ],
+      "description": "1.2 amendment (ecosystem pages): the page's own check of a statement, as printed",
+      "properties": {
+       "status": {
+        "type": "string",
+        "minLength": 1
+       },
+       "how_en": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "how_ru": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "checked_on": {
+        "anyOf": [
+         {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+         },
+         {
+          "type": "null"
+         }
+        ]
+       }
+      }
+     },
+     "quantity": {
+      "description": "1.2 amendment: number(s) the finding states, machine-readable",
+      "anyOf": [
+       {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "value",
+         "unit"
+        ],
+        "properties": {
+         "value": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "unit": {
+          "type": "string"
+         },
+         "period": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "basis_as_printed": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "text": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        }
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "value",
+          "unit"
+         ],
+         "properties": {
+          "value": {
+           "type": [
+            "number",
+            "null"
+           ]
+          },
+          "unit": {
+           "type": "string"
+          },
+          "period": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "basis_as_printed": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "text": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
+        }
+       }
+      ]
+     },
+     "check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "result"
+      ],
+      "description": "1.2 amendment (type claim-check): a repository claim set against an external value; A13: result partly needs difference",
+      "properties": {
+       "repo_statement_en": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "repo_statement_ru": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "external_value": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "ratio": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "result": {
+        "enum": [
+         "consistent",
+         "contradicted",
+         "unconfirmed",
+         "not_checked",
+         "not_comparable",
+         "partly"
+        ]
+       },
+       "difference": {
+        "type": "array",
+        "minItems": 1,
+        "uniqueItems": true,
+        "description": "1.2 amendment A13: what differs when result is partly (the source says something weaker, narrower or different than the text)",
+        "items": {
+         "enum": [
+          "strength",
+          "scope",
+          "number",
+          "population",
+          "missing-caveat",
+          "wrong-work"
+         ]
+        }
+       }
+      },
+      "if": {
+       "required": [
+        "result"
+       ],
+       "properties": {
+        "result": {
+         "const": "partly"
+        }
+       }
+      },
+      "then": {
+       "required": [
+        "difference"
+       ]
+      }
+     },
+     "debate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "id",
+       "at"
+      ],
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1
+       },
+       "at": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+       },
+       "note": {
+        "type": [
+         "string",
+         "null"
+        ]
+       }
+      },
+      "description": "1.2 amendment: the entry was changed after a recorded arbiter debate (run/hierarchy/debate-<id>.md)"
+     }
+    }
+   }
+  }
+ }
+}

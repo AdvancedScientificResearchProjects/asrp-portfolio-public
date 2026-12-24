@@ -1,0 +1,33 @@
+standard: asrp-knowledge/1.2
+corner: portfolio
+documents:
+- id: d-ai-agent-platform
+  path: projects/ai-agent-platform
+  title_en: Multi-Tenant AI-Agent Platform
+  title_ru: Мультитенантная платформа ИИ-агентов
+  genre: reference
+  topic: null
+  thesis_en: ASRP did core engineering on a multi-tenant platform where an operator describes an agent in plain language and
+    deploys it in several channels.
+  thesis_ru: ASRP выполнила основную разработку мультитенантной платформы, где оператор описывает агента обычным языком и
+    разворачивает его в нескольких каналах.
+  rests_on:
+  - finding: f-aap-platform-purpose
+    relation: supports
+  - finding: f-aap-operator-no-code
+    relation: supports
+  - finding: f-aap-three-channels
+    relation: supports
+  - finding: f-aap-tenant-isolation
+    relation: supports
+  - finding: f-aap-agent-as-data
+    relation: supports
+  - finding: f-aap-asrp-scope
+    relation: supports
+  - finding: f-aap-asrp-release-flow
+    relation: supports
+  source_base_en: ASRP's own account of its work. The client is not named and no public document backs the statements.
+  source_base_ru: Собственный рассказ ASRP о своей работе. Клиент не назван, публичного документа в подтверждение нет.
+  links_internal: []
+  links_research: []
+  origin: agent:2026-12-24:run-portfolio-0001

@@ -1,0 +1,468 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "asrp-knowledge/1.2/sources",
+ "title": "ASRP knowledge — sources.yaml",
+ "type": "object",
+ "required": [
+  "standard",
+  "corner",
+  "sources"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "standard": {
+   "enum": [
+    "asrp-knowledge/1.0",
+    "asrp-knowledge/1.1",
+    "asrp-knowledge/1.2"
+   ]
+  },
+  "corner": {
+   "type": "string",
+   "pattern": "^[a-z0-9][a-z0-9-]*$"
+  },
+  "sources": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "kind",
+     "title",
+     "year",
+     "ids",
+     "peer_review",
+     "publisher_affiliation",
+     "access",
+     "license",
+     "file",
+     "as_of",
+     "checked",
+     "origin"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+     },
+     "kind": {
+      "enum": [
+       "article",
+       "preprint",
+       "book",
+       "chapter",
+       "dataset",
+       "patent-application",
+       "report",
+       "thesis",
+       "web",
+       "internal-experiment",
+       "own-publication",
+       "other",
+       "tradition",
+       "personal-experience",
+       "oral-teaching",
+       "course",
+       "media-article",
+       "video",
+       "interview",
+       "asrp-study",
+       "unspecified"
+      ]
+     },
+     "title": {
+      "type": "string",
+      "minLength": 1
+     },
+     "authors": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "year": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "venue": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "ids": {
+      "type": "object",
+      "additionalProperties": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     },
+     "peer_review": {
+      "enum": [
+       "yes",
+       "no",
+       "unknown",
+       "documented-external"
+      ]
+     },
+     "publisher_affiliation": {
+      "enum": [
+       "independent",
+       "asrp-affiliated",
+       "author-affiliated",
+       "unknown"
+      ]
+     },
+     "retracted": {
+      "enum": [
+       "yes",
+       "no",
+       "unknown"
+      ]
+     },
+     "access": {
+      "enum": [
+       "open",
+       "closed",
+       "unknown"
+      ]
+     },
+     "license": {
+      "type": "string"
+     },
+     "file": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "sha256": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "pattern": "^[0-9a-f]{64}$"
+     },
+     "cited_in": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "as_of": {
+      "type": [
+       "string"
+      ],
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+     },
+     "checked": {
+      "type": [
+       "string"
+      ],
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+     },
+     "origin": {
+      "type": "string"
+     },
+     "notes_en": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "notes_ru": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "appraisal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "basis",
+       "design",
+       "level",
+       "citation_fidelity",
+       "appraised_by",
+       "appraised_at"
+      ],
+      "properties": {
+       "basis": {
+        "enum": [
+         "full-text",
+         "abstract",
+         "metadata"
+        ]
+       },
+       "design": {
+        "enum": [
+         "rct",
+         "cohort",
+         "case-control",
+         "case-series",
+         "case",
+         "observational",
+         "simulation",
+         "literature-review",
+         "meta-analysis",
+         "expert-opinion",
+         "theoretical",
+         "n/a"
+        ]
+       },
+       "n": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "control": {
+        "enum": [
+         "yes",
+         "no",
+         "unknown",
+         "n/a"
+        ]
+       },
+       "blinding": {
+        "enum": [
+         "none",
+         "single",
+         "double",
+         "unknown",
+         "n/a"
+        ]
+       },
+       "preregistered": {
+        "enum": [
+         "yes",
+         "no",
+         "unknown",
+         "n/a"
+        ]
+       },
+       "coi": {
+        "enum": [
+         "yes",
+         "no",
+         "unknown",
+         "n/a"
+        ]
+       },
+       "effect": {
+        "type": "object"
+       },
+       "level": {
+        "enum": [
+         "E0",
+         "E1",
+         "E2",
+         "E3",
+         "E4"
+        ]
+       },
+       "citation_fidelity": {
+        "enum": [
+         "matches",
+         "overstated",
+         "misreported",
+         "not-checked"
+        ]
+       },
+       "notes_en": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "notes_ru": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "appraised_by": {
+        "type": "string"
+       },
+       "appraised_at": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+       }
+      }
+     },
+     "followup": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "status",
+       "checked_at",
+       "items"
+      ],
+      "properties": {
+       "status": {
+        "enum": [
+         "replicated",
+         "failed-replication",
+         "contested",
+         "retracted",
+         "not-tested",
+         "unknown"
+        ]
+       },
+       "items": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "title",
+          "relation"
+         ],
+         "properties": {
+          "title": {
+           "type": "string"
+          },
+          "doi": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "year": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "relation": {
+           "enum": [
+            "replicates",
+            "fails-to-replicate",
+            "critiques",
+            "meta-analysis",
+            "supports",
+            "retraction-notice"
+           ]
+          },
+          "note_en": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "note_ru": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
+        }
+       },
+       "notes_en": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "notes_ru": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "checked_by": {
+        "type": "string"
+       },
+       "checked_at": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+       }
+      }
+     },
+     "attribution": {
+      "enum": [
+       "explicit",
+       "named",
+       "implicit",
+       "none",
+       "speaker"
+      ],
+      "description": "explicit · named · implicit · none · speaker (the person speaks in the piece; not cited)"
+     },
+     "resolution": {
+      "enum": [
+       "resolved",
+       "probable",
+       "unresolved"
+      ]
+     },
+     "resolution_note_en": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "resolution_note_ru": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "asrp_ref": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "pattern": "^[a-z0-9][a-z0-9.-]*(:[a-z0-9][a-z0-9-]*)?$"
+     },
+     "identification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "by",
+       "checked"
+      ],
+      "description": "1.2 amendment: who identified the work after extraction and how (manual or scripted lookup)",
+      "properties": {
+       "by": {
+        "enum": [
+         "manual",
+         "script"
+        ]
+       },
+       "via": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "note": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "checked": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+       },
+       "record": {
+        "type": [
+         "string",
+         "null"
+        ]
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

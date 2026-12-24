@@ -1,0 +1,39 @@
+# Source of truth of this repository. README*, projects/README*, llms.txt, CITATION.cff and data/portfolio.jsonld are
+# generated from this file by tools/build_pages.py. Case texts in projects/<slug>/README* are written by hand.
+hub:
+  name: asrp-portfolio-public
+  github: https://github.com/AdvancedScientificResearchProjects/asrp-portfolio-public
+  version: '2026.12'
+  as_of: '2026-12-24'
+  title: {en: ASRP Engineering Portfolio, ru: Инженерное портфолио ASRP}
+organization:
+  id: https://ror.org/03v7hjb52
+  name: Advanced Scientific Research Projects LLC
+  alternate_name: ASRP
+  url: https://asrp.tech
+  email: info@asrp.tech
+cases:
+- slug: ai-agent-platform
+  title: {en: Multi-Tenant AI-Agent Platform, ru: Мультитенантная платформа ИИ-агентов}
+  summary:
+    en: A platform where an operator describes an agent in prose and deploys it across several customer-facing channels.
+    ru: Платформа, где оператор описывает агента прозой и разворачивает его в нескольких клиентских каналах.
+  role:
+    en: Core engineering of the multi-tenant backend, agent-deployment layer, email pipeline, observability and agent contract
+    ru: Основная разработка мультитенантного бэкенда, слоя развёртывания агентов, email-пайплайна, наблюдаемости и контракта агента
+  engagement: {en: contract, ru: контракт}
+  domain: {en: 'SaaS platform, agent infrastructure, AI automation', ru: 'SaaS-платформа, инфраструктура агентов, ИИ-автоматизация'}
+  started: 2025
+  status: {en: in production, ru: в продакшне}
+  status_as_of: '2026-08-20'     # date of the last check against the source portfolio
+  disclosure: {en: anonymized, ru: анонимизирован}
+ecosystem:
+- {repo: ASRP_Ecosystem_Marketing, en: 'the ASRP ecosystem, its directions and products', ru: 'экосистема ASRP, направления и продукты'}
+- {repo: ASRP_Research_Hub, en: 'registry of ASRP studies, publications and patent applications', ru: 'реестр исследований, публикаций и патентных заявок ASRP'}
+- {repo: ASRP_ASRP.science_Documents, en: 'articles of the self-published journal ASRP.science', ru: 'статьи самоиздаваемого журнала ASRP.science'}
+- {repo: ASRP_ASRP.media_Documents, en: 'articles, interviews and media about ASRP', ru: 'статьи, интервью и медиа об ASRP'}
+- {repo: ASRP_ASRP.press_Documents, en: 'archive of press pieces and publications', ru: 'архив прессы и публикаций'}
+- {repo: ASRP_Arcanum12th_Documents, en: 'free materials of the Arcanum 12th school', ru: 'бесплатные материалы школы Arcanum 12th'}
+- {repo: ASRP_Courses_Catalog, en: 'catalogue of ASRP and Arcanum 12th courses', ru: 'каталог курсов ASRP и Arcanum 12th'}
+- {repo: ASRP_Patents_Hub, en: 'registry of patent applications and copyright records', ru: 'реестр патентных заявок и записей об авторском праве'}
+- {repo: ASRP_All_Memory, en: 'shared ASRP memory: sourced facts and links', ru: 'общая память ASRP: факты с источниками и связи'}

@@ -1,0 +1,236 @@
+standard: asrp-knowledge/1.2
+corner: portfolio
+findings:
+- id: f-aap-platform-purpose
+  claim_en: The platform is a multi-tenant SaaS for building and running AI agents.
+  claim_ru: Платформа представляет собой мультитенантный SaaS для создания и работы ИИ-агентов.
+  type: observation
+  polarity: positive
+  scope_en: One anonymized project; ASRP's own account
+  scope_ru: Один анонимизированный проект; собственный рассказ ASRP
+  tier: raw
+  basis: own-text
+  record_status: stated
+  evidence_level: E0
+  design: n/a
+  evidence:
+  - source: self
+    locator: projects/ai-agent-platform/README.md:16
+    quote: A **multi-tenant SaaS platform for building and running AI agents**.
+    relation: supports
+  independence:
+    independent_sources: 0
+    shared_authors: 'yes'
+    asrp_affiliated: 'yes'
+    circular: 'no'
+  verification:
+    mechanical: pass
+    semantic: pending
+    verified_by: null
+    verified_at: null
+    signed_by: []
+    spot_checked: 'no'
+  external: caveat
+  as_of: '2026-08-20'
+  checked: '2026-12-24'
+  origin: agent:2026-12-24:run-portfolio-0001
+- id: f-aap-operator-no-code
+  claim_en: The operator describes an agent in plain language and writes no code.
+  claim_ru: Оператор описывает агента на естественном языке и не пишет код.
+  type: observation
+  polarity: positive
+  scope_en: One anonymized project; ASRP's own account
+  scope_ru: Один анонимизированный проект; собственный рассказ ASRP
+  tier: raw
+  basis: own-text
+  record_status: stated
+  evidence_level: E0
+  design: n/a
+  evidence:
+  - source: self
+    locator: projects/ai-agent-platform/README.md:20
+    quote: The operator never writes code.
+    relation: supports
+  independence:
+    independent_sources: 0
+    shared_authors: 'yes'
+    asrp_affiliated: 'yes'
+    circular: 'no'
+  verification:
+    mechanical: pass
+    semantic: pending
+    verified_by: null
+    verified_at: null
+    signed_by: []
+    spot_checked: 'no'
+  external: caveat
+  as_of: '2026-08-20'
+  checked: '2026-12-24'
+  origin: agent:2026-12-24:run-portfolio-0001
+- id: f-aap-three-channels
+  claim_en: 'One agent can be deployed in three channels: a website chat widget, a mail-client add-in and an autonomous email
+    agent.'
+  claim_ru: 'Одного агента можно развернуть в трёх каналах: чат-виджет сайта, надстройка почтового клиента и автономный почтовый
+    агент.'
+  type: observation
+  polarity: positive
+  scope_en: One anonymized project; ASRP's own account
+  scope_ru: Один анонимизированный проект; собственный рассказ ASRP
+  tier: raw
+  basis: own-text
+  record_status: stated
+  evidence_level: E0
+  design: n/a
+  evidence:
+  - source: self
+    locator: projects/ai-agent-platform/README.md:49
+    quote: '**Three deployment channels from one agent**'
+    relation: supports
+  independence:
+    independent_sources: 0
+    shared_authors: 'yes'
+    asrp_affiliated: 'yes'
+    circular: 'no'
+  verification:
+    mechanical: pass
+    semantic: pending
+    verified_by: null
+    verified_at: null
+    signed_by: []
+    spot_checked: 'no'
+  external: caveat
+  as_of: '2026-08-20'
+  checked: '2026-12-24'
+  origin: agent:2026-12-24:run-portfolio-0001
+- id: f-aap-tenant-isolation
+  claim_en: Tenant data isolation is enforced at the storage layer.
+  claim_ru: Изоляция данных арендаторов обеспечивается на уровне хранилища.
+  type: observation
+  polarity: positive
+  scope_en: One anonymized project; ASRP's own account
+  scope_ru: Один анонимизированный проект; собственный рассказ ASRP
+  tier: raw
+  basis: own-text
+  record_status: stated
+  evidence_level: E0
+  design: n/a
+  evidence:
+  - source: self
+    locator: projects/ai-agent-platform/README.md:42
+    quote: data isolation enforced at the storage layer
+    relation: supports
+  independence:
+    independent_sources: 0
+    shared_authors: 'yes'
+    asrp_affiliated: 'yes'
+    circular: 'no'
+  verification:
+    mechanical: pass
+    semantic: pending
+    verified_by: null
+    verified_at: null
+    signed_by: []
+    spot_checked: 'no'
+  external: caveat
+  as_of: '2026-08-20'
+  checked: '2026-12-24'
+  origin: agent:2026-12-24:run-portfolio-0001
+- id: f-aap-agent-as-data
+  claim_en: The design treats an agent as data with an explicit contract rather than as a deployment artifact.
+  claim_ru: В проекте агент рассматривается как данные с явным контрактом, а не как артефакт деплоя.
+  type: method
+  polarity: positive
+  scope_en: One anonymized project; ASRP's own account
+  scope_ru: Один анонимизированный проект; собственный рассказ ASRP
+  tier: raw
+  basis: own-text
+  record_status: stated
+  evidence_level: E0
+  design: n/a
+  evidence:
+  - source: self
+    locator: projects/ai-agent-platform/README.md:23
+    quote: deployment artifact and become data with an explicit contract
+    relation: supports
+  independence:
+    independent_sources: 0
+    shared_authors: 'yes'
+    asrp_affiliated: 'yes'
+    circular: 'no'
+  verification:
+    mechanical: pass
+    semantic: pending
+    verified_by: null
+    verified_at: null
+    signed_by: []
+    spot_checked: 'no'
+  external: caveat
+  as_of: '2026-08-20'
+  checked: '2026-12-24'
+  origin: agent:2026-12-24:run-portfolio-0001
+- id: f-aap-asrp-scope
+  claim_en: ASRP worked on the multi-tenant backend, the operator dashboard and the agent-deployment layer.
+  claim_ru: ASRP работала над мультитенантным бэкендом, панелью оператора и слоем развёртывания агентов.
+  type: observation
+  polarity: positive
+  scope_en: One anonymized project; ASRP's own account
+  scope_ru: Один анонимизированный проект; собственный рассказ ASRP
+  tier: raw
+  basis: own-text
+  record_status: stated
+  evidence_level: E0
+  design: n/a
+  evidence:
+  - source: self
+    locator: projects/ai-agent-platform/README.md:61
+    quote: ASRP worked across the platform's principal codebases
+    relation: supports
+  independence:
+    independent_sources: 0
+    shared_authors: 'yes'
+    asrp_affiliated: 'yes'
+    circular: 'no'
+  verification:
+    mechanical: pass
+    semantic: pending
+    verified_by: null
+    verified_at: null
+    signed_by: []
+    spot_checked: 'no'
+  external: caveat
+  as_of: '2026-08-20'
+  checked: '2026-12-24'
+  origin: agent:2026-12-24:run-portfolio-0001
+- id: f-aap-asrp-release-flow
+  claim_en: ASRP ran the release flow from staging to production.
+  claim_ru: ASRP вела процесс релиза от staging до production.
+  type: observation
+  polarity: positive
+  scope_en: One anonymized project; ASRP's own account
+  scope_ru: Один анонимизированный проект; собственный рассказ ASRP
+  tier: raw
+  basis: own-text
+  record_status: stated
+  evidence_level: E0
+  design: n/a
+  evidence:
+  - source: self
+    locator: projects/ai-agent-platform/README.md:64
+    quote: staging → production release flow
+    relation: supports
+  independence:
+    independent_sources: 0
+    shared_authors: 'yes'
+    asrp_affiliated: 'yes'
+    circular: 'no'
+  verification:
+    mechanical: pass
+    semantic: pending
+    verified_by: null
+    verified_at: null
+    signed_by: []
+    spot_checked: 'no'
+  external: caveat
+  as_of: '2026-08-20'
+  checked: '2026-12-24'
+  origin: agent:2026-12-24:run-portfolio-0001

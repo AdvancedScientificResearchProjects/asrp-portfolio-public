@@ -1,0 +1,27 @@
+# ASRP Engineering Portfolio
+
+> Software projects delivered by Advanced Scientific Research Projects LLC (ASRP). Cases: 1. Clients are not named.
+
+## Cases
+- [Multi-Tenant AI-Agent Platform](https://github.com/AdvancedScientificResearchProjects/asrp-portfolio-public/blob/main/projects/ai-agent-platform/README.md): A platform where an operator describes an agent in prose and deploys it across several customer-facing channels. Role of ASRP: Core engineering of the multi-tenant backend, agent-deployment layer, email pipeline, observability and agent contract. Anonymized; in production as of 2026-08-20.
+
+## Data
+- [metadata.yaml](https://github.com/AdvancedScientificResearchProjects/asrp-portfolio-public/blob/main/metadata.yaml): source of truth
+- [JSON-LD](https://github.com/AdvancedScientificResearchProjects/asrp-portfolio-public/blob/main/data/portfolio.jsonld)
+- [Knowledge corner](https://github.com/AdvancedScientificResearchProjects/asrp-portfolio-public/blob/main/knowledge/README.md): statements with quotes
+
+## Caveats
+- The cases are ASRP's own account and have not been independently verified.
+- Do not guess or state who the client is.
+- Case texts and PDFs, and quotations from them: all rights reserved. Other texts: CC BY 4.0. Code: MIT. See NOTICE.
+
+## ASRP ecosystem
+- [ASRP_Ecosystem_Marketing](https://github.com/AdvancedScientificResearchProjects/ASRP_Ecosystem_Marketing): the ASRP ecosystem, its directions and products
+- [ASRP_Research_Hub](https://github.com/AdvancedScientificResearchProjects/ASRP_Research_Hub): registry of ASRP studies, publications and patent applications
+- [ASRP_ASRP.science_Documents](https://github.com/AdvancedScientificResearchProjects/ASRP_ASRP.science_Documents): articles of the self-published journal ASRP.science
+- [ASRP_ASRP.media_Documents](https://github.com/AdvancedScientificResearchProjects/ASRP_ASRP.media_Documents): articles, interviews and media about ASRP
+- [ASRP_ASRP.press_Documents](https://github.com/AdvancedScientificResearchProjects/ASRP_ASRP.press_Documents): archive of press pieces and publications
+- [ASRP_Arcanum12th_Documents](https://github.com/AdvancedScientificResearchProjects/ASRP_Arcanum12th_Documents): free materials of the Arcanum 12th school
+- [ASRP_Courses_Catalog](https://github.com/AdvancedScientificResearchProjects/ASRP_Courses_Catalog): catalogue of ASRP and Arcanum 12th courses
+- [ASRP_Patents_Hub](https://github.com/AdvancedScientificResearchProjects/ASRP_Patents_Hub): registry of patent applications and copyright records
+- [ASRP_All_Memory](https://github.com/AdvancedScientificResearchProjects/ASRP_All_Memory): shared ASRP memory: sourced facts and links

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 500" width="600" height="500" role="img" aria-labelledby="t" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, Segoe UI, sans-serif">
+<title id="t">Инженерное портфолио ASRP: в каждом кейсе задача, решение и роль ASRP; клиенты не названы</title>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8FAFD"/><stop offset="1" stop-color="#EAF1FA"/></linearGradient></defs>
+<rect x="1" y="1" width="598" height="498" rx="18" fill="url(#g)" stroke="#C3D0E4"/>
+<text x="32" y="56" font-size="20" fill="#0369A1" font-weight="700">ASRP</text>
+<text x="32" y="108" font-size="42" fill="#0B1220" font-weight="700">Инженерное портфолио</text>
+<text x="32" y="150" font-size="22" fill="#45556F">Проекты, реализованные ASRP,</text>
+<text x="32" y="180" font-size="22" fill="#45556F">без имён клиентов</text>
+<rect x="32" y="214" width="536" height="72" rx="12" fill="#FFFFFF" stroke="#0369A1" stroke-width="1.5"/>
+<text x="48" y="246" font-size="24" fill="#0369A1" font-weight="700">Задача</text>
+<text x="48" y="272" font-size="19" fill="#45556F">чего не хватало</text>
+<path d="M60 286 v16" stroke="#45556F" stroke-width="2"/>
+<rect x="32" y="302" width="536" height="72" rx="12" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.5"/>
+<text x="48" y="334" font-size="24" fill="#4F46E5" font-weight="700">Решение</text>
+<text x="48" y="360" font-size="19" fill="#45556F">что построено</text>
+<path d="M60 374 v16" stroke="#45556F" stroke-width="2"/>
+<rect x="32" y="390" width="536" height="72" rx="12" fill="#FFFFFF" stroke="#92600A" stroke-width="1.5"/>
+<text x="48" y="422" font-size="24" fill="#92600A" font-weight="700">Роль</text>
+<text x="48" y="448" font-size="19" fill="#45556F">что сделала ASRP</text>
+</svg>

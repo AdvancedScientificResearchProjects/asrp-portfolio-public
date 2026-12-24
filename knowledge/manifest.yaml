@@ -1,0 +1,13 @@
+standard: asrp-knowledge/1.2
+corner: portfolio
+type: content-hub
+counts:
+  documents: 1
+  findings: 7
+  sources: 0
+  core: 0
+  runs: 1
+assembled:
+  at: '2026-12-24'
+  by: agent:2026-12-24:run-portfolio-0001
+  tool: null

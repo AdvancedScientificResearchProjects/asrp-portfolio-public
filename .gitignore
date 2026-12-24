@@ -1,22 +1,7 @@
-dist/
 .DS_Store
-*.tmp
-.obsidian/
-
-# Build tooling lives in ASRP's private portfolio repository, not here. This
-# repository is a published mirror: it carries case-study prose and the
-# generated catalog, nothing that builds them.
-scripts/
 __pycache__/
-
-# Recipient-specific exports are NDA-scoped by construction and never belong
-# in a public mirror.
-outbound/
-
-# Demo recordings are blocked unconditionally. A recording shows a client's
-# product, so publishing one needs the client's consent on the record; nothing
-# is un-ignored here by default. Add a narrow exception only alongside that
-# consent, and track the file via Git LFS (see .gitattributes).
+*.pyc
+*.tmp
+dist/
 *.mp4
 *.mov
-*.MOV
