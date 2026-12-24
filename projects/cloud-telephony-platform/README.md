@@ -6,8 +6,8 @@
 
 <!-- visual: cloud-telephony-platform-hero -->
 <picture>
-<source media="(max-width: 1011px) and (prefers-color-scheme: light)" srcset="../../guide/assets/cloud-telephony-platform-hero-mobile-light.en.svg">
-<source media="(max-width: 1011px)" srcset="../../guide/assets/cloud-telephony-platform-hero-mobile-dark.en.svg">
+<source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="../../guide/assets/cloud-telephony-platform-hero-mobile-light.en.svg">
+<source media="(max-width: 767px)" srcset="../../guide/assets/cloud-telephony-platform-hero-mobile-dark.en.svg">
 <source media="(prefers-color-scheme: light)" srcset="../../guide/assets/cloud-telephony-platform-hero-light.en.svg">
 <img src="../../guide/assets/cloud-telephony-platform-hero-dark.en.svg" width="100%" alt="One problem, seen three times: one solid whose three projections are a triangle, a square and a circle">
 </picture>
@@ -62,8 +62,8 @@ The three were built in overlapping periods and share a frontend, a database, an
 <details open><summary>Animated diagram (close this block to hide the motion)</summary>
 
 <picture>
-<source media="(max-width: 1011px) and (prefers-color-scheme: light)" srcset="../../guide/assets/cloud-telephony-platform-flow-mobile-light.en.svg">
-<source media="(max-width: 1011px)" srcset="../../guide/assets/cloud-telephony-platform-flow-mobile-dark.en.svg">
+<source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="../../guide/assets/cloud-telephony-platform-flow-mobile-light.en.svg">
+<source media="(max-width: 767px)" srcset="../../guide/assets/cloud-telephony-platform-flow-mobile-dark.en.svg">
 <source media="(prefers-color-scheme: light)" srcset="../../guide/assets/cloud-telephony-platform-flow-light.en.svg">
 <img src="../../guide/assets/cloud-telephony-platform-flow-dark.en.svg" width="100%" alt="Diagram: voice AI reports, the backend decides, everyone available rings and one lock connects the first answer">
 </picture>

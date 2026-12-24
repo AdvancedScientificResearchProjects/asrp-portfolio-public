@@ -9,8 +9,8 @@
 > The cases are **anonymized**: clients and products are not named. The texts are ASRP's own account of its work; they have not been independently verified.
 
 <picture>
-<source media="(max-width: 1011px) and (prefers-color-scheme: light)" srcset="guide/assets/banner-mobile-light.en.svg">
-<source media="(max-width: 1011px)" srcset="guide/assets/banner-mobile-dark.en.svg">
+<source media="(max-width: 1099px) and (prefers-color-scheme: light)" srcset="guide/assets/banner-mobile-light.en.svg">
+<source media="(max-width: 1099px)" srcset="guide/assets/banner-mobile-dark.en.svg">
 <source media="(prefers-color-scheme: light)" srcset="guide/assets/banner-light.en.svg">
 <img src="guide/assets/banner-dark.en.svg" width="100%" alt="ASRP Engineering Portfolio. Software delivered by ASRP: the problem, what was built, the role of ASRP; the client is not named">
 </picture>
@@ -19,8 +19,8 @@
 
 <a href="projects/ai-agent-platform/README.md">
 <picture>
-<source media="(max-width: 1011px) and (prefers-color-scheme: light)" srcset="guide/assets/ai-agent-platform-hero-mobile-light.en.svg">
-<source media="(max-width: 1011px)" srcset="guide/assets/ai-agent-platform-hero-mobile-dark.en.svg">
+<source media="(max-width: 1099px) and (prefers-color-scheme: light)" srcset="guide/assets/ai-agent-platform-hero-mobile-light.en.svg">
+<source media="(max-width: 1099px)" srcset="guide/assets/ai-agent-platform-hero-mobile-dark.en.svg">
 <source media="(prefers-color-scheme: light)" srcset="guide/assets/ai-agent-platform-hero-light.en.svg">
 <img src="guide/assets/ai-agent-platform-hero-dark.en.svg" width="100%" alt="Case: Multi-Tenant AI-Agent Platform. Agent as data: an exploded drawing of an AI agent, a brief above four plates on a solid contract">
 </picture>
@@ -28,8 +28,8 @@
 
 <a href="projects/cloud-telephony-platform/README.md">
 <picture>
-<source media="(max-width: 1011px) and (prefers-color-scheme: light)" srcset="guide/assets/cloud-telephony-platform-hero-mobile-light.en.svg">
-<source media="(max-width: 1011px)" srcset="guide/assets/cloud-telephony-platform-hero-mobile-dark.en.svg">
+<source media="(max-width: 1099px) and (prefers-color-scheme: light)" srcset="guide/assets/cloud-telephony-platform-hero-mobile-light.en.svg">
+<source media="(max-width: 1099px)" srcset="guide/assets/cloud-telephony-platform-hero-mobile-dark.en.svg">
 <source media="(prefers-color-scheme: light)" srcset="guide/assets/cloud-telephony-platform-hero-light.en.svg">
 <img src="guide/assets/cloud-telephony-platform-hero-dark.en.svg" width="100%" alt="Case: Cloud Telephony Platform: Call Routing, PBX Integration and Voice AI. One problem, seen three times: one solid whose three projections are a triangle, a square and a circle">
 </picture>

@@ -6,8 +6,8 @@
 
 <!-- visual: ai-agent-platform-hero -->
 <picture>
-<source media="(max-width: 1011px) and (prefers-color-scheme: light)" srcset="../../guide/assets/ai-agent-platform-hero-mobile-light.en.svg">
-<source media="(max-width: 1011px)" srcset="../../guide/assets/ai-agent-platform-hero-mobile-dark.en.svg">
+<source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="../../guide/assets/ai-agent-platform-hero-mobile-light.en.svg">
+<source media="(max-width: 767px)" srcset="../../guide/assets/ai-agent-platform-hero-mobile-dark.en.svg">
 <source media="(prefers-color-scheme: light)" srcset="../../guide/assets/ai-agent-platform-hero-light.en.svg">
 <img src="../../guide/assets/ai-agent-platform-hero-dark.en.svg" width="100%" alt="Agent as data: an exploded drawing of an AI agent, a brief above four plates on a solid contract">
 </picture>
@@ -57,8 +57,8 @@ configuration rather than a new project.
 <details open><summary>Animated diagram (close this block to hide the motion)</summary>
 
 <picture>
-<source media="(max-width: 1011px) and (prefers-color-scheme: light)" srcset="../../guide/assets/ai-agent-platform-flow-mobile-light.en.svg">
-<source media="(max-width: 1011px)" srcset="../../guide/assets/ai-agent-platform-flow-mobile-dark.en.svg">
+<source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="../../guide/assets/ai-agent-platform-flow-mobile-light.en.svg">
+<source media="(max-width: 767px)" srcset="../../guide/assets/ai-agent-platform-flow-mobile-dark.en.svg">
 <source media="(prefers-color-scheme: light)" srcset="../../guide/assets/ai-agent-platform-flow-light.en.svg">
 <img src="../../guide/assets/ai-agent-platform-flow-dark.en.svg" width="100%" alt="Diagram: one brief in plain text becomes one agent definition that feeds three channels, all within one tenant">
 </picture>

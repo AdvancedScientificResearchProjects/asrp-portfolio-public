@@ -141,7 +141,7 @@ DESCRIPTION = {
         "Their results make one agent definition. The same definition feeds three channels: a website chat widget, a mail-client add-in and an "
         "autonomous email agent. In every channel work comes in (square) and a result goes out (dot). In the animation a ring carries the brief "
         "through these steps, then work and results begin to move.",
-    ("ai-agent-platform-flow", "ru"): "Слева направо (на телефоне сверху вниз), внутри рамки одного арендатора; на широком экране края за ней — другие арендаторы. Описание обычным "
+    ("ai-agent-platform-flow", "ru"): "Слева направо (на телефоне сверху вниз), внутри рамки одного арендатора; на широком экране листы за рамкой — другие арендаторы. Описание обычным "
         "текстом получает мета-агент и раздаёт части работы специализированным суб-мейкерам; пунктирный означает, что могут быть и другие. Из их "
         "результатов складывается одно определение агента. Одно и то же определение используется в трёх каналах: в чат-виджете на сайте, в надстройке "
         "почтового клиента и в автономном почтовом агенте. В каждый канал приходит задача (квадрат), а выходит результат (точка). В анимации кольцо "
@@ -637,10 +637,12 @@ def outputs():
 
 
 def picture(name, lang, up="", alt=None):
-    """The narrow drawing is used up to 1011 px: on wider screens the text column is wide enough for the other one."""
+    """Narrow drawings are for windows up to the given width. Measured on GitHub: beside the side column of the root page the text
+    is 638 px wide in a window of 1000 px and 658 px in one of 1100 px; a case page has 702 px in a window of 800 px."""
+    narrow = "(max-width: 767px)" if up else "(max-width: 1099px)"
     b = f"{up}{ASSETS}/{name}"
-    return (f'<picture>\n<source media="(max-width: 1011px) and (prefers-color-scheme: light)" srcset="{b}-mobile-light.{lang}.svg">\n'
-            f'<source media="(max-width: 1011px)" srcset="{b}-mobile-dark.{lang}.svg">\n'
+    return (f'<picture>\n<source media="{narrow} and (prefers-color-scheme: light)" srcset="{b}-mobile-light.{lang}.svg">\n'
+            f'<source media="{narrow}" srcset="{b}-mobile-dark.{lang}.svg">\n'
             f'<source media="(prefers-color-scheme: light)" srcset="{b}-light.{lang}.svg">\n'
             f'<img src="{b}-dark.{lang}.svg" width="100%" alt="{escape(alt or ALT[name, lang])}">\n</picture>')
 

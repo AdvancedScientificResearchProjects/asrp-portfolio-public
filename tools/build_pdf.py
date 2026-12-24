@@ -70,11 +70,18 @@ def main():
             body, script = diagrams(markdown.markdown(text, extensions=["fenced_code", "toc"], extension_configs={"toc": {"slugify": anchor}}))
             page = (f'<!doctype html><html lang="{lang}"><meta charset="utf-8"><title>{c["title"][lang]}</title><style>{CSS}</style>'
                     f'<header><b>ASRP</b><div>Advanced Scientific Research Projects · {org["url"]} · {org["email"]}</div></header>{body}{script}</html>')
-            with tempfile.TemporaryDirectory() as t:
+            with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as t:
                 h, raw = Path(t) / "case.html", Path(t) / "case.pdf"
                 h.write_text(page, encoding="utf-8")
-                subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-pdf-header-footer", "--force-prefers-reduced-motion", "--virtual-time-budget=15000", f"--user-data-dir={t}/profile",
-                                f"--print-to-pdf={raw}", h.as_uri()], check=True, capture_output=True, timeout=60)
+                printed = [CHROME, "--headless=new", "--disable-gpu", "--no-pdf-header-footer", "--force-prefers-reduced-motion", "--virtual-time-budget=15000",
+                           f"--print-to-pdf={raw}"]
+                for attempt in (1, 2):  # headless Chrome hangs now and then; a normal run takes a second or two
+                    try:
+                        subprocess.run([*printed, f"--user-data-dir={t}/profile{attempt}", h.as_uri()], check=True, capture_output=True, timeout=20)
+                        break
+                    except subprocess.TimeoutExpired:
+                        if attempt == 2:
+                            raise
                 w = PdfWriter()
                 for p in PdfReader(raw).pages:
                     w.add_page(p)

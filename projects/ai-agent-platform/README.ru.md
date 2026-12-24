@@ -6,8 +6,8 @@
 
 <!-- visual: ai-agent-platform-hero -->
 <picture>
-<source media="(max-width: 1011px) and (prefers-color-scheme: light)" srcset="../../guide/assets/ai-agent-platform-hero-mobile-light.ru.svg">
-<source media="(max-width: 1011px)" srcset="../../guide/assets/ai-agent-platform-hero-mobile-dark.ru.svg">
+<source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="../../guide/assets/ai-agent-platform-hero-mobile-light.ru.svg">
+<source media="(max-width: 767px)" srcset="../../guide/assets/ai-agent-platform-hero-mobile-dark.ru.svg">
 <source media="(prefers-color-scheme: light)" srcset="../../guide/assets/ai-agent-platform-hero-light.ru.svg">
 <img src="../../guide/assets/ai-agent-platform-hero-dark.ru.svg" width="100%" alt="Агент как данные: разнесённый чертёж ИИ-агента, описание над четырьмя пластинами, в основании контракт">
 </picture>
@@ -59,8 +59,8 @@
 <details open><summary>Анимированная схема (сверните блок, чтобы скрыть движение)</summary>
 
 <picture>
-<source media="(max-width: 1011px) and (prefers-color-scheme: light)" srcset="../../guide/assets/ai-agent-platform-flow-mobile-light.ru.svg">
-<source media="(max-width: 1011px)" srcset="../../guide/assets/ai-agent-platform-flow-mobile-dark.ru.svg">
+<source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="../../guide/assets/ai-agent-platform-flow-mobile-light.ru.svg">
+<source media="(max-width: 767px)" srcset="../../guide/assets/ai-agent-platform-flow-mobile-dark.ru.svg">
 <source media="(prefers-color-scheme: light)" srcset="../../guide/assets/ai-agent-platform-flow-light.ru.svg">
 <img src="../../guide/assets/ai-agent-platform-flow-dark.ru.svg" width="100%" alt="Схема: одно описание обычным текстом становится одним определением агента для трёх каналов в пределах одного арендатора">
 </picture>
@@ -69,7 +69,7 @@
 
 <details><summary>Описание рисунка</summary>
 
-Слева направо (на телефоне сверху вниз), внутри рамки одного арендатора; на широком экране края за ней — другие арендаторы. Описание обычным текстом получает мета-агент и раздаёт части работы специализированным суб-мейкерам; пунктирный означает, что могут быть и другие. Из их результатов складывается одно определение агента. Одно и то же определение используется в трёх каналах: в чат-виджете на сайте, в надстройке почтового клиента и в автономном почтовом агенте. В каждый канал приходит задача (квадрат), а выходит результат (точка). В анимации кольцо проводит описание по этим шагам, затем начинают двигаться задачи и результаты.
+Слева направо (на телефоне сверху вниз), внутри рамки одного арендатора; на широком экране листы за рамкой — другие арендаторы. Описание обычным текстом получает мета-агент и раздаёт части работы специализированным суб-мейкерам; пунктирный означает, что могут быть и другие. Из их результатов складывается одно определение агента. Одно и то же определение используется в трёх каналах: в чат-виджете на сайте, в надстройке почтового клиента и в автономном почтовом агенте. В каждый канал приходит задача (квадрат), а выходит результат (точка). В анимации кольцо проводит описание по этим шагам, затем начинают двигаться задачи и результаты.
 
 </details>
 <!-- /visual -->

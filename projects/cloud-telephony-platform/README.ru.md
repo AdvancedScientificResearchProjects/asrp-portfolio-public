@@ -6,8 +6,8 @@
 
 <!-- visual: cloud-telephony-platform-hero -->
 <picture>
-<source media="(max-width: 1011px) and (prefers-color-scheme: light)" srcset="../../guide/assets/cloud-telephony-platform-hero-mobile-light.ru.svg">
-<source media="(max-width: 1011px)" srcset="../../guide/assets/cloud-telephony-platform-hero-mobile-dark.ru.svg">
+<source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="../../guide/assets/cloud-telephony-platform-hero-mobile-light.ru.svg">
+<source media="(max-width: 767px)" srcset="../../guide/assets/cloud-telephony-platform-hero-mobile-dark.ru.svg">
 <source media="(prefers-color-scheme: light)" srcset="../../guide/assets/cloud-telephony-platform-hero-light.ru.svg">
 <img src="../../guide/assets/cloud-telephony-platform-hero-dark.ru.svg" width="100%" alt="Одна задача, увиденная трижды: одно тело, три проекции которого — треугольник, квадрат и круг">
 </picture>
@@ -62,8 +62,8 @@ ASRP поставила три подсистемы для одной платф
 <details open><summary>Анимированная схема (сверните блок, чтобы скрыть движение)</summary>
 
 <picture>
-<source media="(max-width: 1011px) and (prefers-color-scheme: light)" srcset="../../guide/assets/cloud-telephony-platform-flow-mobile-light.ru.svg">
-<source media="(max-width: 1011px)" srcset="../../guide/assets/cloud-telephony-platform-flow-mobile-dark.ru.svg">
+<source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="../../guide/assets/cloud-telephony-platform-flow-mobile-light.ru.svg">
+<source media="(max-width: 767px)" srcset="../../guide/assets/cloud-telephony-platform-flow-mobile-dark.ru.svg">
 <source media="(prefers-color-scheme: light)" srcset="../../guide/assets/cloud-telephony-platform-flow-light.ru.svg">
 <img src="../../guide/assets/cloud-telephony-platform-flow-dark.ru.svg" width="100%" alt="Схема: голосовой ИИ сообщает, backend решает, звонок идёт всем свободным, одна блокировка соединяет первого ответившего">
 </picture>
