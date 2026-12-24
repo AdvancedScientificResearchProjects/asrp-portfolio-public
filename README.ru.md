@@ -22,7 +22,7 @@
 <source media="(max-width: 1099px) and (prefers-color-scheme: light)" srcset="guide/assets/ai-agent-platform-hero-mobile-light.ru.svg">
 <source media="(max-width: 1099px)" srcset="guide/assets/ai-agent-platform-hero-mobile-dark.ru.svg">
 <source media="(prefers-color-scheme: light)" srcset="guide/assets/ai-agent-platform-hero-light.ru.svg">
-<img src="guide/assets/ai-agent-platform-hero-dark.ru.svg" width="100%" alt="Кейс: Мультитенантная платформа ИИ-агентов. Стилизованные экраны: задача, описанная прозой, определение агента из неё и этот агент в трёх каналах">
+<img src="guide/assets/ai-agent-platform-hero-dark.ru.svg" width="100%" alt="Кейс: Мультитенантная платформа ИИ-агентов. Стилизованные экраны, не снимки: задача прозой, определение агента из неё и этот агент в трёх каналах">
 </picture>
 </a>
 
@@ -31,7 +31,7 @@
 <source media="(max-width: 1099px) and (prefers-color-scheme: light)" srcset="guide/assets/cloud-telephony-platform-hero-mobile-light.ru.svg">
 <source media="(max-width: 1099px)" srcset="guide/assets/cloud-telephony-platform-hero-mobile-dark.ru.svg">
 <source media="(prefers-color-scheme: light)" srcset="guide/assets/cloud-telephony-platform-hero-light.ru.svg">
-<img src="guide/assets/cloud-telephony-platform-hero-dark.ru.svg" width="100%" alt="Кейс: Платформа облачной телефонии: маршрутизация вызовов, интеграция с АТС и голосовой ИИ. Стилизованные экраны одной задачи, увиденной трижды: кто на линии, кто ответил первым, что сказал звонящий">
+<img src="guide/assets/cloud-telephony-platform-hero-dark.ru.svg" width="100%" alt="Кейс: Платформа облачной телефонии: маршрутизация вызовов, интеграция с АТС и голосовой ИИ. Стилизованные экраны, не снимки. Одна задача, увиденная трижды: кто на линии, кто ответил первым, что сказано">
 </picture>
 </a>
 

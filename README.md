@@ -22,7 +22,7 @@
 <source media="(max-width: 1099px) and (prefers-color-scheme: light)" srcset="guide/assets/ai-agent-platform-hero-mobile-light.en.svg">
 <source media="(max-width: 1099px)" srcset="guide/assets/ai-agent-platform-hero-mobile-dark.en.svg">
 <source media="(prefers-color-scheme: light)" srcset="guide/assets/ai-agent-platform-hero-light.en.svg">
-<img src="guide/assets/ai-agent-platform-hero-dark.en.svg" width="100%" alt="Case: Multi-Tenant AI-Agent Platform. Stylised screens: a task described in prose, the agent definition made from it, and the agent in three channels">
+<img src="guide/assets/ai-agent-platform-hero-dark.en.svg" width="100%" alt="Case: Multi-Tenant AI-Agent Platform. Stylised screens, not screenshots: a task in prose, the agent definition made from it, the agent in three channels">
 </picture>
 </a>
 
@@ -31,7 +31,7 @@
 <source media="(max-width: 1099px) and (prefers-color-scheme: light)" srcset="guide/assets/cloud-telephony-platform-hero-mobile-light.en.svg">
 <source media="(max-width: 1099px)" srcset="guide/assets/cloud-telephony-platform-hero-mobile-dark.en.svg">
 <source media="(prefers-color-scheme: light)" srcset="guide/assets/cloud-telephony-platform-hero-light.en.svg">
-<img src="guide/assets/cloud-telephony-platform-hero-dark.en.svg" width="100%" alt="Case: Cloud Telephony Platform: Call Routing, PBX Integration and Voice AI. Stylised screens of one problem seen three times: who is on the line, who answered first, what the caller said">
+<img src="guide/assets/cloud-telephony-platform-hero-dark.en.svg" width="100%" alt="Case: Cloud Telephony Platform: Call Routing, PBX Integration and Voice AI. Stylised screens, not screenshots. One problem seen three times: who is on the line, who answered first, what was said">
 </picture>
 </a>
 

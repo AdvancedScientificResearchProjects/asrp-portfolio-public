@@ -88,12 +88,15 @@ class Portfolio(unittest.TestCase):
                 name = re.match(r"guide/assets/([\w-]+?)(?:-mobile)?-(?:dark|light)\.(\w\w)\.svg", rel)
                 self.assertEqual(root.find("{*}title").text, build_visuals.ALT[name[1], name[2]])
                 self.assertLessEqual(len(build_visuals.ALT[name[1], name[2]]), 130)
+                self.assertNotRegex(svg, r'<rect[^>]* opacity="')  # a veil would push text below the contrast that test_contrast checks
+                self.assertEqual(len(re.findall(r"\{animation:", svg)), len(re.findall(r"\{animation:\w+ [\d.]+s \S+ \d+ both\}", svg)))
                 for seconds, cycles in re.findall(r"\{animation:\w+ ([\d.]+)s \S+ (\d+) both\}", svg):
+                    self.assertLessEqual(int(cycles), build_visuals.CYCLES)
                     if not name[1].endswith("-flow"):  # diagrams stand in a block that the reader can close
                         self.assertLessEqual(float(seconds) * int(cycles), 5)
 
     def test_drawings_rest_on_a_complete_still_frame(self):
-        """Without animation, and at the end of it, every element looks as its attributes say."""
+        """Without animation, and at the end of it, every element looks as its attributes say. It may start hidden: a drawing builds itself up."""
         default = {"opacity": "1", "stroke-dashoffset": "0"}
         for rel, svg in build_visuals.outputs().items():
             root = ET.fromstring(svg)
@@ -108,6 +111,9 @@ class Portfolio(unittest.TestCase):
                 times = [float(t) for t, _ in steps]
                 self.assertEqual((times[0], times[-1]), (0, 100), rel)
                 self.assertEqual(times, sorted(times), rel)
+                for _, step in steps:
+                    names = [d.split(":")[0] for d in step.split(";")]
+                    self.assertEqual(len(names), len(set(names)), rel)
                 for prop, value in (d.split(":", 1) for d in steps[-1][1].split(";")):
                     if prop == "transform":
                         self.assertIsNone(e.get("transform"))

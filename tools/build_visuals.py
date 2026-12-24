@@ -26,7 +26,7 @@ TYPE = json.loads((ROOT / "tools/theme/type.json").read_text(encoding="utf-8"))
 ASSETS = "guide/assets"
 CYCLES = 20  # about 5 minutes: the time runs from the loading of the page, also while the diagram is off screen
 EASE = "cubic-bezier(.45,0,.25,1)"
-# amb, cya, vio, grn: the four parts of an agent; in a call amb is the call itself, cya is voice AI, grn is "connected"
+# amb, cya, vio, grn: the four parts of an agent; in a call amb is the call itself, cya is voice AI; on the screens grn is "done"
 PAL = {"dark": {"bg": C["bg"], "bg2": C["bg2"], "panel": C["panel"], "hi": "#1C2C4E", "edge": C["border"], "ink": C["text"], "muted": C["muted"],
                 "line": "#6B7FA6", "brand": C["accent2"], "amb": C["implemented"], "cya": C["accent"], "vio": "#A78BFA", "grn": C["verified"], "on": C["bg"]},
        "light": {"bg": "#F8FAFD", "bg2": "#EDF2FA", "panel": "#FFFFFF", "hi": "#E3ECF8", "edge": "#BCC9DD", "ink": "#0B1220", "muted": "#45556F",
@@ -39,11 +39,11 @@ def num(v):
 
 
 class Drawing:
-    def __init__(self, w, h, theme, seconds, cycles=1):
+    def __init__(self, w, h, theme, seconds, cycles=1, flat=False):
         self.w, self.h, self.p, self.seconds, self.cycles = w, h, PAL[theme], seconds, cycles
-        self.smallest = 24 if w == 600 else 20
+        self.smallest = 24 if w == 600 else 23
         self.o, self.frames, self.rules, self.glyphs = [], {}, {}, {}
-        self.o.append(f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="20" fill="url(#bg)" stroke="{self.p["edge"]}" stroke-width="2"/>')
+        self.o.append(f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="20" fill="{self.p["bg"] if flat else "url(#bg)"}" stroke="{self.p["edge"]}" stroke-width="2"/>')
 
     # shapes; colours are names from PAL
     def attrs(self, fill, stroke, sw, extra):
@@ -112,9 +112,9 @@ class Drawing:
 
     def shake(self, start, end):
         p, t = [(0, "transform:rotate(0deg)")], start
-        while t + .8 <= end:
+        while t + .4 <= end:
             p += [(t, "transform:rotate(0deg)")] + [(t + .1 * i, f"transform:rotate({a}deg)") for i, a in ((1, -14), (2, 14), (3, -14), (4, 0))]
-            t += .8
+            t += .5
         return self.anim(p)
 
     def svg(self, title):
@@ -131,12 +131,12 @@ class Drawing:
 ALT = {
     ("banner", "en"): "ASRP Engineering Portfolio. AI-agent platform: words become an agent. Cloud telephony: everyone rings, one is connected",
     ("banner", "ru"): "Инженерное портфолио ASRP. Платформа ИИ-агентов: слова становятся агентом. Облачная телефония: звонят всем, соединён один",
-    ("ai-agent-platform-hero", "en"): "Stylised screens: a task described in prose, the agent definition made from it, and the agent in three channels",
-    ("ai-agent-platform-hero", "ru"): "Стилизованные экраны: задача, описанная прозой, определение агента из неё и этот агент в трёх каналах",
+    ("ai-agent-platform-hero", "en"): "Stylised screens, not screenshots: a task in prose, the agent definition made from it, the agent in three channels",
+    ("ai-agent-platform-hero", "ru"): "Стилизованные экраны, не снимки: задача прозой, определение агента из неё и этот агент в трёх каналах",
     ("ai-agent-platform-flow", "en"): "Diagram: a meta-agent and sub-makers turn a brief into one agent definition that feeds three channels of one tenant",
     ("ai-agent-platform-flow", "ru"): "Схема: мета-агент и суб-мейкеры превращают описание в одно определение агента для трёх каналов одного арендатора",
-    ("cloud-telephony-platform-hero", "en"): "Stylised screens of one problem seen three times: who is on the line, who answered first, what the caller said",
-    ("cloud-telephony-platform-hero", "ru"): "Стилизованные экраны одной задачи, увиденной трижды: кто на линии, кто ответил первым, что сказал звонящий",
+    ("cloud-telephony-platform-hero", "en"): "Stylised screens, not screenshots. One problem seen three times: who is on the line, who answered first, what was said",
+    ("cloud-telephony-platform-hero", "ru"): "Стилизованные экраны, не снимки. Одна задача, увиденная трижды: кто на линии, кто ответил первым, что сказано",
     ("cloud-telephony-platform-flow", "en"): "Diagram of one call in time: voice AI reports, the backend decides, all ring, one lock connects the first answer",
     ("cloud-telephony-platform-flow", "ru"): "Схема звонка во времени: голосовой ИИ сообщает, backend решает, звонят всем, одна блокировка соединяет первого",
 }
@@ -144,11 +144,11 @@ DESCRIPTION = {
     ("ai-agent-platform-hero", "en"): "Stylised screens drawn from the text of this page; they are not screenshots, and the sample brief is made up of the tasks named here. In the agent "
         "builder a brief in plain language stands on the left; on the right is the agent definition with its four parts: purpose, instructions, tools and "
         "knowledge. Beside it the same agent works in three channels: a website chat, an add-in in the mail client and an email agent with no human in the "
-        "loop. In the animation the brief is typed, the four parts are filled in and the channels appear.",
+        "loop: email received, type determined, case opened. In the animation the brief appears line by line, then the four parts, then the channels.",
     ("ai-agent-platform-hero", "ru"): "Стилизованные экраны нарисованы по тексту этой страницы; это не снимки экрана, а пример описания составлен из названных здесь задач. В "
         "конструкторе агента слева описание обычным языком, справа определение агента из четырёх частей: назначение, инструкции, инструменты и знания. Рядом "
-        "тот же агент работает в трёх каналах: в чате на сайте, в надстройке почтового клиента и как почтовый агент без человека в цикле. В анимации "
-        "описание печатается, заполняются четыре части, появляются каналы.",
+        "тот же агент работает в трёх каналах: в чате на сайте, в надстройке почтового клиента и как почтовый агент без человека в цикле: письмо "
+        "получено, тип определён, кейс заведён. В анимации описание появляется построчно, затем четыре части, затем каналы.",
     ("ai-agent-platform-flow", "en"): "Left to right (top to bottom on a phone), inside the frame of one tenant. A brief in plain words goes to the meta-agent. The meta-agent decomposes it "
         "and hands parts of the work to specialized sub-makers, drawn as circles on the strands; their number here is not a claim. The results make one agent "
         "definition with four parts: purpose, instructions, tools and knowledge. The same definition, all four parts of it, feeds three channels: a website "
@@ -158,23 +158,23 @@ DESCRIPTION = {
         "одно определение агента из четырёх частей: назначение, инструкции, инструменты и знания. Одно и то же определение, все четыре части, получают три "
         "канала: чат на сайте, надстройка в почтовом клиенте и автономный почтовый агент. В анимации нити вырастают в этом порядке.",
     ("cloud-telephony-platform-hero", "en"): "Stylised screens drawn from the text of this page; they are not screenshots. Three screens show one problem seen three times: each system owns only a "
-        "part of the truth about a call. External phone system: who is on the line, with a local mirror that is reconciled. Ring-all routing: everyone "
+        "part of the truth about a call. External phone system: who is available, on a call or logged out, with a local mirror that is reconciled. Ring-all routing: everyone "
         "available rings and the first to answer is connected. Voice AI: what the caller said becomes a structured result. In the animation the three "
         "screens reach their results one after another.",
     ("cloud-telephony-platform-hero", "ru"): "Стилизованные экраны нарисованы по тексту этой страницы; это не снимки экрана. Три экрана показывают одну задачу, увиденную трижды: каждая система "
-        "владеет только частью истины о звонке. Внешняя телефония: кто на линии, с местным зеркалом, которое сверяется. Ring-all маршрутизация: звонят всем "
+        "владеет только частью истины о звонке. Внешняя телефония: кто свободен, на линии или вышел, с местным зеркалом, которое сверяется. Ring-all маршрутизация: звонят всем "
         "свободным, соединён ответивший первым. Голосовой ИИ: сказанное звонящим становится структурированным результатом. В анимации три экрана по "
         "очереди приходят к своему итогу.",
     ("cloud-telephony-platform-flow", "en"): "One call on tracks of time, left to right (top to bottom on a phone). The caller passes the menu; then voice AI joins the call over two-way audio. The "
         "model only reports what it understood; the backend decides where the call goes. Everyone available rings at once. One lock admits the first answer, "
         "which is connected; an answer that comes milliseconds later is hung up (cross). The drawing puts voice AI and ring-all routing on one line to save "
         "space; the case does not say that every call uses both. Four tracks stand for everyone available. The external phone system is shown in section 3. "
-        "In the animation a marker moves along the call and slows down at the race.",
+        "In the animation a marker moves along the call, uncovers it and slows down at the race.",
     ("cloud-telephony-platform-flow", "ru"): "Один звонок на дорожках времени, слева направо (на телефоне сверху вниз). Звонящий проходит меню, затем к звонку по двусторонней аудиосвязи "
         "подключается голосовой ИИ. Модель только сообщает, что поняла; куда направить звонок, решает backend. Телефоны звонят у всех свободных одновременно. "
         "Одна блокировка пропускает первый ответ, и он соединяется; ответ на миллисекунды позже завершается (крестик). Голосовой ИИ и ring-all маршрутизация "
         "нарисованы на одной линии ради краткости: в кейсе не сказано, что каждый звонок использует обе подсистемы. Четыре дорожки обозначают всех "
-        "свободных. Внешняя телефонная система показана в разделе 3. В анимации отметка движется вдоль звонка и замедляется в момент гонки.",
+        "свободных. Внешняя телефонная система показана в разделе 3. В анимации отметка движется вдоль звонка, открывает его и замедляется в момент гонки.",
 }
 PARTS = {"en": ("purpose", "instructions", "tools", "knowledge"), "ru": ("назначение", "инструкции", "инструменты", "знания")}
 BRIEF = {"en": (("Answer", "site visitors."), ("Sort", "incoming email."), ("Use", "the tools."), ("Rely on", "the documents.")),
@@ -212,8 +212,8 @@ def receiver(s, x, y, fill, extra="", k=1.15):
     s.close()
 
 
-def person(s, x, y):
-    s.circle(x, y, 21, "hi")
+def person(s, x, y, back="hi"):
+    s.circle(x, y, 21, back)
     s.circle(x, y - 6, 7, "muted")
     s.path(f"M{num(x - 12)} {num(y + 13)}a12 10 0 0 1 24 0z", None, 0, "muted")
 
@@ -305,7 +305,7 @@ def banner(lang, theme, mobile):
             draw(s, t, 32, y + 178, 572)
         return s
     s = Drawing(1200, 500, theme, 5)
-    s.text(48, 60, " ".join(t["name"]).replace("- ", "-"), 22, "brand", 700, track=1.5)
+    s.text(48, 60, " ".join(t["name"]).replace("- ", "-"), 24, "brand", 700, track=1.5)
     s.text(1152, 60, t["mark"], 26, "cya", 700, "end")
     end = s.text(48, 130, " ".join(t["title"]), 64, "ink", 700)
     pills(s, end + 40, 90, labels)
@@ -332,14 +332,14 @@ def brief_box(s, t, x, y, w, h, size):
     s.rect(x, y, w, h, "hi", 12)
     for i, line in enumerate(t["lines"]):
         end = s.text(x + 18, y + 38 + i * 33, line, size, "ink", extra=s.fade(.1 + i * .2, .2), fit=w - 36)
-    s.path(f"M{num(end + 7)} {y + 38 + i * 33 - 21}v27", "cya", 3, None, s.fade(1.6, .1))
+    s.path(f"M{num(end + 7)} {y + 38 + i * 33 - 21}v27", "cya", 3, None, s.fade(.1 + i * .2, .1))
 
 
 def parts_box(s, lang, x, y, w):
     for i, (name, c) in enumerate(zip(PARTS[lang], FOUR)):
         yy = y + i * 66
         s.rect(x, yy, w, 58, "hi", 12)
-        s.open(s.fade(.8 + i * .35))
+        s.open(s.fade(1.6 + i * .25))
         s.rect(x, yy, 10, 58, c, 5)
         s.text(x + 28, yy + 38, name[0].upper() + name[1:], 28, "ink", 600)
         tick(s, x + w - 30, yy + 29, 14, c)
@@ -395,36 +395,36 @@ def agent_hero(lang, theme, mobile):
         brief_box(s, t, 44, 274, 512, box, 28)
         s.text(48, y + 18, t["def"], 24, "muted")
         parts_box(s, lang, 44, y + 30, 512)
-        chat_card(s, t, 24, y + 330, 552, 2.7)
-        for x, draw, start in ((24, addin_card, 3), (306, mail_card, 3.3)):
+        chat_card(s, t, 24, y + 330, 552, 2.9)
+        for x, draw, start in ((24, addin_card, 3.15), (306, mail_card, 3.4)):
             draw(s, t, x, y + 526, 270, start)
         return s
     s = Drawing(1200, 640, theme, 5)
     for i, line in enumerate(t["head"]):
         s.text(48, 86 + i * 54, line, 50, "ink", 700)
-    s.rect(48, 226, 736, 376, "panel", 18, "edge")
+    s.rect(48, 226, 736, 388, "panel", 18, "edge")
     s.text(72, 268, t["window"], 26, "ink", 600)
     s.path("M49 288H783", "edge", 2)
-    s.text(72, 320, t["brief"], 22, "muted")
+    s.text(72, 320, t["brief"], 24, "muted")
     brief_box(s, t, 72, 332, 316, 258, 27)
-    s.text(416, 320, t["def"], 22, "muted")
+    s.text(416, 320, t["def"], 24, "muted")
     parts_box(s, lang, 416, 332, 344)
-    chat_card(s, t, 824, 38, 328, 2.6)
-    addin_card(s, t, 824, 232, 328, 2.9)
-    mail_card(s, t, 824, 422, 328, 3.2)
+    chat_card(s, t, 824, 38, 328, 2.9)
+    addin_card(s, t, 824, 232, 328, 3.15)
+    mail_card(s, t, 824, 422, 328, 3.4)
     return s
 
 
 # --- agents: diagram -------------------------------------------------------------------------------------------------
-FLOW = {"en": {"brief": "Brief in words", "meta": "meta-agent", "subs": "sub-makers", "def": "One definition", "to": "Three channels", "tenant": "one tenant"},
-        "ru": {"brief": "Описание словами", "meta": "мета-агент", "subs": "суб-мейкеры", "def": "Одно определение", "to": "Три канала", "tenant": "один арендатор"}}
+FLOW = {"en": {"brief": "Brief in words", "meta": "meta-agent", "subs": "sub-makers", "def": "One definition", "def1": "Definition", "to": "Three channels", "to1": "Channels", "tenant": "one tenant"},
+        "ru": {"brief": "Описание словами", "meta": "мета-агент", "subs": "суб-мейкеры", "def": "Одно определение", "def1": "Определение", "to": "Три канала", "to1": "Каналы", "tenant": "один арендатор"}}
 
 
 def agent_flow(lang, theme, mobile):
     t = FLOW[lang]
     if mobile:
-        s = Drawing(600, 1240, theme, 12, CYCLES)
-        s.rect(20, 40, 560, 1176, None, 18, "line", 2.5, 'stroke-dasharray="10 8"')
+        s = Drawing(600, 1276, theme, 12, CYCLES)
+        s.rect(20, 40, 560, 1212, None, 18, "line", 2.5, 'stroke-dasharray="10 8"')
         w = s.width(t["tenant"], 24, 600) + 28
         s.rect(300 - w / 2, 24, w, 32, "bg")
         s.text(300, 48, t["tenant"], 24, "muted", 600, "middle")
@@ -436,9 +436,9 @@ def agent_flow(lang, theme, mobile):
             s.path(f"M{300 + o * 5} 292C{300 + o * 5} 320 {300 + o} 316 {300 + o} 350", "ink", 4, None, s.grow(.6 + i * .1, 1.6 + i * .1))
         s.rect(196, 350, 208, 60, "ink", 14)
         s.text(300, 390, t["meta"], 30, "bg", 700, "middle", fit=190)
-        top = 540
-        s.text(338, 470, t["subs"], 26, "muted")
-        s.text(214, 522, t["def"], 26, "ink", 600)
+        top = 576
+        s.text(166, 517, t["subs"], 26, "muted")
+        s.text(214, 562, t["def"], 26, "ink", 600)
         for i, c in enumerate(FOUR):
             x, y = 222 + i * 18, top + i * 62 + 31
             lane = 142 - i * 26
@@ -451,15 +451,15 @@ def agent_flow(lang, theme, mobile):
             s.close()
             for k, xx in enumerate((112, 300, 488)):
                 a, b = 330 + i * 36, xx + (i - 1.5) * 13
-                s.path(f"M{a} 788C{a} 860 {b} 850 {b} 936", c, 5, None, s.grow(5.6, 7.2))
-                s.rect(b - 6.5, 936, 13, 16, c, 0, extra=s.fade(7.1, .2))
-        s.text(300, 1160, t["to"], 26, "muted", 400, "middle")
+                s.path(f"M{a} 824C{a} 896 {b} 886 {b} 972", c, 5, None, s.grow(5.6, 7.2))
+                s.rect(b - 6.5, 972, 13, 16, c, 0, extra=s.fade(7.1, .2))
+        s.text(300, 1196, t["to"], 26, "muted", 400, "middle")
         for k, xx in enumerate((112, 300, 488)):
             s.open(s.fade(7.2))
-            s.text(xx, 1000, CHANNELS[lang][k][0], 30, "ink", 700, "middle", fit=172)
-            s.text(xx, 1036, CHANNELS[lang][k][1], 26, "muted", 400, "middle", fit=172)
+            s.text(xx, 1036, CHANNELS[lang][k][0], 30, "ink", 700, "middle", fit=172)
+            s.text(xx, 1072, CHANNELS[lang][k][1], 26, "muted", 400, "middle", fit=172)
             s.close()
-        s.path("M112 1090V1106H488V1090M300 1106V1122", "line", 2.5)
+        s.path("M112 1126V1142H488V1126M300 1142V1158", "line", 2.5)
         return s
     s = Drawing(1200, 680, theme, 12, CYCLES)
     s.rect(24, 44, 1152, 612, None, 18, "line", 2.5, 'stroke-dasharray="10 8"')
@@ -468,9 +468,9 @@ def agent_flow(lang, theme, mobile):
     s.text(600, 52, t["tenant"], 24, "muted", 600, "middle")
     cy, bh, x0, x1 = 378, 76, 728, 914
     s.text(56, 114, t["brief"], 26, "muted")
-    s.text((x0 + x1) / 2, 114, t["def"], 26, "muted", 400, "middle", fit=186)
-    s.text(1012, 114, t["to"], 26, "muted", fit=148)
-    s.text(636, 114, t["subs"], 26, "muted", 400, "middle", fit=140)
+    s.text((x0 + x1) / 2, 114, t["def1"], 26, "muted", 400, "middle")
+    s.text(1012, 114, t["to1"], 26, "muted")
+    s.text(636, 114, t["subs"], 26, "muted", 400, "middle")
     for i, (a, b) in enumerate(BRIEF[lang]):
         y, c, yb = 196 + i * 120, FOUR[i], cy + (i - 1.5) * bh
         s.text(56, y, a, 36, "ink", 700)
@@ -505,10 +505,10 @@ def agent_flow(lang, theme, mobile):
 SCREENS = {
     "en": {"head": ("One problem,", "seen three times"), "a": ("Who is on the line", "External phone system"), "b": ("Who answered first", "Ring-all routing"),
            "c": ("What the caller said", "Voice AI"), "op": "Operator", "state": ("available", "on a call", "available", "logged out"), "was": "available", "mirror": "Mirror reconciled",
-           "won": "connected", "result": "Structured result"},
+           "won": "7: connected", "result": "Structured result"},
     "ru": {"head": ("Одна задача,", "увиденная трижды"), "a": ("Кто на линии", "Внешняя телефония"), "b": ("Кто ответил первым", "Ring-all маршрутизация"),
            "c": ("Что сказал звонящий", "Голосовой ИИ"), "op": "Оператор", "state": ("свободен", "на линии", "свободен", "вышел"), "was": "свободен", "mirror": "Зеркало сверено",
-           "won": "соединён", "result": "Структурированный итог"},
+           "won": "7: соединён", "result": "Структурированный итог"},
 }
 
 
@@ -539,9 +539,9 @@ def ring_all(s, t, x, y, w):
         yy, win = y + 106 + i * 72, i == 2
         s.rect(x + 14, yy - 32, w - 28, 64, "hi", 14)
         if win:
-            s.rect(x + 14, yy - 32, w - 28, 64, "grn", 14, extra=s.fade(2.9))
-        person(s, x + 46, yy)
-        name, right = f"{t['op']} {i + 1}", x + w - 48
+            s.rect(x + 14, yy - 32, w - 28, 64, "amb", 14, extra=s.fade(2.9))
+        person(s, x + 46, yy, "panel")
+        name, right = f"{t['op']} {i + 5}", x + w - 48  # other operators than on the first screen
         if win:
             gone = 'opacity="0" ' + s.anim([(0, "opacity:1"), (2.9, "opacity:1"), (3, "opacity:0")])
             s.text(x + 80, yy + 9, name, 25, "ink", 600, extra=gone)
@@ -551,7 +551,7 @@ def ring_all(s, t, x, y, w):
             s.open(s.fade(2.9))
             s.text(x + 80, yy + 9, t["won"], 26, "on", 700)
             s.circle(right, yy, 15, "on")
-            s.path(f"M{num(right - 7)} {yy + 1}l5 5l9 -11", "grn", 3.6, None, ROUND + ' stroke-linejoin="round"')
+            s.path(f"M{num(right - 7)} {yy + 1}l5 5l9 -11", "amb", 3.6, None, ROUND + ' stroke-linejoin="round"')
             s.close()
         else:
             s.text(x + 80, yy + 9, name, 25, "ink", 600)
@@ -594,23 +594,23 @@ def phone_hero(lang, theme, mobile):
 
 # --- telephony: diagram ----------------------------------------------------------------------------------------------
 CALL = {"en": {"title": "One call in time", "call": "Caller", "menu": "Menu", "ai": "Voice AI", "be": "Backend", "all": ("Everyone", "available"), "says": "reports", "does": "decides",
-               "lock": "one lock", "won": "first: connected", "late": "hung up", "ms": "milliseconds"},
+               "lock": "one lock", "won": "first: connected", "late": "hung up", "ms": "milliseconds", "later": ("milliseconds", "later")},
         "ru": {"title": "Один звонок во времени", "call": "Звонящий", "menu": "Меню", "ai": "Голосовой ИИ", "be": "Backend", "all": ("Все", "свободные"), "says": "сообщает", "does": "решает",
-               "lock": "одна блокировка", "won": "первый: соединён", "late": "завершён", "ms": "миллисекунды"}}
+               "lock": "одна блокировка", "won": "первый: соединён", "late": "завершён", "ms": "миллисекунды", "later": ("на миллисекунды", "позже")}}
 
 
 def playhead(s, stops, start, size, axis):
-    """The part of the call that is still to come is dimmed. In the still frame the marker is parked out of sight."""
+    """The part of the call that is still to come is covered, not dimmed: dimmed text would be too faint to read. In the still frame the marker is parked out of sight."""
     park = start + size + 60
     at = (lambda v: f"transform:translate({v - park}px,0px)") if axis == "x" else (lambda v: f"transform:translate(0px,{v - park}px)")
     s.open('clip-path="url(#all)"')
     s.open(s.anim([(0, at(start))] + [(sec, at(v)) for sec, v in stops] + [(s.seconds, at(park))]))
     if axis == "x":
-        s.rect(park, 92, 1000, 664, "bg", 0, extra='opacity=".5"')
+        s.rect(park, 92, 1000, 664, "bg")
         s.path(f"M{park} 100V752", "ink", 3)
         s.path(f"M{park - 10} 92h20l-10 14z", None, 0, "ink")
     else:
-        s.rect(4, park, 592, 1300, "bg", 0, extra='opacity=".5"')
+        s.rect(4, park, 592, 1300, "bg")
         s.path(f"M14 {park}H586", "ink", 3)
         s.path(f"M14 {park - 10}v20l14 -10z", None, 0, "ink")
     s.close()
@@ -620,7 +620,7 @@ def playhead(s, stops, start, size, axis):
 def phone_flow(lang, theme, mobile):
     t = CALL[lang]
     if mobile:
-        s = Drawing(600, 1190, theme, 14, CYCLES)
+        s = Drawing(600, 1190, theme, 18, CYCLES, flat=True)
         s.text(32, 66, t["title"], 40, "ink", 700)
         s.text(32, 124, t["call"], 26, "ink", 600)
         s.path(wave(146, 1150, 74, 24, 9, 1.1, ((640, 940),), True), "amb", 4, None, ROUND)
@@ -644,7 +644,7 @@ def phone_flow(lang, theme, mobile):
         s.text(568, 686, " ".join(t["all"]), 24, "ink", 600, "end", fit=250)
         for i, x in enumerate(xs):
             s.circle(x, y0, 5, "ink")
-            s.path(f"M{x} {y0}V{gate + 34 if i == 3 else gate}", "edge", 2)
+            s.path(f"M{x} {y0}V{gate + 34 if i == 3 else gate}", "line", 1.5)
             y = y0 + 24
             while y < (gate + 34 if i == 3 else gate - 8):
                 s.path(f"M{x - 15} {y}h30", "muted", 5, None, ROUND)
@@ -655,18 +655,19 @@ def phone_flow(lang, theme, mobile):
         s.text(208, gate + 258, t["won"], 26, "ink", 700)
         s.path("M489 948l22 22m0 -22l-22 22", "muted", 5, None, ROUND)
         s.text(568, 1010, t["late"], 25, "muted", 600, "end")
-        s.text(568, 1044, t["ms"], 24, "muted", 400, "end", fit=200)
+        for i, line in enumerate(t["later"]):
+            s.text(568, 1042 + i * 30, line, 24, "muted", 400, "end")
         s.text(120, 950, t["lock"].split(" ")[0], 24, "ink", 600)
         s.text(120, 980, t["lock"].split(" ", 1)[1], 24, "ink", 600, fit=152)
         playhead(s, ((1.2, 170), (2.4, 280), (5.2, 520), (6.4, 650), (8.2, 880), (9.4, 908), (10.6, 960), (12, 1180)), 140, 1050, "y")
         return s
-    s = Drawing(1200, 760, theme, 14, CYCLES)
+    s = Drawing(1200, 760, theme, 18, CYCLES, flat=True)
     left, right = 236, 1152
     y = dict(call=150, menu=232, ai=314, be=396, p1=498, p2=560, p3=622, p4=684)
     menu, ai, ai2, be2, gate, late = 310, 420, 620, 712, 914, 946
     for k, yy in y.items():
         end = {"be": gate, "p1": gate, "p3": gate, "p4": late}.get(k, right)
-        s.path(f"M{left} {yy}H{end}", "edge", 2)
+        s.path(f"M{left} {yy}H{end}", "line", 1.5)
         if k in t:
             s.text(48, yy + 9, t[k], 28, "ink", 600)
     for i, line in enumerate(t["all"]):

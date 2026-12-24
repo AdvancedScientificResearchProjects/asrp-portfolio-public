@@ -9,12 +9,12 @@
 <source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="../../guide/assets/ai-agent-platform-hero-mobile-light.en.svg">
 <source media="(max-width: 767px)" srcset="../../guide/assets/ai-agent-platform-hero-mobile-dark.en.svg">
 <source media="(prefers-color-scheme: light)" srcset="../../guide/assets/ai-agent-platform-hero-light.en.svg">
-<img src="../../guide/assets/ai-agent-platform-hero-dark.en.svg" width="100%" alt="Stylised screens: a task described in prose, the agent definition made from it, and the agent in three channels">
+<img src="../../guide/assets/ai-agent-platform-hero-dark.en.svg" width="100%" alt="Stylised screens, not screenshots: a task in prose, the agent definition made from it, the agent in three channels">
 </picture>
 
 <details><summary>Figure description</summary>
 
-Stylised screens drawn from the text of this page; they are not screenshots, and the sample brief is made up of the tasks named here. In the agent builder a brief in plain language stands on the left; on the right is the agent definition with its four parts: purpose, instructions, tools and knowledge. Beside it the same agent works in three channels: a website chat, an add-in in the mail client and an email agent with no human in the loop. In the animation the brief is typed, the four parts are filled in and the channels appear.
+Stylised screens drawn from the text of this page; they are not screenshots, and the sample brief is made up of the tasks named here. In the agent builder a brief in plain language stands on the left; on the right is the agent definition with its four parts: purpose, instructions, tools and knowledge. Beside it the same agent works in three channels: a website chat, an add-in in the mail client and an email agent with no human in the loop: email received, type determined, case opened. In the animation the brief appears line by line, then the four parts, then the channels.
 
 </details>
 <!-- /visual -->

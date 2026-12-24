@@ -1,26 +1,26 @@
 {
  "projects/ai-agent-platform/pdfs/ai-agent-platform-en.pdf": {
-  "sha256": "0e936d6c2973d298c56648c9e3cb59e76c94a69b17056745eef87aaf607a12d7",
+  "sha256": "8d014b6dfd93cf126cc4aa0d785cadc6de1c2873eb3f7e98f2972665321f4389",
   "source": "projects/ai-agent-platform/README.md",
-  "source_sha256": "2276558c7bb87ac94e0b1769155c8c48ec12299aea180d5a7c7bd3a2a46caf9f",
+  "source_sha256": "4d953c7672e302b1bd67a818dd1735194e0a7d2a783c7ea3741e17144cd1f508",
   "builder_sha256": "d7e5e591a12ddfe4844bff86c5fec77fce10f0bf9c460fbb70668ac743f223b3"
  },
  "projects/ai-agent-platform/pdfs/ai-agent-platform-ru.pdf": {
-  "sha256": "d27141ae93cd9c6446f5512ae7f5c519d0ce202d00b9c89c97387884e3c9145f",
+  "sha256": "97cd3cbc6498721e9770084db3394fb7da60e455636dcf6c4bb8506ee5e1da7f",
   "source": "projects/ai-agent-platform/README.ru.md",
-  "source_sha256": "d3ad97676d543b30c94ff8fac065f801f2f9dc8aea24dbeb3db036e95c51d910",
+  "source_sha256": "01ad231405f590b002460ace83c7592643b5868d5a193bdd2f7e7e94a13cae2c",
   "builder_sha256": "d7e5e591a12ddfe4844bff86c5fec77fce10f0bf9c460fbb70668ac743f223b3"
  },
  "projects/cloud-telephony-platform/pdfs/cloud-telephony-platform-en.pdf": {
-  "sha256": "0d72ee5ca58318b55fa9d460e16750fbb98e5be1a83b14cb0f9d235c91bbebdc",
+  "sha256": "ce8909816747c85035b049c24648614df4809592718b5e6a1af82dcb647f73fe",
   "source": "projects/cloud-telephony-platform/README.md",
-  "source_sha256": "90ceb2d201f00ab83423a4683947a52a30ad48a86a2a5aaf87c226f0c812d82b",
+  "source_sha256": "aa5a28e3ae520854421ba852d111722d4e15abd169489281ba6bd1ce1b240437",
   "builder_sha256": "d7e5e591a12ddfe4844bff86c5fec77fce10f0bf9c460fbb70668ac743f223b3"
  },
  "projects/cloud-telephony-platform/pdfs/cloud-telephony-platform-ru.pdf": {
-  "sha256": "72f4128ac12420a80d4571bab530222bf234d3274a005e8fecc0ad1990a87599",
+  "sha256": "4c8966f985467e8adda5b5c1b1556dae8f220743fdb6ffe6fde6b13e898b2b98",
   "source": "projects/cloud-telephony-platform/README.ru.md",
-  "source_sha256": "84477b651bf07cd48aeab1e05c51625472f25ccb12715882cdddc088c477ae84",
+  "source_sha256": "b98eb7eea833d69d1e72bf7bc4eae7e7d40be3deb22ad2cc3f5f40fa353005ba",
   "builder_sha256": "d7e5e591a12ddfe4844bff86c5fec77fce10f0bf9c460fbb70668ac743f223b3"
  }
 }
