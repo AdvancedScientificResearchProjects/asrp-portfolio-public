@@ -51,7 +51,7 @@ def link_text(c, lang):
 
 
 def heroes(lang):
-    return "\n\n".join(f'<a href="projects/{c["slug"]}/README{md(lang)}">\n{build_visuals.picture(c["slug"] + "-hero", lang, alt=link_text(c, lang))}\n</a>' for c in CASES)
+    return "\n\n".join(f'**{c["title"][lang]}**\n\n<a href="projects/{c["slug"]}/README{md(lang)}">\n{build_visuals.picture(c["slug"] + "-hero", lang, alt=link_text(c, lang))}\n</a>' for c in CASES)
 
 
 def case_page(path, lang):
@@ -71,17 +71,27 @@ def readme(lang):
 
 # {HUB['title']['en']}
 
-**Software projects delivered by ASRP (Advanced Scientific Research Projects).** Each case states the problem, what was built and what ASRP did. Cases in this portfolio: {len(CASES)}.
+**This portfolio presents two enterprise communications projects by ASRP.** For an AI agent platform, our team built the back end and the services that deploy agents across customer channels. For a cloud telephony platform, we developed three subsystems for PBX integration, call routing and voice AI. The agent platform was in production as of 20 August 2026. Selected telephony subsystems reached pilot deployment.
 
-> The cases are **anonymized**: clients and products are not named. The texts are ASRP's own account of its work; they have not been independently verified.
+[AI agent platform](projects/ai-agent-platform/README.md) · [Cloud telephony](projects/cloud-telephony-platform/README.md)
 
-{build_visuals.picture("banner", lang)}
+> Our team wrote these {len(CASES)} **anonymized** case studies. Clients and their products are not named. The accounts have not been independently verified.
+
+<a href="projects/README.md"><picture><source media="(max-width: 1099px)" srcset="guide/covers/cover-mobile.en.svg"><img src="guide/covers/cover.en.svg" width="100%" alt="Two software services on the left and customer channels on the right illustrate message routing."></picture></a>
 
 ## Cases
 
 {heroes(lang)}
 
 {table(lang, 'projects/')}
+
+<details><summary>Compare the two systems</summary>
+
+{build_visuals.picture("banner", lang)}
+
+</details>
+
+<a href="projects/cloud-telephony-platform/README.md"><picture><source media="(max-width: 1099px)" srcset="assets/reading/feature-mobile.svg"><img src="assets/reading/feature.svg" width="100%" alt="Who took the call? If two agents answer at once, only one should be connected to the caller. Explore call routing."></picture></a>
 
 ## Where to go next
 
@@ -112,17 +122,27 @@ Case texts and PDFs in `projects/`, and quotations from them: all rights reserve
 
 # {HUB['title']['ru']}
 
-**Программные проекты, реализованные ASRP (Advanced Scientific Research Projects).** В каждом кейсе: задача, что построено и что сделала ASRP. Кейсов в портфолио: {len(CASES)}.
+**В портфолио представлены два проекта ASRP в области корпоративных коммуникаций.** Для платформы ИИ-агентов мы создали серверную часть и сервисы развёртывания агентов в каналах связи с клиентами. Для облачной телефонии мы разработали три подсистемы — интеграцию с АТС, маршрутизацию вызовов и голосовой ИИ. По данным на 20 августа 2026 года платформа ИИ-агентов находилась в промышленной эксплуатации. Отдельные подсистемы телефонии дошли до пилотного внедрения.
 
-> Кейсы **анонимизированы**: клиенты и продукты не названы. Это собственный рассказ ASRP о своей работе; независимо он не проверялся.
+[Платформа ИИ-агентов](projects/ai-agent-platform/README.ru.md) · [Облачная телефония](projects/cloud-telephony-platform/README.ru.md)
 
-{build_visuals.picture("banner", lang)}
+> Оба проекта описала команда ASRP. Мы сохранили анонимность заказчиков и их продуктов. Независимая проверка этих описаний не проводилась.
+
+<a href="projects/README.ru.md"><picture><source media="(max-width: 1099px)" srcset="guide/covers/cover-mobile.ru.svg"><img src="guide/covers/cover.ru.svg" width="100%" alt="Слева показаны два программных сервиса, справа — каналы общения с клиентами. Линии иллюстрируют маршрутизацию."></picture></a>
 
 ## Кейсы
 
 {heroes(lang)}
 
 {table(lang, 'projects/')}
+
+<details><summary>Сопоставить две системы</summary>
+
+{build_visuals.picture("banner", lang)}
+
+</details>
+
+<a href="projects/cloud-telephony-platform/README.ru.md"><picture><source media="(max-width: 1099px)" srcset="assets/reading/feature-mobile.ru.svg"><img src="assets/reading/feature.ru.svg" width="100%" alt="Кто принял звонок? Когда отвечают два оператора, система должна соединить с клиентом только одного. Разобрать маршрутизацию вызовов."></picture></a>
 
 ## Куда идти дальше
 
