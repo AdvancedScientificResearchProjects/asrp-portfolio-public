@@ -4,9 +4,11 @@
 
 # ASRP Engineering Portfolio
 
-**Software projects delivered by ASRP (Advanced Scientific Research Projects).** Each case states the problem, what was built and what ASRP did. Cases in this portfolio: 2.
+**ASRP develops software for enterprise communications.** For an AI agent platform, our team built the back end and the services that deploy agents across customer channels. For a cloud telephony platform, we developed three subsystems for PBX integration, call routing and voice AI. Selected subsystems reached pilot deployment.
 
-> The cases are **anonymized**: clients and products are not named. The texts are ASRP's own account of its work; they have not been independently verified.
+[AI agent platform](projects/ai-agent-platform/README.md) · [Cloud telephony](projects/cloud-telephony-platform/README.md)
+
+> Our team wrote these 2 **anonymized** case studies. Clients and their products are not named. The accounts have not been independently verified.
 
 <picture>
 <source media="(max-width: 1099px) and (prefers-color-scheme: light)" srcset="guide/assets/banner-mobile-light.en.svg">
@@ -17,6 +19,8 @@
 
 ## Cases
 
+**Multi-Tenant AI-Agent Platform**
+
 <a href="projects/ai-agent-platform/README.md">
 <picture>
 <source media="(max-width: 1099px) and (prefers-color-scheme: light)" srcset="guide/assets/ai-agent-platform-hero-mobile-light.en.svg">
@@ -25,6 +29,8 @@
 <img src="guide/assets/ai-agent-platform-hero-dark.en.svg" width="100%" alt="Case: Multi-Tenant AI-Agent Platform. Stylised screens, not screenshots: a task in prose, the agent definition made from it, the agent in three channels">
 </picture>
 </a>
+
+**Cloud Telephony Platform: Call Routing, PBX Integration and Voice AI**
 
 <a href="projects/cloud-telephony-platform/README.md">
 <picture>
@@ -39,6 +45,8 @@
 |---|---|---|---|---|---|
 | **[Multi-Tenant AI-Agent Platform](projects/ai-agent-platform/README.md)**<br>A platform where an operator describes an agent in prose and deploys it across several customer-facing channels. | Core engineering of the multi-tenant backend, agent-deployment layer, email pipeline, observability and agent contract | since 2025 | in production (as of 2026-08-20) | anonymized | [EN](projects/ai-agent-platform/pdfs/ai-agent-platform-en.pdf) · [RU](projects/ai-agent-platform/pdfs/ai-agent-platform-ru.pdf) |
 | **[Cloud Telephony Platform: Call Routing, PBX Integration and Voice AI](projects/cloud-telephony-platform/README.md)**<br>Three subsystems of one cloud-telephony platform with one shared problem: keeping state convergent across systems that each own part of the truth. | Three telephony subsystems end to end: external-PBX integration, in-house ring-all routing and the voice-AI call layer | 2025–2026 | pilot (as of 2026-07-11) | anonymized | [EN](projects/cloud-telephony-platform/pdfs/cloud-telephony-platform-en.pdf) · [RU](projects/cloud-telephony-platform/pdfs/cloud-telephony-platform-ru.pdf) |
+
+<a href="projects/cloud-telephony-platform/README.md"><picture><source media="(max-width: 1099px)" srcset="assets/reading/feature-mobile.svg"><img src="assets/reading/feature.svg" width="100%" alt="Who took the call? If two agents answer at once, only one should be connected to the caller. Explore call routing."></picture></a>
 
 ## Where to go next
 

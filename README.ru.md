@@ -4,9 +4,11 @@
 
 # Инженерное портфолио ASRP
 
-**Программные проекты, реализованные ASRP (Advanced Scientific Research Projects).** В каждом кейсе: задача, что построено и что сделала ASRP. Кейсов в портфолио: 2.
+**ASRP разрабатывает программные системы для корпоративных коммуникаций.** Для платформы ИИ-агентов мы создали серверную часть и сервисы развёртывания агентов в каналах связи с клиентами. Для облачной телефонии мы разработали три подсистемы — интеграцию с АТС, маршрутизацию вызовов и голосовой ИИ. До пилотного внедрения дошли отдельные подсистемы.
 
-> Кейсы **анонимизированы**: клиенты и продукты не названы. Это собственный рассказ ASRP о своей работе; независимо он не проверялся.
+[Платформа ИИ-агентов](projects/ai-agent-platform/README.ru.md) · [Облачная телефония](projects/cloud-telephony-platform/README.ru.md)
+
+> Оба проекта описала команда ASRP. Мы сохранили анонимность заказчиков и их продуктов. Независимая проверка этих описаний не проводилась.
 
 <picture>
 <source media="(max-width: 1099px) and (prefers-color-scheme: light)" srcset="guide/assets/banner-mobile-light.ru.svg">
@@ -17,6 +19,8 @@
 
 ## Кейсы
 
+**Мультитенантная платформа ИИ-агентов**
+
 <a href="projects/ai-agent-platform/README.ru.md">
 <picture>
 <source media="(max-width: 1099px) and (prefers-color-scheme: light)" srcset="guide/assets/ai-agent-platform-hero-mobile-light.ru.svg">
@@ -25,6 +29,8 @@
 <img src="guide/assets/ai-agent-platform-hero-dark.ru.svg" width="100%" alt="Кейс: Мультитенантная платформа ИИ-агентов. Стилизованные экраны, не снимки: задача прозой, определение агента из неё и этот агент в трёх каналах">
 </picture>
 </a>
+
+**Платформа облачной телефонии: маршрутизация вызовов, интеграция с АТС и голосовой ИИ**
 
 <a href="projects/cloud-telephony-platform/README.ru.md">
 <picture>
@@ -39,6 +45,8 @@
 |---|---|---|---|---|---|
 | **[Мультитенантная платформа ИИ-агентов](projects/ai-agent-platform/README.ru.md)**<br>Платформа, где оператор описывает агента прозой и разворачивает его в нескольких клиентских каналах. | Основная разработка мультитенантного бэкенда, слоя развёртывания агентов, email-пайплайна, наблюдаемости и контракта агента | с 2025 | в продакшне (на 2026-08-20) | анонимизирован | [EN](projects/ai-agent-platform/pdfs/ai-agent-platform-en.pdf) · [RU](projects/ai-agent-platform/pdfs/ai-agent-platform-ru.pdf) |
 | **[Платформа облачной телефонии: маршрутизация вызовов, интеграция с АТС и голосовой ИИ](projects/cloud-telephony-platform/README.ru.md)**<br>Три подсистемы одной платформы облачной телефонии с общей задачей: удержать сходимость состояния между системами, каждая из которых владеет частью истины. | Три подсистемы телефонии целиком: интеграция с внешней АТС, собственная ring-all маршрутизация и слой голосового ИИ | 2025–2026 | пилот (на 2026-07-11) | анонимизирован | [EN](projects/cloud-telephony-platform/pdfs/cloud-telephony-platform-en.pdf) · [RU](projects/cloud-telephony-platform/pdfs/cloud-telephony-platform-ru.pdf) |
+
+<a href="projects/cloud-telephony-platform/README.ru.md"><picture><source media="(max-width: 1099px)" srcset="assets/reading/feature-mobile.ru.svg"><img src="assets/reading/feature.ru.svg" width="100%" alt="Кто принял звонок? Когда отвечают два оператора, система должна соединить с клиентом только одного. Разобрать маршрутизацию вызовов."></picture></a>
 
 ## Куда идти дальше
 

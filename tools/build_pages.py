@@ -51,7 +51,7 @@ def link_text(c, lang):
 
 
 def heroes(lang):
-    return "\n\n".join(f'<a href="projects/{c["slug"]}/README{md(lang)}">\n{build_visuals.picture(c["slug"] + "-hero", lang, alt=link_text(c, lang))}\n</a>' for c in CASES)
+    return "\n\n".join(f'**{c["title"][lang]}**\n\n<a href="projects/{c["slug"]}/README{md(lang)}">\n{build_visuals.picture(c["slug"] + "-hero", lang, alt=link_text(c, lang))}\n</a>' for c in CASES)
 
 
 def case_page(path, lang):
@@ -71,9 +71,11 @@ def readme(lang):
 
 # {HUB['title']['en']}
 
-**Software projects delivered by ASRP (Advanced Scientific Research Projects).** Each case states the problem, what was built and what ASRP did. Cases in this portfolio: {len(CASES)}.
+**ASRP develops software for enterprise communications.** For an AI agent platform, our team built the back end and the services that deploy agents across customer channels. For a cloud telephony platform, we developed three subsystems for PBX integration, call routing and voice AI. Selected subsystems reached pilot deployment.
 
-> The cases are **anonymized**: clients and products are not named. The texts are ASRP's own account of its work; they have not been independently verified.
+[AI agent platform](projects/ai-agent-platform/README.md) · [Cloud telephony](projects/cloud-telephony-platform/README.md)
+
+> Our team wrote these {len(CASES)} **anonymized** case studies. Clients and their products are not named. The accounts have not been independently verified.
 
 {build_visuals.picture("banner", lang)}
 
@@ -82,6 +84,8 @@ def readme(lang):
 {heroes(lang)}
 
 {table(lang, 'projects/')}
+
+<a href="projects/cloud-telephony-platform/README.md"><picture><source media="(max-width: 1099px)" srcset="assets/reading/feature-mobile.svg"><img src="assets/reading/feature.svg" width="100%" alt="Who took the call? If two agents answer at once, only one should be connected to the caller. Explore call routing."></picture></a>
 
 ## Where to go next
 
@@ -112,9 +116,11 @@ Case texts and PDFs in `projects/`, and quotations from them: all rights reserve
 
 # {HUB['title']['ru']}
 
-**Программные проекты, реализованные ASRP (Advanced Scientific Research Projects).** В каждом кейсе: задача, что построено и что сделала ASRP. Кейсов в портфолио: {len(CASES)}.
+**ASRP разрабатывает программные системы для корпоративных коммуникаций.** Для платформы ИИ-агентов мы создали серверную часть и сервисы развёртывания агентов в каналах связи с клиентами. Для облачной телефонии мы разработали три подсистемы — интеграцию с АТС, маршрутизацию вызовов и голосовой ИИ. До пилотного внедрения дошли отдельные подсистемы.
 
-> Кейсы **анонимизированы**: клиенты и продукты не названы. Это собственный рассказ ASRP о своей работе; независимо он не проверялся.
+[Платформа ИИ-агентов](projects/ai-agent-platform/README.ru.md) · [Облачная телефония](projects/cloud-telephony-platform/README.ru.md)
+
+> Оба проекта описала команда ASRP. Мы сохранили анонимность заказчиков и их продуктов. Независимая проверка этих описаний не проводилась.
 
 {build_visuals.picture("banner", lang)}
 
@@ -123,6 +129,8 @@ Case texts and PDFs in `projects/`, and quotations from them: all rights reserve
 {heroes(lang)}
 
 {table(lang, 'projects/')}
+
+<a href="projects/cloud-telephony-platform/README.ru.md"><picture><source media="(max-width: 1099px)" srcset="assets/reading/feature-mobile.ru.svg"><img src="assets/reading/feature.ru.svg" width="100%" alt="Кто принял звонок? Когда отвечают два оператора, система должна соединить с клиентом только одного. Разобрать маршрутизацию вызовов."></picture></a>
 
 ## Куда идти дальше
 
