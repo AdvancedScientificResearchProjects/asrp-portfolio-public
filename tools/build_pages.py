@@ -71,7 +71,7 @@ def readme(lang):
 
 # {HUB['title']['en']}
 
-**ASRP develops software for enterprise communications.** For an AI agent platform, our team built the back end and the services that deploy agents across customer channels. For a cloud telephony platform, we developed three subsystems for PBX integration, call routing and voice AI. Selected subsystems reached pilot deployment.
+**This portfolio presents two enterprise communications projects by ASRP.** For an AI agent platform, our team built the back end and the services that deploy agents across customer channels. For a cloud telephony platform, we developed three subsystems for PBX integration, call routing and voice AI. The agent platform was in production as of 20 August 2026. Selected telephony subsystems reached pilot deployment.
 
 [AI agent platform](projects/ai-agent-platform/README.md) · [Cloud telephony](projects/cloud-telephony-platform/README.md)
 
@@ -122,7 +122,7 @@ Case texts and PDFs in `projects/`, and quotations from them: all rights reserve
 
 # {HUB['title']['ru']}
 
-**ASRP разрабатывает программные системы для корпоративных коммуникаций.** Для платформы ИИ-агентов мы создали серверную часть и сервисы развёртывания агентов в каналах связи с клиентами. Для облачной телефонии мы разработали три подсистемы — интеграцию с АТС, маршрутизацию вызовов и голосовой ИИ. До пилотного внедрения дошли отдельные подсистемы.
+**В портфолио представлены два проекта ASRP в области корпоративных коммуникаций.** Для платформы ИИ-агентов мы создали серверную часть и сервисы развёртывания агентов в каналах связи с клиентами. Для облачной телефонии мы разработали три подсистемы — интеграцию с АТС, маршрутизацию вызовов и голосовой ИИ. По данным на 20 августа 2026 года платформа ИИ-агентов находилась в промышленной эксплуатации. Отдельные подсистемы телефонии дошли до пилотного внедрения.
 
 [Платформа ИИ-агентов](projects/ai-agent-platform/README.ru.md) · [Облачная телефония](projects/cloud-telephony-platform/README.ru.md)
 

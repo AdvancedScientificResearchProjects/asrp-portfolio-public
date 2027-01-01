@@ -4,7 +4,7 @@
 
 # ASRP Engineering Portfolio
 
-**ASRP develops software for enterprise communications.** For an AI agent platform, our team built the back end and the services that deploy agents across customer channels. For a cloud telephony platform, we developed three subsystems for PBX integration, call routing and voice AI. Selected subsystems reached pilot deployment.
+**This portfolio presents two enterprise communications projects by ASRP.** For an AI agent platform, our team built the back end and the services that deploy agents across customer channels. For a cloud telephony platform, we developed three subsystems for PBX integration, call routing and voice AI. The agent platform was in production as of 20 August 2026. Selected telephony subsystems reached pilot deployment.
 
 [AI agent platform](projects/ai-agent-platform/README.md) · [Cloud telephony](projects/cloud-telephony-platform/README.md)
 
