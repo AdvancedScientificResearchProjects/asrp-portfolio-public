@@ -10,12 +10,7 @@
 
 > Our team wrote these 2 **anonymized** case studies. Clients and their products are not named. The accounts have not been independently verified.
 
-<picture>
-<source media="(max-width: 1099px) and (prefers-color-scheme: light)" srcset="guide/assets/banner-mobile-light.en.svg">
-<source media="(max-width: 1099px)" srcset="guide/assets/banner-mobile-dark.en.svg">
-<source media="(prefers-color-scheme: light)" srcset="guide/assets/banner-light.en.svg">
-<img src="guide/assets/banner-dark.en.svg" width="100%" alt="ASRP Engineering Portfolio. AI-agent platform: words become an agent. Cloud telephony: everyone rings, one is connected">
-</picture>
+<a href="projects/README.md"><picture><source media="(max-width: 1099px)" srcset="guide/covers/cover-mobile.en.svg"><img src="guide/covers/cover.en.svg" width="100%" alt="Two software services on the left and customer channels on the right illustrate message routing."></picture></a>
 
 ## Cases
 
@@ -45,6 +40,17 @@
 |---|---|---|---|---|---|
 | **[Multi-Tenant AI-Agent Platform](projects/ai-agent-platform/README.md)**<br>A platform where an operator describes an agent in prose and deploys it across several customer-facing channels. | Core engineering of the multi-tenant backend, agent-deployment layer, email pipeline, observability and agent contract | since 2025 | in production (as of 2026-08-20) | anonymized | [EN](projects/ai-agent-platform/pdfs/ai-agent-platform-en.pdf) · [RU](projects/ai-agent-platform/pdfs/ai-agent-platform-ru.pdf) |
 | **[Cloud Telephony Platform: Call Routing, PBX Integration and Voice AI](projects/cloud-telephony-platform/README.md)**<br>Three subsystems of one cloud-telephony platform with one shared problem: keeping state convergent across systems that each own part of the truth. | Three telephony subsystems end to end: external-PBX integration, in-house ring-all routing and the voice-AI call layer | 2025–2026 | pilot (as of 2026-07-11) | anonymized | [EN](projects/cloud-telephony-platform/pdfs/cloud-telephony-platform-en.pdf) · [RU](projects/cloud-telephony-platform/pdfs/cloud-telephony-platform-ru.pdf) |
+
+<details><summary>Compare the two systems</summary>
+
+<picture>
+<source media="(max-width: 1099px) and (prefers-color-scheme: light)" srcset="guide/assets/banner-mobile-light.en.svg">
+<source media="(max-width: 1099px)" srcset="guide/assets/banner-mobile-dark.en.svg">
+<source media="(prefers-color-scheme: light)" srcset="guide/assets/banner-light.en.svg">
+<img src="guide/assets/banner-dark.en.svg" width="100%" alt="ASRP Engineering Portfolio. AI-agent platform: words become an agent. Cloud telephony: everyone rings, one is connected">
+</picture>
+
+</details>
 
 <a href="projects/cloud-telephony-platform/README.md"><picture><source media="(max-width: 1099px)" srcset="assets/reading/feature-mobile.svg"><img src="assets/reading/feature.svg" width="100%" alt="Who took the call? If two agents answer at once, only one should be connected to the caller. Explore call routing."></picture></a>
 

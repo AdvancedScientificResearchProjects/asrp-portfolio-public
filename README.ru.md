@@ -10,12 +10,7 @@
 
 > Оба проекта описала команда ASRP. Мы сохранили анонимность заказчиков и их продуктов. Независимая проверка этих описаний не проводилась.
 
-<picture>
-<source media="(max-width: 1099px) and (prefers-color-scheme: light)" srcset="guide/assets/banner-mobile-light.ru.svg">
-<source media="(max-width: 1099px)" srcset="guide/assets/banner-mobile-dark.ru.svg">
-<source media="(prefers-color-scheme: light)" srcset="guide/assets/banner-light.ru.svg">
-<img src="guide/assets/banner-dark.ru.svg" width="100%" alt="Инженерное портфолио ASRP. Платформа ИИ-агентов: слова становятся агентом. Облачная телефония: звонят всем, соединён один">
-</picture>
+<a href="projects/README.ru.md"><picture><source media="(max-width: 1099px)" srcset="guide/covers/cover-mobile.ru.svg"><img src="guide/covers/cover.ru.svg" width="100%" alt="Слева показаны два программных сервиса, справа — каналы общения с клиентами. Линии иллюстрируют маршрутизацию."></picture></a>
 
 ## Кейсы
 
@@ -45,6 +40,17 @@
 |---|---|---|---|---|---|
 | **[Мультитенантная платформа ИИ-агентов](projects/ai-agent-platform/README.ru.md)**<br>Платформа, где оператор описывает агента прозой и разворачивает его в нескольких клиентских каналах. | Основная разработка мультитенантного бэкенда, слоя развёртывания агентов, email-пайплайна, наблюдаемости и контракта агента | с 2025 | в продакшне (на 2026-08-20) | анонимизирован | [EN](projects/ai-agent-platform/pdfs/ai-agent-platform-en.pdf) · [RU](projects/ai-agent-platform/pdfs/ai-agent-platform-ru.pdf) |
 | **[Платформа облачной телефонии: маршрутизация вызовов, интеграция с АТС и голосовой ИИ](projects/cloud-telephony-platform/README.ru.md)**<br>Три подсистемы одной платформы облачной телефонии с общей задачей: удержать сходимость состояния между системами, каждая из которых владеет частью истины. | Три подсистемы телефонии целиком: интеграция с внешней АТС, собственная ring-all маршрутизация и слой голосового ИИ | 2025–2026 | пилот (на 2026-07-11) | анонимизирован | [EN](projects/cloud-telephony-platform/pdfs/cloud-telephony-platform-en.pdf) · [RU](projects/cloud-telephony-platform/pdfs/cloud-telephony-platform-ru.pdf) |
+
+<details><summary>Сопоставить две системы</summary>
+
+<picture>
+<source media="(max-width: 1099px) and (prefers-color-scheme: light)" srcset="guide/assets/banner-mobile-light.ru.svg">
+<source media="(max-width: 1099px)" srcset="guide/assets/banner-mobile-dark.ru.svg">
+<source media="(prefers-color-scheme: light)" srcset="guide/assets/banner-light.ru.svg">
+<img src="guide/assets/banner-dark.ru.svg" width="100%" alt="Инженерное портфолио ASRP. Платформа ИИ-агентов: слова становятся агентом. Облачная телефония: звонят всем, соединён один">
+</picture>
+
+</details>
 
 <a href="projects/cloud-telephony-platform/README.ru.md"><picture><source media="(max-width: 1099px)" srcset="assets/reading/feature-mobile.ru.svg"><img src="assets/reading/feature.ru.svg" width="100%" alt="Кто принял звонок? Когда отвечают два оператора, система должна соединить с клиентом только одного. Разобрать маршрутизацию вызовов."></picture></a>
 

@@ -77,13 +77,19 @@ def readme(lang):
 
 > Our team wrote these {len(CASES)} **anonymized** case studies. Clients and their products are not named. The accounts have not been independently verified.
 
-{build_visuals.picture("banner", lang)}
+<a href="projects/README.md"><picture><source media="(max-width: 1099px)" srcset="guide/covers/cover-mobile.en.svg"><img src="guide/covers/cover.en.svg" width="100%" alt="Two software services on the left and customer channels on the right illustrate message routing."></picture></a>
 
 ## Cases
 
 {heroes(lang)}
 
 {table(lang, 'projects/')}
+
+<details><summary>Compare the two systems</summary>
+
+{build_visuals.picture("banner", lang)}
+
+</details>
 
 <a href="projects/cloud-telephony-platform/README.md"><picture><source media="(max-width: 1099px)" srcset="assets/reading/feature-mobile.svg"><img src="assets/reading/feature.svg" width="100%" alt="Who took the call? If two agents answer at once, only one should be connected to the caller. Explore call routing."></picture></a>
 
@@ -122,13 +128,19 @@ Case texts and PDFs in `projects/`, and quotations from them: all rights reserve
 
 > Оба проекта описала команда ASRP. Мы сохранили анонимность заказчиков и их продуктов. Независимая проверка этих описаний не проводилась.
 
-{build_visuals.picture("banner", lang)}
+<a href="projects/README.ru.md"><picture><source media="(max-width: 1099px)" srcset="guide/covers/cover-mobile.ru.svg"><img src="guide/covers/cover.ru.svg" width="100%" alt="Слева показаны два программных сервиса, справа — каналы общения с клиентами. Линии иллюстрируют маршрутизацию."></picture></a>
 
 ## Кейсы
 
 {heroes(lang)}
 
 {table(lang, 'projects/')}
+
+<details><summary>Сопоставить две системы</summary>
+
+{build_visuals.picture("banner", lang)}
+
+</details>
 
 <a href="projects/cloud-telephony-platform/README.ru.md"><picture><source media="(max-width: 1099px)" srcset="assets/reading/feature-mobile.ru.svg"><img src="assets/reading/feature.ru.svg" width="100%" alt="Кто принял звонок? Когда отвечают два оператора, система должна соединить с клиентом только одного. Разобрать маршрутизацию вызовов."></picture></a>
 
